@@ -1,0 +1,126 @@
+"""
+==========================================================
+VANI FASTAPI SERVER
+==========================================================
+
+Main entry point for the VANI Backend.
+
+Responsibilities
+----------------
+• Create FastAPI application
+• Configure CORS
+• Register Exception Handlers
+• Register API Routes
+• Start Uvicorn Server
+
+==========================================================
+"""
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from backend.middleware.logger import logging_middleware
+from backend.api.routes import router
+from backend.config import (
+    API_TITLE,
+    API_DESCRIPTION,
+    API_VERSION,
+    ALLOWED_ORIGINS,
+    HOST,
+    PORT,
+    DEBUG
+)
+
+from backend.middleware.exception_handler import (
+    global_exception_handler,
+    not_found_handler
+)
+
+# ==========================================================
+# CREATE FASTAPI APPLICATION
+# ==========================================================
+
+app = FastAPI(
+
+    title=API_TITLE,
+
+    description=API_DESCRIPTION,
+
+    version=API_VERSION
+
+)
+# ==========================================================
+# MIDDLEWARE
+# ==========================================================
+
+app.middleware("http")(logging_middleware)
+
+# ==========================================================
+# EXCEPTION HANDLERS
+# ==========================================================
+
+app.add_exception_handler(
+
+    Exception,
+
+    global_exception_handler
+
+)
+
+app.add_exception_handler(
+
+    StarletteHTTPException,
+
+    not_found_handler
+
+)
+
+# ==========================================================
+# CORS CONFIGURATION
+# ==========================================================
+
+app.add_middleware(
+
+    CORSMiddleware,
+
+    allow_origins=ALLOWED_ORIGINS,
+
+    allow_credentials=True,
+
+    allow_methods=["*"],
+
+    allow_headers=["*"]
+
+)
+
+# ==========================================================
+# REGISTER API ROUTES
+# ==========================================================
+
+app.include_router(
+
+    router,
+
+    tags=["VANI APIs"]
+
+)
+
+# ==========================================================
+# START SERVER
+# ==========================================================
+
+if __name__ == "__main__":
+
+    import uvicorn
+
+    uvicorn.run(
+
+        "backend.app:app",
+
+        host=HOST,
+
+        port=PORT,
+
+        reload=DEBUG
+
+    )
