@@ -1,0 +1,15 @@
+text,expected_entity,expected_value
+Track my order ORD12345,order_id,ORD12345
+Track shipment TRK98765,tracking_id,TRK98765
+Invoice INV45678,invoice_id,INV45678
+Complaint CMP12345,complaint_id,CMP12345
+Payment PAY99887,payment_id,PAY99887
+Email me at abc@gmail.com,email,abc@gmail.com
+Call me on 9876543210,phone,9876543210
+Deliver tomorrow,date,tomorrow
+Meeting at 8 PM,time,8 PM
+Deliver to 560001,pincode,560001
+Nearest store in Delhi,city,Delhi
+Deliver to India,country,India
+Buy 3 phones,quantity,3
+Price is ₹599,price,599

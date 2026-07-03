@@ -1,0 +1,15 @@
+text,expected_entity,expected_value,predicted,status
+Track my order ORD12345,order_id,ORD12345,ORD12345,PASS
+Track shipment TRK98765,tracking_id,TRK98765,TRK98765,PASS
+Invoice INV45678,invoice_id,INV45678,INV45678,PASS
+Complaint CMP12345,complaint_id,CMP12345,CMP12345,PASS
+Payment PAY99887,payment_id,PAY99887,PAY99887,PASS
+Email me at abc@gmail.com,email,abc@gmail.com,abc@gmail.com,PASS
+Call me on 9876543210,phone,9876543210,9876543210,PASS
+Deliver tomorrow,date,tomorrow,tomorrow,PASS
+Meeting at 8 PM,time,8 PM,8 PM,PASS
+Deliver to 560001,pincode,560001,560001,PASS
+Nearest store in Delhi,city,Delhi,Delhi,PASS
+Deliver to India,country,India,India,PASS
+Buy 3 phones,quantity,3,3,PASS
+Price is ₹599,price,599,599,PASS
