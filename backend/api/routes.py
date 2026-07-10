@@ -8,7 +8,6 @@ from fastapi import APIRouter
 import time
 from backend.config import API_VERSION
 from backend.schemas.request_models import TextRequest
-
 from backend.schemas.response_models import (
     HealthResponse,
     IntentResponse,

@@ -15,7 +15,8 @@ Responsibilities
 
 ==========================================================
 """
-
+from backend.api.audio_routes import router as audio_router
+from backend.api.speech_routes import router as speech_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -98,13 +99,20 @@ app.add_middleware(
 # ==========================================================
 
 app.include_router(
-
     router,
-
     tags=["VANI APIs"]
-
 )
 
+app.include_router(
+    speech_router,
+    tags=["Speech"]
+)
+
+app.include_router(
+    audio_router,
+    tags=["Audio"]
+
+)
 # ==========================================================
 # START SERVER
 # ==========================================================
