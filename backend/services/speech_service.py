@@ -15,7 +15,7 @@ from backend.utils.transcript_normalizer import normalize_transcript
 print("Loading Faster-Whisper model...")
 
 model = WhisperModel(
-    "small",
+    "large-v3",
     device="cpu",
     compute_type="int8"
 )

@@ -1,0 +1,68 @@
+{
+    "intent": "order_status",
+
+    "verbs": [
+        "track",
+        "check",
+        "find",
+        "locate",
+        "see"
+    ],
+
+    "objects": [
+        "order",
+        "shipment",
+        "parcel",
+        "package",
+        "delivery"
+    ],
+
+    "templates": [
+
+        "{verb} my {object}",
+
+        "Can you {verb} my {object}?",
+
+        "Please {verb} my {object}.",
+
+        "I want to {verb} my {object}.",
+
+        "Help me {verb} my {object}.",
+
+        "Where is my {object}?",
+
+        "What's the status of my {object}?",
+
+        "Show me my {object} status.",
+
+        "Is my {object} on the way?",
+
+        "Has my {object} been shipped?"
+    ],
+
+    "hinglish": [
+
+        "Mera {object} {verb} karo",
+
+        "{object} ka status batao",
+
+        "Mera {object} kaha hai?",
+
+        "{object} track kar do",
+
+        "{object} check karo"
+    ],
+
+    "hindi": [
+
+        "मेरा {object} कहाँ है?",
+
+        "मेरे {object} की स्थिति बताइए।",
+
+        "कृपया मेरा {object} ट्रैक करें।",
+
+        "मेरा {object} दिखाइए।",
+
+        "क्या मेरा {object} भेज दिया गया है?"
+    ]
+}
