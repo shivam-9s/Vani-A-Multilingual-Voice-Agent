@@ -249,3 +249,1051 @@ Can you provide me with an update on the status of my order?,order_status
 Main apne delivery date check karna chahta hoon,order_status
 What is the current status of my shipment?,order_status
 Kya main apni order ki track kar sakta hoon online?,order_status
+Kya mere order ki confirmation mil gayi hai?,order_confirmation
+I haven't received any order confirmation yet.,order_confirmation
+Aapki order successful to confirm karein ji please.,order_confirmation
+Hai aapka order confirmed hai ya nahin?,order_confirmation
+I want to confirm if my order has been placed successfully.,order_confirmation
+Mere phone par confirmation call nahi aaya.,order_confirmation
+Can you please confirm that my order has been received?,order_confirmation
+Aapne kya mere order ki status update ki hai?,order_confirmation
+I'm looking for confirmation that my order is placed.,order_confirmation
+Hai aapka order successful confirm kiya jayega?,order_confirmation
+Kab tak mere order ko confirm karega?,order_confirmation
+I need to confirm if my order is confirmed.,order_confirmation
+Kya aapki team mere order ki confirmation karne mein samay laga rahi hai?,order_confirmation
+I want to confirm my order details please.,order_confirmation
+Mere phone number par confirmation message nahi aaya.,order_confirmation
+Iska kya matlab hai ki mujhe confirmation milne mein samay laga raha hai?,order_confirmation
+Aapka order successful confirm ho gaya hai.,order_confirmation
+Mujhe kya confirmation ki zaroorat hai?,order_confirmation
+Iska kya matlab hai ki aapka order confirmed nahi hai?,order_confirmation
+I want to confirm that my order has been placed successfully.,order_confirmation
+Kab tak mere order ki confirmation hogi?,order_confirmation
+Hai aapka order successful confirmed hai?,order_confirmation
+Mere email par confirmation mail nahi aaya.,order_confirmation
+Aapne kya mere order ki details update kar di hain?,order_confirmation
+I need to confirm my order status please.,order_confirmation
+Kya aapka team mere order ki confirmation par kaam kar raha hai?,order_confirmation
+Iska kya matlab hai ki mujhe confirmation milne mein thoda samay laga?,order_confirmation
+Aapki order successful confirm ho gaya hai.,order_confirmation
+Iska kya matlab hai ki aapka order confirmed nahi hai.,order_confirmation
+Kab tak mere order ko confirm karne ke liye samay laga jayega?,order_confirmation
+Hai aapka order successful confirmed hai.,order_confirmation
+Mere phone par confirmation message nahi aaya.,order_confirmation
+Kya mere order ka confirmation aaya hai?,order_confirmation
+Mere product kitne din mein deliver hoga?,order_confirmation
+Order confirmed kiya gaya hai ya nahin?,order_confirmation
+"Maine order dalna bola tha, lekin uska confirmation nahi aaya.",order_confirmation
+Mere products ka status kya hai?,order_confirmation
+Kya mere phone par confirmation call aaya hai?,order_confirmation
+"Maine online order di thi, abhi tak confirm nahi hua.",order_confirmation
+Mere address mein kya deliver hoga?,order_confirmation
+Mere order ka confirmation mail aane se pehle kuchh ho gaya hai?,order_confirmation
+"Maine credit card pay ki thi, abhi tak confirm nahi hua.",order_confirmation
+Mere order ka status check kaise kar sakte hain?,order_confirmation
+Kya mere product kitne din mein aayenge?,order_confirmation
+"Maine phone pe contact kiya tha, lekin confirm nahi ho paya.",order_confirmation
+Mere address correct hai ya phir se sahi karne ka koi tarika hai?,order_confirmation
+"Maine online payment ki thi, abhi tak confirm nahi hua.",order_confirmation
+Kya mere phone par SMS aaya hai?,order_confirmation
+Mere order ka status kaise jaankari de sakate hain?,order_confirmation
+"Maine credit card se payment ki thi, abhi tak confirm nahi hua.",order_confirmation
+Mere order ka confirmation number kya hai?,order_confirmation
+Kya mere email par confirmation mail aaya hai?,order_confirmation
+Mere order ka status check kaise karein?,order_confirmation
+Kya mere product abhi tak deliver ho gaye hain?,order_confirmation
+"Maine online payment ki thi, lekin confirm nahi hua.",order_confirmation
+Mere order ka confirmation number kahan par hoga?,order_confirmation
+Mere order ka status kya hai?,order_confirmation
+Kya meri order successful hogi?,order_confirmation
+"Maine aaj ek order diya tha, kya uska confirmation mila hai?",order_confirmation
+Mujhe pata hai ki mujh par order confirm nahin kiya gaya.,order_confirmation
+Kya maine aapke online store se order diya tha?,order_confirmation
+"Maine ek order pay kiya tha, lekin confirmation abhi nahin mila hai.",order_confirmation
+"I placed an order yesterday, but I didn't get the confirmation.",order_confirmation
+Mere naam par koi bhi order kiya gaya tha?,order_confirmation
+"Maine aapke website se ek order diya tha, lekin abhi confirmation nahin aayi.",order_confirmation
+I am trying to check if my order is confirmed yet.,order_confirmation
+Kya maine phoolon ke order diya tha?,order_confirmation
+"Maine ek phone call kiya tha, lekin abhi confirmation nahin mila hai.",order_confirmation
+Aapke mobile app se koi bhi order confirm kar diya tha?,order_confirmation
+Maine aaj online shopping se ek order diya tha.,order_confirmation
+Confirm kiya gaya hai ki meri delivery kab hogi?,order_confirmation
+Kya maine aapke online store par ek order place kar diya tha?,order_confirmation
+Mujhe pata hai ki mujhpar koi bhi order confirm nahin kiya gaya.,order_confirmation
+"Maine ek online payment kiya tha, lekin confirmation nahin aayi.",order_confirmation
+Aapne koi bhi order confirm kar diya hoga?,order_confirmation
+Kya maine ek online shopping site se order diya tha?,order_confirmation
+"Mera ek phone call aaya tha, lekin confirmation nahin mila hai.",order_confirmation
+Kab tak takra sakta hai meri delivery confirm hogi?,order_confirmation
+Aapne koi bhi order reject kiya hoga?,order_confirmation
+"Maine ek online form bhara tha, lekin confirmation abhi nahin aayi.",order_confirmation
+Aapne koi bhi order cancel kiya hoga?,order_confirmation
+"Maine ek online shopping site se ek order diya tha, lekin abhi confirmation nahin aayi.",order_confirmation
+Confirm karo ki mera order successfully ho gaya hoga?,order_confirmation
+Kya maine aapke online store se ek order place kar diya tha?,order_confirmation
+Aapne koi bhi order successful confirm kar diya hoga?,order_confirmation
+"Maine ek online payment kiya tha, lekin confirmation abhi nahin aayi.",order_confirmation
+Confirm karo ki mera order confirm hogi?,order_confirmation
+Aapne koi bhi order rejected kiya hoga?,order_confirmation
+Kya mere order ko confirm ho gaya hai?,order_confirmation
+My order has not been confirmed yet.,order_confirmation
+Mera ek order ki confirmation dena hai.,order_confirmation
+"Wah kya ho gaya, mere order ko confirm nahin hua?",order_confirmation
+Did my order get confirmed successfully?,order_confirmation
+"Mujhe pata hai ki meri shopping kitni badi thi, par confirmation abhi nahi aaya.",order_confirmation
+Hamaari order ka kya hua?,order_confirmation
+My product is not confirmed yet!,order_confirmation
+Order ki confirmation kab tak milegi?,order_confirmation
+Mujhe confirm karein kya meri shopping acchi tarah se ho gaya hai.,order_confirmation
+"Woh order confirm hui nahin, kya?",order_confirmation
+Mere pass ye nahi aa raha ki mere product confirm ho gaye the.,order_confirmation
+Confirm karke order pe dispatch kab tak hoga?,order_confirmation
+Order confirmation number kya hai?,order_confirmation
+Mera ek product confirm nahin kiya gaya.,order_confirmation
+Woh confirmation abhi tak nahi mila.,order_confirmation
+Kab tak order ko confirm karenge?,order_confirmation
+Mere products ka confirmation kab tak hoga?,order_confirmation
+Order tracking number ke saath confirmation milna chahiye.,order_confirmation
+"Hamaari order confirm nahin ki gayi, kya?",order_confirmation
+Mere pas product confirm hai ya nahi?,order_confirmation
+Confirmation ke liye mujhe kahaan jana hoga?,order_confirmation
+Order confirmation pe dispatch kaun kar raha tha?,order_confirmation
+"Woh confirm karenge ya nahin, yeh batao.",order_confirmation
+Mere order ko confirm karna hoga!,order_confirmation
+Product confirmation abhi tak nahi mila.,order_confirmation
+Confirm karke paise ka refund ho sakta hai na?,order_confirmation
+Mujhe confirm karein ki meri shopping kitni badi thi ya nahi.,order_confirmation
+"Hamaari order ne confirmation nahin ki gayi, kya?",order_confirmation
+Kab tak confirm karenge?,order_confirmation
+Mere product ko confirm karne ke liye kitna samay lagega?,order_confirmation
+Woh confirmation order pe dispatch ke baad milegi.,order_confirmation
+Hamaari order ko confirm kaise karenge?,order_confirmation
+"Mere shopping ka confirmation kab tak hoga, ji.",order_confirmation
+Kab tak mere order ki confirmation milni hai?,order_confirmation
+Woh confirm karein kya mere product acchi tarah se ho gaya hai!,order_confirmation
+I want to cancel my order please,cancel_order
+पो सारिग़ंक ल्शिा,cancel_order
+Stop my order it's not delivered yet,cancel_order
+कपे ह़रंग न्शिा,cancel_order
+I want to abort the order I made mistake,cancel_order
+ह़रंग प्शिाती कपेसि,cancel_order
+Cancel my order its not what I wanted,cancel_order
+पो ल्शिा ग़ंकी सारिग,cancel_order
+Withdraw my order from delivery guy,cancel_order
+पो भीश़ं कपे सिा,cancel_order
+I want to terminate the order its complete,cancel_order
+ह़रंग प्शिा नीती कपे,cancel_order
+My order is cancelled now what do I do,cancel_order
+कपे सिा तीब्लाश,cancel_order
+I made a mistake cancel my order please,cancel_order
+सिा कपे भीश़ं ग़ंक,cancel_order
+Stop the delivery of my order now,cancel_order
+ह़रंग न्शिा कपे ती,cancel_order
+Cancel the order because it's not what I wanted,cancel_order
+न्शिा कपे ह़रंग ल्शिा,cancel_order
+I want to withdraw my order from the website,cancel_order
+पो सिा कपे भीश़ं,cancel_order
+I need to cancel the order because I'm busy,cancel_order
+ह़रंग त्लाश कपे सिा,cancel_order
+I want to terminate the order it's been cancelled,cancel_order
+कपे भीश़ं न्शिा ती,cancel_order
+My order is on the way but I don't want it,cancel_order
+कपे सिा भीश़ं त्लाश,cancel_order
+I made an error so I want to cancel the order,cancel_order
+ह़रंग न्शिा कपे ह़रंग,cancel_order
+I need to stop the delivery of my order today,cancel_order
+कपे त्लाश ङ़ंन ग़ंक,cancel_order
+I want to withdraw my money that was deducted for order,cancel_order
+पो सिा कपे त्लाश ह़रंग,cancel_order
+My order is delayed so I want to cancel it,cancel_order
+I need to terminate the order because it's cancelled already,cancel_order
+Maine order ko cancel karna hai,cancel_order
+Cancel my order now please,cancel_order
+Meri order ko cancel kar do,cancel_order
+How to stop an existing order?,cancel_order
+Maine apne order ko withdraw kiya hai,cancel_order
+Can I cancel my current order?,cancel_order
+Meri order ka cancellation ho jayega?,cancel_order
+Cancel my pending order please,cancel_order
+How to terminate an active order?,cancel_order
+Maine apni order ko cancel karne ki koshish ki hai,cancel_order
+I want to abort my ongoing order,cancel_order
+Meri order ka status check karein,cancel_order
+Cancel the order I placed yesterday,cancel_order
+Maine apne order ko stop kar diya hai,cancel_order
+Can you cancel my last order?,cancel_order
+Meri order ko abhi cancel kiya jayega,cancel_order
+I want to withdraw from my current order,cancel_order
+How do I cancel an existing order?,cancel_order
+Meri order ka cancellation ho gaya hai,cancel_order
+Cancel all orders in my account,cancel_order
+Maine apne order ko terminate kar diya hai,cancel_order
+Can I stop an ongoing order?,cancel_order
+Meri order ko cancel karny ke liye thodi der hogi,cancel_order
+How to abort a pending order?,cancel_order
+Cancel the ongoing order in my cart,cancel_order
+Maine apne order ko withdrawn kar liya hai,cancel_order
+Can you terminate an existing order for me?,cancel_order
+Meri order ka status check karein to cancel ki jayegi,cancel_order
+I want to cancel my latest order,cancel_order
+Maine apne order ko abhi cancel kar diya hai,cancel_order
+How do I stop an ongoing order?,cancel_order
+Meri order ka cancellation ho jayega ki naa?,cancel_order
+Cancel the order in my account right now,cancel_order
+Maine apne order ko terminate karne ki koshish ki hai,cancel_order
+Can I withdraw from an existing order?,cancel_order
+I want to cancel my order immediately.,cancel_order
+"Cancel my booking, it was a mistake.",cancel_order
+मैं अपना ऑर्डर रद्द करना चाहता हूँ।,cancel_order
+"I cancelled my order by accident, help!",cancel_order
+"Cancel the entire order, it's not required.",cancel_order
+मैं अपनी ऑर्डर को रद्द करना चाहता हूँ।,cancel_order
+"Help, my order is cancelled without notice!",cancel_order
+Cancel this item from the order.,cancel_order
+Can I cancel an order that's already shipped?,cancel_order
+मैं अपना ऑर्डर रद्द करने की पुष्टि चाहता हूँ।,cancel_order
+I'd like to cancel my entire purchase.,cancel_order
+Can you stop the order processing?,cancel_order
+मुझे अपनी ऑर्डर को रद्द करना होगा।,cancel_order
+Cancel this order and refund my money.,cancel_order
+I accidentally cancelled my own order!,cancel_order
+Can I withdraw from the purchase now?,cancel_order
+"मैं अपने ऑर्डर को रद्द करना चाहता हूँ, कृपया मदद करें।",cancel_order
+Cancel this item from my order list.,cancel_order
+Can I cancel the delivery of this order?,cancel_order
+मैं अपनी ऑर्डर को रद्द करने के लिए एक नया ऑर्डर देना चाहता हूँ।,cancel_order
+"Help, I cancelled the wrong order!",cancel_order
+I want to abort the payment for this order.,cancel_order
+Can you cancel my order and give me a refund?,cancel_order
+"मैं अपना ऑर्डर रद्द करना चाहता हूँ, क्योंकि यह गलत था।",cancel_order
+I'd like to cancel the entire order and start over.,cancel_order
+Can I stop the delivery of this order?,cancel_order
+मैं अपनी ऑर्डर को रद्द करना चाहता हूँ और एक नया ऑर्डर देना चाहता हूँ।,cancel_order
+"I accidentally cancelled my own order, help!",cancel_order
+Can you terminate the processing of this order?,cancel_order
+"मैं अपनी ऑर्डर को रद्द करना चाहता हूँ, और मुझे एक नया ऑर्डर देना होगा।",cancel_order
+"I want to withdraw from this purchase, can you cancel it?",cancel_order
+Can I stop the payment for this order?,cancel_order
+मैं अपनी ऑर्डर को रद्द करने का कारण चाहता हूँ।,cancel_order
+Meri order cancel kar dena hai. Kripya saavdhan rakhien.,cancel_order
+"Maine apni order ko band karne ka request kiya tha, kyonki main usse naachti hoon.",cancel_order
+Main apne pehle se order kaatna chahta hoon,cancel_order
+Kripya meri existing order cancel kar dena. Mai unke sath judna nahin chahti.,cancel_order
+Main apne order ko reject kiya hai. Kripya ise cancel karein.,cancel_order
+Maine phansi kar liya hai. Kripya meri previous order bhi cancel karo.,cancel_order
+Apna order bandh dene ki kripa karein. Mai samay nahin mil raha,cancel_order
+Main apne ek daagha kaatna chahti hoon.,cancel_order
+"Mujhe lagega ki maine apni existing order cancel kar di hai, lekin mujhe iska confirmation chahiye.",cancel_order
+Main yeh demand karta hoon ki meri cancelled order ko confirm karein. Mujhse samay nahin milega,cancel_order
+Mera pehle se hi cancel order band hona chahta hu.,cancel_order
+"Main aapke product ke saath judna chaheta hoon na, isliye kripya meri existing order cancel kar dena.",cancel_order
+Mujhe apne pehle se hi rejected order kaatna hai.,cancel_order
+Main yeh request karta hoon ki mera existing order cancel kar dena. Mujhse samay nahin mil raha,cancel_order
+Mujhe lagega ki maine apni existing cancelled order kaat dhi hai.,cancel_order
+Main apne rejected daagha ko band karana chahta hoon. Isliye kripya meri pehle se hi cancel order confirm karein.,cancel_order
+Main yeh demand karti hoon ki mera previous cancelled order confirm karo.,cancel_order
+Mujhe apne pehle se hi terminated order kaatna hai. Isliye kripya meri existing order cancel kar dena.,cancel_order
+Main yeh request karta hoon ki mera cancelled daagha ko bandh dene ki kripa karein.,cancel_order
+Mujhe lagega ki maine apni previous rejected order kaat dhi hai. Mujhse samay nahin mil raha.,cancel_order
+Apna pehle se hi band daagha ko cancel kar dena. Mai unke sath judna nahin chahti.,cancel_order
+Main yeh demand karti hoon ki mera cancelled order confirm karo. Mujhse samay nahin mil raha,cancel_order
+Mujhe lagega ki maine apni pehle se hi order kaat di hai.,cancel_order
+Kripya meri previous cancelled daagha ko confirm karein. Mujhse samay nahin milega,cancel_order
+"Main apne rejected order kaatna chahta hoon, isliye kripya mera pehle se hi band daagha cancel kar dena.",cancel_order
+Mujhe lagega ki maine apni cancelled order confirm karo. Main unke sath judna nahin chahti.,cancel_order
+Main yeh demand karti hoon ki mera terminated daagha ko bandh dene ki kripa karein. Mujhse samay nahin mil raha,cancel_order
+Apna pehle se hi cancel order confirm kar dena. Mai unke sath judna nahin chahti.,cancel_order
+"Main apne cancelled order kaatna chahta hoon, isliye kripya meri previous terminated daagha ko cancel kar dena.",cancel_order
+Mujhe lagega ki maine apni existing order confirm karo. Mujhse samay nahin milega,cancel_order
+Main yeh demand karta hoon ki mera pehle se hi band daagha ko cancel kar dena.,cancel_order
+Mujhe lagega ki maine apni previous cancelled order kaat di hai. Main unke sath judna nahin chahti.,cancel_order
+Kripya meri terminated daagha ko confirm karein. Mujhse samay nahin mil raha,cancel_order
+Main yeh request karti hoon ki mera cancelled order cancel kar dena.,cancel_order
+Mujhe lagega ki maine apni pehle se hi terminated order kaat dhi hai. Mujhse samay nahin mil raha.,cancel_order
+Apna cancelled daagha ko cancel kar dena. Main unke sath judna nahin chahti.,cancel_order
+"Main apne previous order kaatna chahta hoon, isliye kripya meri terminated daagha ko confirm karein.",cancel_order
+Mujhe lagega ki maine apni cancelled daagha ko cancel kar di hai. Mujhse samay nahin milega,cancel_order
+Main yeh demand karta hoon ki mera terminated order cancel kar dena.,cancel_order
+Mujhe lagega ki maine apni existing daagha ko band kar di hai. Main unke sath judna nahin chahti.,cancel_order
+I want to cancel my recent order.,cancel_order
+Mujhe apna samayon ka badalna hai,cancel_order
+"Abay maine ordear diya tha, ab cancel karo",cancel_order
+I need to stop the order from processing.,cancel_order
+Main apne order ko rakhna chahta hoon,cancel_order
+Terminar me mujhe apna order cancel karo,cancel_order
+"Can I get my order canceled, please?",cancel_order
+Mujhe apne samayon ka rakhavta karna hai,cancel_order
+"I ordered by mistake, can it be stopped?",cancel_order
+Main apne order ko cancel karvana chahta hoon,cancel_order
+Withdraw my order as I don't need it.,cancel_order
+"Abay maine ordear diya tha, ab badla karo",cancel_order
+Can you abort the payment process for me?,cancel_order
+Main apne samayon ka badalna chahta hoon,cancel_order
+Stop the order from processing now.,cancel_order
+Terminar me mujhe apna ordear cancel karo,cancel_order
+I want to terminate my order immediately.,cancel_order
+Main apne order ko rakhna chahta hoon na,cancel_order
+Can you cancel the payment for me?,cancel_order
+Mujhe apne ordear ka badalna karna hai,cancel_order
+"I need to stop the order, please.",cancel_order
+"Abay maine ordear diya tha, ab aage badhao",cancel_order
+Withdraw my order as it's not needed.,cancel_order
+Main apne samayon ka rakhavta karna hai na,cancel_order
+Can I get a refund for the canceled order?,cancel_order
+Mujhe apne ordear ka badalna karna hoga,cancel_order
+I want to cancel my previous order.,cancel_order
+"Abay maine ordear diya tha, ab chhod do",cancel_order
+Can you terminate the payment process for me?,cancel_order
+Main apne order ko rakhna chahta hoon na hi,cancel_order
+I need to withdraw my order now.,cancel_order
+Mujhe apne ordear ka badalna karna padega,cancel_order
+"Stop the payment process for me, please.",cancel_order
+"Abay maine ordear diya tha, ab cancel karo na",cancel_order
+Can I get a replacement for the canceled order?,cancel_order
+Mujhe apne samayon ka badalna hoga,cancel_order
+I want to abort the payment process.,cancel_order
+Kya mere order abhi tak confirm hai?,order_confirmation
+Mere order ki confirmation kab hogi?,order_confirmation
+Kya mera product order successfully place hua hai?,order_confirmation
+Maine order karke abhi tak confirmation nahi di.,order_confirmation
+Mere order ki confirmation email kahan hai?,order_confirmation
+Kya mera product bazaar mein available hai?,order_confirmation
+"Maine ek order di, lekin confirmation nahi mila.",order_confirmation
+Mere account mein kuch payment successful hai ki nahi?,order_confirmation
+Kya mera product received hua hai ya nahi?,order_confirmation
+"Maine ek order di, lekin confirmation email aai nahi.",order_confirmation
+Mere product ki shipping update kahan hai?,order_confirmation
+Kya mera payment confirm hua hai ya nahi?,order_confirmation
+"Maine order cancel kar di, lekin confirmation nahi mila.",order_confirmation
+Mere product ki delivery kab tak hogi?,order_confirmation
+Kya mera order successful rehit hai?,order_confirmation
+"Maine online payment di, lekin confirmation nahi mila.",order_confirmation
+Mere order ki details kahan hai?,order_confirmation
+Kya mera product shipping address correct hai?,order_confirmation
+"Maine ek order di, lekin confirmation nahi aaya.",order_confirmation
+Mere account mein kuch order successful hai ki nahi?,order_confirmation
+Kya mera payment confirm karne mein problem ho raha hai?,order_confirmation
+"Maine ek product order di, lekin confirmation nahi mila.",order_confirmation
+Mere product ki tracking information kahan hai?,order_confirmation
+Kya mera order successful hua hai ya nahi?,order_confirmation
+"Maine ek payment di, lekin confirmation nahi mila.",order_confirmation
+Mere account mein kuch payment pata nahi chalta hai.,order_confirmation
+Kya mera product delivery address correct hai?,order_confirmation
+Mere product ki shipping status kahan hai?,order_confirmation
+Kya mera payment receive hua hai ya nahi?,order_confirmation
+"Maine ek order cancel kar di, lekin confirmation nahi mila.",order_confirmation
+Kya mera product available hai ya nahi?,order_confirmation
+Mere account mein kuch transaction successful hai ki nahi?,order_confirmation
+Meri order confirm ho gayi?,order_confirmation
+Kya meri shopping successful hui?,order_confirmation
+"Maine ek product order kiya tha, kya confirmed hai?",order_confirmation
+Mujhe confirmation chahiye ki order successful ho gaya,order_confirmation
+Kya mera item order receive hua?,order_confirmation
+"Maine pehle se hi product pay kiya tha, kya order confirm ho gaya?",order_confirmation
+Mujhe inform karne ke liye thanks!,order_confirmation
+Kya meri total correct hai confirmation par?,order_confirmation
+Order confirm hui ya nahin?,order_confirmation
+"Product dekar aapke pass chala gaya, confirm kare",order_confirmation
+Confirm karne ke liye thanks!,order_confirmation
+Mujhe order confirmation ki zarurat hai?,order_confirmation
+Kya maine apni details correctly di hain confirm,order_confirmation
+Meri order confirm mail aaya hai?,order_confirmation
+Product confirm ke liye kya karna padega?,order_confirmation
+"Maine payment confirm kar diya tha, lekin ab nahin dekh raha",order_confirmation
+Mujhe confirmation ki zarurat hai ki product sahi address par pahunch gaya,order_confirmation
+Kya maine apni payment confirm kar di hui?,order_confirmation
+Product confirm ke liye thank you!,order_confirmation
+"Maine ek item order kiya tha, ab confirm karne ke liye",order_confirmation
+Kya mera product receive hua confirmation par?,order_confirmation
+"Mujhe inform karne ke liye thanks, confirm ke liye",order_confirmation
+"Maine pehle se hi payment confirm kar diya tha, lekin ab nahin dekh raha",order_confirmation
+Order confirm hua ya nahin?,order_confirmation
+Kya maine apne details correctly di hain confirmation par?,order_confirmation
+Product confirm karne ke liye thanks!,order_confirmation
+Meri order confirm ho gayi ya nahin?,order_confirmation
+Product confirmed ke liye kya karna padega?,order_confirmation
+Kya mere order ko successful rehit hai?,order_confirmation
+Maine kya apni pehli order di?,order_confirmation
+Mere product ki confirmation kab aayegi?,order_confirmation
+Kya mere payment successful hua hai?,order_confirmation
+Mere product kitna samay mein aayega?,order_confirmation
+Kya mujhe confirmation message aa gaya hai?,order_confirmation
+Maine kya apne account se order di hui hai?,order_confirmation
+Mere order ko confirm karke bataiye.,order_confirmation
+Kya mujhe phone par confirmation call aayega?,order_confirmation
+"Maine ek error mila, kya mere order ko cancel kiya gaya hai?",order_confirmation
+Mere order ke tracking number kis tarah se mil sakta hai?,order_confirmation
+Kya mere order par GST charge hoga?,order_confirmation
+Maine kya apne account par login karke order di hui hai?,order_confirmation
+Mere product kitna samay mein aayega aur confirm ho jayega?,order_confirmation
+Kya mujhe confirmation mail mil gaya hai?,order_confirmation
+"Maine ek order di, lekin product nahi mila.",order_confirmation
+Mere order ko cancel karne ke liye kya procedure hai?,order_confirmation
+Kya mere order par shipping charge hoga?,order_confirmation
+"Maine kya apni pehli order di, lekin confirmation nahi mila.",order_confirmation
+Mere order ke liye koi special instruction thi kya?,order_confirmation
+Kya mujhe phone par call aayega confirm karne ke liye?,order_confirmation
+"Maine ek order di, lekin payment failed hua.",order_confirmation
+"Mere order ko confirm karke bataiye, main confused hoon.",order_confirmation
+Kya mere order ke liye koi discount mil sakta hai?,order_confirmation
+"Maine ek order di, lekin confirmation nahi mili.",order_confirmation
+Mere product ki shipping kitne din mein ho jayegi?,order_confirmation
+Kya mere payment ko verify karke bataiye?,order_confirmation
+"Maine ek order di, lekin tracking number nahi mila.",order_confirmation
+Mere order ke liye kya return policy hai?,order_confirmation
+Kya mujhe confirmation mail mil gaya hai confirm karne ke liye?,order_confirmation
+"Maine ek order di, lekin product ki quality achhi nahi hai.",order_confirmation
+Mere order ko cancel karne ke liye kya procedure hai confirm karne ke baad?,order_confirmation
+Kya mere order ka confirmation hai?,order_confirmation
+"Maine phuchka order diya tha, abhi tak uski confirmation nahin milne di.",order_confirmation
+Mere product ka order confirmed ho gaya hai kya?,order_confirmation
+"Maine online shopping se ek order diya tha, confirmation abhi bhi nahin mila.",order_confirmation
+Mera product kisi aur ka ordered hai ya meri order confirm ho gayi hai?,order_confirmation
+Mere pass abhi tak order confirmation message aaya nahin.,order_confirmation
+"Maine ek phone pe order diya tha, confirmation kab hoga?",order_confirmation
+Kya mera order placed hai ya uska confirmation aaya hai?,order_confirmation
+"Mere product ka delivery kab hoga, confirmation abhi tak nahin mila.",order_confirmation
+"Maine ek order diya tha, lekin uska confirmation phone pe aa gaya hai.",order_confirmation
+"Mere pass order received message aaya hai, kya wo confirm hua?",order_confirmation
+"Maine ek online shopping site se order diya tha, abhi tak confirmation nahin mila.",order_confirmation
+Mera product confirm ho gaya hai kya?,order_confirmation
+Kya meri order successful ho gayi hai?,order_confirmation
+"Maine phone pe ek order diya tha, confirmation kab hoga?",order_confirmation
+Mere product ka order kuch din pehle confirm ho gaya tha kya?,order_confirmation
+"Maine ek shopping site se order diya tha, lekin confirmation aaya nahin.",order_confirmation
+Mera product successful reconfirmed hai kya?,order_confirmation
+Kya meri order confirm ho gaya hai?,order_confirmation
+"Maine online shopping se ek order diya tha, lekin confirmation aaya nahin.",order_confirmation
+"Mere pass order confirmation number diya gaya hai, kya wo sabd hai?",order_confirmation
+Kya mere product ka order successful reconfirm hua hai?,order_confirmation
+"Maine ek phone pe order diya tha, confirmation kab se aaya hai?",order_confirmation
+Kya meri order confirm hua hai?,order_confirmation
+"Maine shopping site se ek order diya tha, lekin confirmation aaya nahin.",order_confirmation
+Mere product ka order abhi tak confirm nahin ho gaya hai kya?,order_confirmation
+Kya meri order received hua hai?,order_confirmation
+Can I confirm that my order has been placed successfully?,order_confirmation
+"Maine ek order karwaya hai, kya vo poora ho gaya hai?",order_confirmation
+"Hi, can you tell me if my order was confirmed?",order_confirmation
+Confirm karein ki meri order successful tarah se place hui hai.,order_confirmation
+My order has been placed but I haven't received a confirmation yet.,order_confirmation
+Kya mere paas confirm receipt number mil sakta hai?,order_confirmation
+Is it possible to check if my order was successfully placed online?,order_confirmation
+"I want to cancel my order, please help me.",cancel_order
+मेरी ऑर्डर रद्द कर दें,cancel_order
+Kya main apni order rakh sakta hoon?,cancel_order
+"I'd like to stop my order, thanks.",cancel_order
+"I've changed my mind, can I cancel?",cancel_order
+"मैं अपनी ऑर्डर को नहीं देना चाहता, रद्द करें",cancel_order
+Can you please abort my order?,cancel_order
+मैं अपनी ऑर्डर को पूरी तरह से माफ करना चाहता हूँ।,cancel_order
+I want to withdraw my order.,cancel_order
+क्या आप अपनी ऑर्डर रद्द कर सकते हैं?,cancel_order
+Mujhe apne order ko cancel kar dena hai.,cancel_order
+I'd like to terminate my order.,cancel_order
+मैं अपनी ऑर्डर को बंद करना चाहता हूँ।,cancel_order
+Kya main apni ordr kaat sakta hoon?,cancel_order
+"Please cancel my order, it's urgent.",cancel_order
+मैं अपनी ऑर्डर को ले जाना चाहता हूँ।,cancel_order
+Can I cancel my order now?,cancel_order
+मुझे लगता है कि मैं अपनी ऑर्डर को रद्द करना चाहता हूँ।,cancel_order
+I want to stop my order from processing.,cancel_order
+"Can you cancel my order, please?",cancel_order
+I'd like to withdraw my order.,cancel_order
+क्या मैं अपनी ऑर्डर को रद्द कर सकता हूँ?,cancel_order
+"Please abort my order, it's taking too long.",cancel_order
+"Can you terminate my order, please?",cancel_order
+Mujhe apne order ko stop kar dena hai.,cancel_order
+I'd like to cancel my entire order.,cancel_order
+Please help me cancel my order.,cancel_order
+Can I withdraw my order now?,cancel_order
+I want to cancel my order please.,cancel_order
+Mujhe order cancel karne ki zarurat hai,cancel_order
+Main apni order rakhna chahta hoon,cancel_order
+"Cancel my pending order, please.",cancel_order
+Mere order ko kyun nahi cancel ho raha hai,cancel_order
+Main apni order cancel karne ke liye aaya hoon,cancel_order
+I want to stop my ongoing order.,cancel_order
+Order ko terminate kyun nahin ho raha hai,cancel_order
+Main apni orde withdraw karne ke liye aaya hoon,cancel_order
+"Cancel my order now, please.",cancel_order
+Mujhe apni order ko cancel karna hai,cancel_order
+Main apne orde ko rakhna chahta hoon,cancel_order
+"I want to withdraw my order, please.",cancel_order
+Mere liye abhi orde cancel krne ki zarurat hai,cancel_order
+Main apni order ko abb hi cancel karna chahta hoon,cancel_order
+"Stop my ongoing order, please.",cancel_order
+Kya main apne orde ko terminate kar sakta hoon,cancel_order
+Mujhe apni orde ko rakhna hai nahi,cancel_order
+"I want to terminate my order, please.",cancel_order
+Main apne liye abhi orde cancel karna chahta hoon,cancel_order
+Order ko abb hi rakhna hai nahi,cancel_order
+Ab main apni orde withdraw karne ke liye aaya hoon,cancel_order
+Main kya sakta hoon apne order ko abb hi cancel karna chahta hoon,cancel_order
+Mujhe apni orde ko terminate karne ki zarurat hai,cancel_order
+"I want to stop my order, please.",cancel_order
+Kya main apni order rakh sakta hoon,cancel_order
+Main kya sakta hoon apne liye abhi orde cancel karna chahta hoon,cancel_order
+Ab main apni order ko cancel karne ke liye aaya hoon,cancel_order
+Mujhe apni orde ko abb hi rakhna hai nahi,cancel_order
+Main kya sakta hoon apne order ko terminate karne ke liye aaya hoon,cancel_order
+I want to cancel my current order.,cancel_order
+"I want to cancel my order, it was a wrong product.",cancel_order
+"Maine ghar pe niyamit delivery nahi mila hai, kya main yeh order rakh sakta hoon?",cancel_order
+"Stop the delivery, I don't need this product anymore.",cancel_order
+Meri ek aur dukaan se kharidne ke baad order cancel karne ka option nahi aaya hai!,cancel_order
+"I want to withdraw my order, it was a mistake.",cancel_order
+"Yeh product sahi nahi mila hai, please cancel yeh order.",cancel_order
+Kya main inme se ek existing order ko terminate kar sakta hoon?,cancel_order
+"Main apne order ko rakhna chahta hoon, yeh cancel karna nahi hai.",cancel_order
+The product didn't match what I wanted so I want to cancel the order.,cancel_order
+"Cancel the order abhi, yeh naye product chahiye nahin hai!",cancel_order
+Can I change the delivery date?,modify_order
+Maine order ko thoda modify karna hoga.,modify_order
+"Dude, can you edit this address?",modify_order
+Mujhe apne order me thoda change karvana hai.,modify_order
+Can I modify the shipping details?,modify_order
+Kya main apni order me thoda update kar sakta hoon?,modify_order
+Can you replace one of these items?,modify_order
+Meri order ko edit karna hai.,modify_order
+What's the process to update an order?,modify_order
+Kya main apne order me thoda badal sakta hoon?,modify_order
+How do I change my shipping address?,modify_order
+"Maine ek galti ki hai, kya main ise correct kar sakta hoon?",modify_order
+Can I modify the payment method?,modify_order
+Mujhe apne order me thoda thoda change karvana hai.,modify_order
+What's the form to edit my order details?,modify_order
+Kya main apni order me thoda replace kar sakta hoon?,modify_order
+How do I update my shipping information?,modify_order
+"Maine ek mistake ki hai, kya main ise correct kar sakta hoon?",modify_order
+Can you edit the order contents for me?,modify_order
+"Mere paas koi galti ho gayi hai, kya main ise correct kar sakta hoon?",modify_order
+Can I change the delivery time?,modify_order
+Mujhe apne order me thoda badalna hai.,modify_order
+How do I edit my payment information?,modify_order
+Can you update the shipping address for me?,modify_order
+"Maine ek galti ki hai, kya main ise replace kar sakta hoon?",modify_order
+Mere order ko thoda update karna hoga.,modify_order
+Can I edit the shipping details for myself?,modify_order
+Kya main apne order me thoda change kar sakta hoon?,modify_order
+How do I modify my payment method?,modify_order
+"Maine ek mistake ki hai, kya main ise update kar sakta hoon?",modify_order
+Can you help me edit the order contents?,modify_order
+Mujhe apne order me thoda replace karna hai.,modify_order
+How do I change my delivery address?,modify_order
+"Maine ek galti ki hai, kya main ise edit kar sakta hoon?",modify_order
+Kya main apne order me thoda update kar sakta hoon?,modify_order
+Can I modify the delivery information for myself?,modify_order
+"Maine ek mistake ki hai, kya main ise replace kar sakta hoon?",modify_order
+Can I change the address for my order?,modify_order
+Maine order ki delivery date badalne ke liye kya karun?,modify_order
+"I wanna edit the item in my order, please help",modify_order
+Can I replace one of the items in my order?,modify_order
+Meri order me ek cheez badalne ki zaroorat hai,modify_order
+How do I modify the delivery date for my order?,modify_order
+Kitni paheli hai yeh order modify karwane ka?,modify_order
+Can you update the quantity of an item in my order?,modify_order
+"Maine apne order me ek cheez bharvai thi, ab usse badalna hai",modify_order
+How do I change the shipping address for my order?,modify_order
+Kya main apne order ki delivery date badal sakte hain?,modify_order
+I want to modify the payment method for my order,modify_order
+"Maine yeh order diya tha, lekin maine sochne ki zaroorat hai",modify_order
+Can you help me modify the delivery time for my order?,modify_order
+"Maine ek cheez add karvai thi, ab main use remove karna chahta hoon",modify_order
+Yeh order modify karne ke liye mujhe kon sa process follow karna hai?,modify_order
+Kya main apne order ki delivery address badal sakta hoon?,modify_order
+Can you update the item details for my order?,modify_order
+"Maine ek cheez change karni hai, lekin main confuse ho raha hoon",modify_order
+How do I modify the billing information for my order?,modify_order
+"Yeh order mein ek cheez badalne ki zaroorat hai, please help",modify_order
+Can you change the delivery location for my order?,modify_order
+"Maine apne order me ek cheez add karvai thi, ab main use remove karna chahta hoon",modify_order
+Kya main apne order ki delivery date badal sakta hoon?,modify_order
+How do I update the item name for my order?,modify_order
+Can you replace one of the items in my order with another one?,modify_order
+Can you update the shipping details for my order?,modify_order
+How do I modify the payment method for my order?,modify_order
+Want to re-order the blue shirt I bought last week.,reorder
+"Kitna dil gaya, mujhe phir se usi tiffin set ki zaroorat hai.",reorder
+Meri chhoti bahan ne use karne ka diya hoga toh do sabhi ka re-order karein?,reorder
+Can you help me reorder my previous purchase of socks.,reorder
+"Mujhe phir se vah chappal ki zaroorat hai, uski price batao.",reorder
+I want to re-order the dress that I bought two weeks ago.,reorder
+"Kitna laga hoga phir se usi danda ki, batao mujhe.",reorder
+Do main ka repeat order karein na?,reorder
+Want to re-order the gift I sent for my brother's birthday.,reorder
+"Mujhe phir se vah laptop ki zaroorat hai, aur batao kaise karke le aayen?",reorder
+Can I please reorder the coffee maker I bought last month?,reorder
+Kitna dil gaya hai woh kapde phir se le jayein na.,reorder
+"I'm looking to reorder the phone case I bought last week, thanks!",reorder
+"Mujhe phir se vah sofa ki zaroorat hai, aur batao kitna laga hoga.",reorder
+Want to reorder the perfume I bought for my mom.,reorder
+"Mujhe phir se usi dandruff oil ki zaroorat hai, isme kitna laga hoga?",reorder
+Can you help me re-order the books I bought for my daughter's school project?,reorder
+"Kitna pata hai phir se vah TV ki zaroorat hai, aur batao kaise le aayen.",reorder
+I want to reorder the bed sheets that I bought last month.,reorder
+"Mujhe phir se vah toaster ki zaroorat hai, aur batao kitna laga hoga.",reorder
+Want to re-order the birthday gift I sent for my friend's birthday.,reorder
+"Mujhe phir se vah curtains ki zaroorat hai, aur batao kaise karke le aayen?",reorder
+Can I please reorder the Christmas decorations I bought last year?,reorder
+Kitna dil gaya hai woh shoes phir se le jayein na.,reorder
+I'm looking to reorder the wedding gift I sent for my cousin's wedding.,reorder
+"Mujhe phir se vah desk ki zaroorat hai, aur batao kitna laga hoga.",reorder
+Want to reorder the new phone I bought last week.,reorder
+"Mujhe phir se vah kitchen utensils ki zaroorat hai, aur batao kaise le aayen.",reorder
+Can you help me re-order the school uniform I bought for my son?,reorder
+"Kitna laga hoga phir se usi laptop ki, batao mujhe.",reorder
+Want to reorder the gift I sent for my boss's birthday.,reorder
+"Mujhe phir se vah dining table ki zaroorat hai, aur batao kitna laga hoga.",reorder
+Can I please reorder the wedding gift I sent for my sister's wedding?,reorder
+Kitna dil gaya hai woh TV phir se le jayein na.,reorder
+I'm looking to reorder the baby clothes I bought last month.,reorder
+"Mujhe phir se vah TV stand ki zaroorat hai, aur batao kitna laga hoga.",reorder
+Want to reorder the birthday gift I sent for my neighbor's kid's birthday.,reorder
+"Mujhe phir se vah sofa set ki zaroorat hai, aur batao kaise le aayen.",reorder
+Can you help me re-order the school bag I bought for my daughter?,reorder
+I'd like to reorder my previous purchase.,reorder
+"Maine pehle se kaam aaya tha, kya mein wapas order kar sakta hoon?",reorder
+Kya mujhe meri pichle order ki repeat karne ki facility mil sakti hai?,reorder
+I want to reorder the same products I bought last week.,reorder
+"Main wapas se aayega, apni pehle order ko repeat karne ke liye kya procedure hai?",reorder
+Can I reorder my previous purchase with the same payment method?,reorder
+"Maine phle kaam aaya tha, ab kya main wapas se order kar sakta hoon?",reorder
+What is the process to reorder my previous purchase?,reorder
+How can I repeat my last order?,reorder
+Mujhe meri pehle order ki repeat karne ke liye kya saman ki jarurat padegi?,reorder
+"I'm trying to reorder my previous purchase, but it's not working.",reorder
+Kya main apni pehle order ko wapas se lagu kar sakta hoon?,reorder
+Can I reorder with a different shipping address?,reorder
+How long does it take to process a reorder request?,reorder
+Mujhe apni pehle order ki repeat karne ke liye kya samay lagta hai?,reorder
+I'd like to reorder my favorite product.,reorder
+Can I change the quantity of items in my reorder request?,reorder
+Main apni pehle order ko wapas se lagu kar sakta hoon kya?,reorder
+What is the status of my previous reorder request?,reorder
+Mujhe apni pehle order ki repeat karne ke liye kya fee lagti hai?,reorder
+Can I reorder a product that is currently out of stock?,reorder
+How do I cancel my previous reorder request?,reorder
+Can I reorder with a different payment method?,reorder
+What is the expected delivery time for my reorder request?,reorder
+Can I add a new item to my reorder request?,reorder
+How can I track the status of my reorder request?,reorder
+Can I reorder a gift that was previously purchased?,reorder
+What is the return policy for my reorder request?,reorder
+Can I use a promo code on my reorder request?,reorder
+How do I change the shipping address for my reorder request?,reorder
+Can I reorder my previous purchase of shoes?,reorder
+Maine ek se kya karana hai? Mujhe apne purane order ki baar se naya order dene do.,reorder
+"Can you repeat my last order, please?",reorder
+Mujhe mere purane phone case ka naya order lena hai.,reorder
+I'd like to reorder the same items I bought last time.,reorder
+Kya main apne purane order ki baar se naya order dene do?,reorder
+Can you help me reorder a previous purchase?,reorder
+"Maine ek phone charger kiya tha, main ise dabaav se naya order lena chahta hoon.",reorder
+Can I reorder the last order again?,reorder
+Mujhe my previous laptop keyboard ki naya order karna hai.,reorder
+I want to repeat the same order I placed last week.,reorder
+Kya mujhe mera purana book ka naya order mil sakta hai?,reorder
+Can you help me reorder my previous purchase of clothes?,reorder
+Mujhe apne purane speaker ki baar se naya order dene do.,reorder
+I'd like to buy the same items I bought last time.,reorder
+Kya main apne purane headband ka naya order lena chahta hoon?,reorder
+Can you reorder a previous purchase for me?,reorder
+"Maine ek phone case diya tha, main ise dabaav se naya order lena chahta hoon.",reorder
+I want to reorder the same items from my previous purchase.,reorder
+Kya mujhe mera purana watch ka naya order mil sakta hai?,reorder
+"Can you repeat my last order, please help me?",reorder
+Mujhe apne purane laptop mouse ki baar se naya order dene do.,reorder
+I'd like to place a new order for the same items I bought last time.,reorder
+"Maine ek headphone kiya tha, main ise dabaav se naya order lena chahta hoon.",reorder
+Can you help me reorder a purchase I made last month?,reorder
+Kya mujhe mera purana phone ki naya order mil sakta hai?,reorder
+Mujhe apne purane gaming keyboard ki baar se naya order dene do.,reorder
+I want to reorder the same items from my previous purchase again.,reorder
+Can you repeat my last order and send me a new one?,reorder
+"Maine ek laptop cooler kiya tha, main ise dabaav se naya order lena chahta hoon.",reorder
+Kya mujhe mera purana wallet ka naya order mil sakta hai?,reorder
+Can you help me reorder a purchase I made online?,reorder
+Mujhe apne purane headphones ki baar se naya order dene do.,reorder
+Can I reorder my previous purchase from your website?,reorder
+Mujhe purane kaam kaa phir se khareedna hai.,reorder
+I want to place order again for my earlier purchase.,reorder
+Kya main apne purane kaam kaa phir se khareed sakta hoon?,reorder
+How do I reorder the items I bought last week?,reorder
+Main apne purane order ka phir se khareedaana chahta hoon.,reorder
+Can you help me reorder a past purchase?,reorder
+"Purane order kiya tha, ab phir se kuchh khareedna chahta hoon.",reorder
+I'd like to reorder a previous purchase with discount.,reorder
+I want to repeat my order from last month.,reorder
+Mujhe apne purane kaam kaa phir se khareedna hai.,reorder
+Can I reorder a cancelled order?,reorder
+Main apne purane order ke liye phir se khareedaana chahta hoon.,reorder
+I'd like to buy the same thing again.,reorder
+"Purane kaam kiya tha, ab phir se kuchh khareedna chahta hoon.",reorder
+Can you help me reorder a past purchase with refund?,reorder
+Kya main apne purane order ka phir se khareed sakta hoon?,reorder
+I want to repeat my previous purchase.,reorder
+How do I reorder a cancelled order?,reorder
+"I want to buy the same thing again, please.",reorder
+Can I get a repeat order of my previous purchase?,reorder
+I'd like to reorder a past purchase with warranty.,reorder
+Can you help me reorder a previous purchase with delivery issues?,reorder
+I want to repeat my previous purchase with same quantity.,reorder
+How do I reorder a previous purchase with exchange?,reorder
+I want to buy the same thing again without any issues.,reorder
+Can I reorder a previous purchase with damaged product?,reorder
+Kya main apne purane order dekh sakta hoon?,order_history
+"Main kaun-se order karke aaye the, mujhe pata chala?",order_history
+Meri purane order kahaan hain? Mujhe unki list de do.,order_history
+Main apne purchase history ko kaise dekhu?,order_history
+Mujhe apni pehle order ki jaankari chahiye.,order_history
+Kya main apne purchase history par report dekh sakta hoon?,order_history
+Mujhe meri sabse pehle order ki detail chahiye.,order_history
+Main apni past orders ko kaise dekh sakta hoon?,order_history
+Mujhe meri order history me se ek specific order ka record chahiye.,order_history
+Kya main apne purchase ki jaankari dekh sakta hoon?,order_history
+Mujhe meri sabhi order ki list chahiye.,order_history
+Main apne history ko kaise check kar sakta hoon?,order_history
+Mujhe meri pehle purchase ki date chahiye.,order_history
+Kya main apne past orders ko export kar sakta hoon?,order_history
+Mujhe meri sabhi purchase ki jaankari chahiye.,order_history
+Main apne previous order ko kaise cancel kar sakta hoon?,order_history
+Mujhe meri purchase history me se ek specific date ka record chahiye.,order_history
+Kya main apne history par report dekh sakta hoon?,order_history
+Mujhe meri sabse last order ki detail chahiye.,order_history
+Main apne history ko kaise sort kar sakta hoon?,order_history
+Mujhe meri pehle purchase ki jaankari chahiye.,order_history
+Kya main apne history ko export kar sakta hoon?,order_history
+Mujhe meri sabhi order ki detail chahiye.,order_history
+Main apne purchase history ko kaise check kar sakta hoon?,order_history
+Mujhe meri last order ki date chahiye.,order_history
+Kya main apne history ko search kar sakta hoon?,order_history
+Mujhe meri sabhi purchase ki list chahiye.,order_history
+Main apne history ko kaise filter kar sakta hoon?,order_history
+Mujhe meri pehle order ki date chahiye.,order_history
+Kya main apne history par filter dekh sakta hoon?,order_history
+Main apne previous purchase ko kaise cancel kar sakta hoon?,order_history
+Mujhe mera puraani khareedari dekhna hai,order_history
+Mainne pehle kitne orders diya hoon?,order_history
+Can I see my past purchases online?,order_history
+Mera sabhi khareedari dekhna hai,order_history
+I want to view previous orders on app,order_history
+हूपे शिं नगार्ा विा,order_history
+How can I see my past orders?,order_history
+Mere previous ka order dekhna hai,order_history
+Can you show me my purchase history?,order_history
+सी गोत्विा,order_history
+I'd like to view my past orders online,order_history
+Mera pichle khareedari dekhne ke liye kya karke rakha hai?,order_history
+Can I see my purchase history on website?,order_history
+हूपे यार्ा विैएट,order_history
+Mere previous orders ko dekhna hai,order_history
+How do I check my order history?,order_history
+हूपे शिं जार्ा,order_history
+Can I see previous purchase on mobile app?,order_history
+I want to view my order history,order_history
+सी जधार्ा,order_history
+Mere previous orders dekhne ke liye kya karke rakha hai?,order_history
+I'd like to view my past purchase history,order_history
+Can you show me my previous orders?,order_history
+हूपे विा,order_history
+Mera sabhi ka order dekhna hai,order_history
+Can I see my previous purchase history?,order_history
+हूपे शिं,order_history
+How do I view my order history?,order_history
+Can you show me my previous purchase?,order_history
+I want to view my previous orders online,order_history
+Can I see past orders on app?,order_history
+हूपे जार्ा,order_history
+Mere past orders dekhne ke liye kya karke rakha hai?,order_history
+How can I view my order history?,order_history
+I want to see my past orders.,order_history
+Kya mein apne purv gothishein dekh sakta hoon?,order_history
+Dikha dijiye meri pehle purchase ki jankari.,order_history
+Meri history kyu nahi dik rahi hai?,order_history
+I need to see all my past purchases.,order_history
+"Maine apne orders ka hisaab karna hai, aapki madad karenge?",order_history
+Can you display my order history?,order_history
+Dekho ki main kitni sabse pahle purchase ki thi.,order_history
+What about showing me my past orders and purchases?,order_history
+Abhi mujhe meri purv gothishein aur khareedari ki jankari ki jarurat hai.,order_history
+I want to view my order history online.,order_history
+Mere pehle orders ka darjaatv kyu nahin hota?,order_history
+Kya aap mere purve purchase ki jankari de sakte hain?,order_history
+Can you provide me with my order history details?,order_history
+Mujhe apni pehle khareedariyon ka anubhav karna hai.,order_history
+Where can I view my previous orders and purchases?,order_history
+"Maine kuch purchase kiya tha, ab mujhe unki history dekhni hai.",order_history
+Abhi mere pass sabse pehle order ka number nahin hai.,order_history
+Is there a way to view my past purchases and orders?,order_history
+Dikha dijiye ki main kitna samay se purchase kar raha hoon.,order_history
+Mujhe apni purv gothishein aur khareedariyon ka hisaab karna hai.,order_history
+What about showing me my order history for past 6 months?,order_history
+I want to see all my previous orders details,order_history
+Mujhe apne past purchase ki jankari chahiye.,order_history
+Kya aap mere purve khareedariyon aur gothishon ka darjaatv de sakte hain?,order_history
+Maine apne purchase ke liye order number ya password bhul gaya tha.,order_history
+Can you show me my previous orders timeline?,order_history
+Abhi mujhe meri purve khareedariyon aur gothishon ka hisaab karna hai.,order_history
+Mujhe apne order history ki jankari dijiye.,order_history
+I want to view my past orders and their details,order_history
+Mere purv gothishein aur khareedariyon ka darjaatv kyu nahi hota?,order_history
+Abhi mujhe meri pehle purchase ki jankari dijiye.,order_history
+Maine pehle order ki jankari dena hai.,order_history
+Mujhe mera pehle se liya gaya product dikhana hai.,order_history
+Maine kahaan se order kiya tha wahi jankari dijiye?,order_history
+Humne kitne din pehle kuch order ki thi wo dekhana hai.,order_history
+"Maine apni history dekhna chahta hoon, iske liye kya kar sakte hain?",order_history
+Meri pehli order ki date aur samay kya hai?,order_history
+Mere upar previous purchase ke data dikhayein.,order_history
+Maine apne account se pehle kitni order ki thi?,order_history
+Mujhe my previous orders list dikhana hai.,order_history
+Meri history ke andar product ka name kya tha?,order_history
+"Maine yadi pehle order kiya tha, toh uski jankari dijiye.",order_history
+Mujhe aapki website par pehli se liye gaya product dikhana hai.,order_history
+"Maine ek mahine ke pahle order kiya tha, iska record dekhna chahta hoon.",order_history
+Mera pehle se liya gaya product ka invoice dikhana hai.,order_history
+"Maine aapki website par ek hi product 3 baar order kiya tha, iska detail dekhna chahta hoon.",order_history
+"Humne yadi pehle product ka order kiya tha, toh uski jankari dijiye?",order_history
+Mujhe apni history dikhane ke liye kya kar sakte hain?,order_history
+"Maine ek mahine pehle order kiya tha, iska record dekhna chahta hoon.",order_history
+"Mere upar previous purchase ke data dikhayein, agar ho sakta hai.",order_history
+Meri history ke andar product ka price kya tha?,order_history
+"Mujhe aapki website par pehla order kiya tha, uska record dekhna chahta hoon.",order_history
+"Maine ek hi product 3 baar order kiya tha, iska detail dekhana chahta hoon.",order_history
+Mera pehle se liye gaya product ka invoice dikhna hai.,order_history
+"Humne yadi pehli order kiya tha, toh uski jankari dijiye.",order_history
+"Mujhe aapki website par ek mahine ke pahle order kiya tha, iska record dekhna chahta hoon.",order_history
+Meri previous purchase ke data dikhayein.,order_history
+"Humne yadi pehla product ka order kiya tha, toh uski jankari dijiye?",order_history
+"Maine aapki website par ek mahine ke pahle order kiya tha, iska record dekhna chahta hoon.",order_history
+Mera pehle se liye gaya product ka invoice dikhana hai.,order_history
+"Maine ek hi product 3 baar order kiya tha, iska detail dekhna chahta hoon.",order_history
+सा मकोंयऍ देग पाज,order_history
+What's my purchase history like?,order_history
+मेरी पिछली खरीदारी की जानकारी कैसे देख सकता हूँ?,order_history
+I need to see my past orders.,order_history
+देग मकों यऍ ारुत,order_history
+Can I get a list of all my orders?,order_history
+जु देग पाज भ्लए,order_history
+How do I view my past purchases?,order_history
+मेरी खरीदारी के इतिहास में देग लएत मकों पि?,order_history
+Can you show me my order history?,order_history
+सा देग पि भ्लए,order_history
+मेरी पिछली खरीदारी के बारे में जानकारी दीजिए,order_history
+Can I see my previous orders?,order_history
+देग लएत मकों पि,order_history
+I want to see my order history.,order_history
+सा देग भ्लए,order_history
+Can you show my purchase history?,order_history
+मकों देग सा,order_history
+मेरी खरीदारी का इतिहास बताएं,order_history
+Can I get a list of all my previous orders?,order_history
+सा यऍ देग पाज,order_history
+How do I view my purchase history?,order_history
+भ्लए देग मकों,order_history
+मेरी खरीदारी के इतिहास में देग सा यऍ?,order_history
+देग लएत मकों सा,order_history
+I want to see my past purchases.,order_history
+देग सा यऍ,order_history
+How do I access my order history?,order_history
+देग पाज भ्लए,order_history
+Can you show me my past orders?,order_history
+देग यऍ सा,order_history
+What is my purchase history like?,order_history
+I need to see my order history.,order_history
+मकों देग,order_history
+Maine pehle kitne orders ke liye request karna hai?,order_history
+Kya main apni purani orders dekh sakta hoon?,order_history
+My past orders kaha pehle dekhne ko milege?,order_history
+Maine pehle kitna saman khareedha hai?,order_history
+Kya main apni purchase history dekh sakta hoon?,order_history
+Mujhe apne pehle orders ki details chahiye.,order_history
+Maine aapke product se kitne orders ke liye request kar lete hain?,order_history
+My previous purchase kaha check kar sakte hain?,order_history
+Mujhe mere pehle orders ki jaankari chahiye.,order_history
+Main aapke website par se kitne orders ke liye request karta hoon?,order_history
+Kya main apni purchase history access kar sakta hoon?,order_history
+Maine aapke website par se itne orders ke liye request kiya hai.,order_history
+Mujhe apni pehle order details dikhayein.,order_history
+Kya main aapke product se purchase history dekh sakta hoon?,order_history
+Mujhe mere past orders ki jaankari chahiye.,order_history
+Main aapke store par se kitne orders ke liye request karta hoon?,order_history
+Kya main aapki website par se purchase history dekh sakta hoon?,order_history
+Mujhe apne pehle orders ke bare me pata chahiye.,order_history
+Maine itne saman aapke product se khareedha hai?,order_history
+Kya main apni purchase history check kar sakta hoon?,order_history
+Mujhe mere previous orders ki details chahiye.,order_history
+Main aapke website par se purchase ke liye kitne orders ke request karta hoon?,order_history
+Kya main apni past orders dekh sakta hoon?,order_history
+Mujhe meri purchase history dikhayein.,order_history
+Maine aapke product se kitne saman khareedha hai?,order_history
+Kya main apni purani orders check kar sakta hoon?,order_history
+Mujhe mere previous purchase ke bare me jaankari chahiye.,order_history
+Kya main apna purchase history dekh sakta hoon?,order_history
+Mujhe meri past orders ki details chahiye.,order_history
+Main aapki website par se purchase ke liye kitne requests kar lete hain?,order_history
+Kya main apni previous orders dekh sakta hoon?,order_history
+Mujhe meri purchase history check karna hai.,order_history
+Main aapke product se purchase ke liye kitne orders ke request karta hoon?,order_history
+Kya main apna purchase history check kar sakta hoon?,order_history
+Mujhe mere pehle purchases ki jaankari chahiye.,order_history
+Main aapke store par se purchase ke liye kitne orders ke request karta hoon?,order_history
+Kya main apni past purchases dekh sakta hoon?,order_history
+Maine pehle 3 dino se kuchh nahi order kiya hai.,order_history
+Mera pehle order kab se tha?,order_history
+"My previous orders, please help me find out.",order_history
+"Maine bahut saari cheezon ka order kiya hai, history de do.",order_history
+Past purchases ke liye mera history kahan hai?,order_history
+Abhi tak ki last 5 orders kya the?,order_history
+Mujhe pehle ka order chahiye.,order_history
+"Maine pehle ke month mein 2 orders di hain, unki history kya hai?",order_history
+Kya aapka platform past orders ka record rakh sakta hai?,order_history
+"Maine pehle keh diya tha, lekin ab mere paas uska history nahi hai.",order_history
+Mera last order kab se tha?,order_history
+Abhi tak ki sabhi orders kya the?,order_history
+"Maine pehle ka order todi yaad hai, lekin yahaan par nahi dekh raha.",order_history
+Mera history kahan se download kar sakta hoon?,order_history
+"Maine 5 dino pehle hi ek order diya tha, lekin abhi tak uska history nahi dekh raha.",order_history
+Abhi tak ki sabse pehle order kya tha?,order_history
+"Maine dono pehle ka order diya tha, history de do.",order_history
+Past orders ke liye mujhe ek list chahiye.,order_history
+Abhi tak ki sabse pehle 2 orders kya the?,order_history
+Mera pehle ka order number kya tha?,order_history
+Kya aapka platform dono pehle ka order de sakta hai?,order_history
+Past 2 orders ke liye mujhe ek list chahiye.,order_history
+"Maine doh dino se pehle ek order diya tha, lekin abhi tak uska history nahi dekh raha.",order_history
+Abhi ta ke sabse pehle orders kya the?,order_history
+"Maine 7 dino se pehle ek order diya tha, lekin abhi tak uska history nahi dekh raha.",order_history
+Abhi ta ke sabse pehale orders kya the?,order_history
+Mera history kab se start hoga?,order_history
+"Maine pehle ka order diya tha, lekin yahaan par nahi dekh raha.",order_history
+Past orders ko kaise dekhu?,order_history
+Abhi ta ki sabse pehali order kya thi?,order_history
+"Maine dono ka order diya tha, history de do.",order_history
+Kab se aapka platform past orders ko store start kar deta hai?,order_history
+"Maine pehli baar ek order diya tha, ab mere paas uska history nahi hai.",order_history
+Kya aapka platform dono orders de sakta hai?,order_history
+Maine pehle ka order number kahan se pata kar sakta hoon?,order_history
+Abhi ta ki sabse pehali 5 orders kya the?,order_history
+Can you show me my past orders please?,order_history
+मैं अपने पिछले ऑर्डर देख सकता हूँ?,order_history
+Maine aaj se pehle kaunsa order diya tha?,order_history
+I'd like to view my previous purchase history.,order_history
+मेरा पिछला ऑर्डर कौन सा था?,order_history
+"My order was cancelled, can I get a refund?",order_history
+मैं अपने पूर्व ऑर्डर्स में कुछ खोज रहा हूँ।,order_history
+Could you please show me my past orders list?,order_history
+मैं अपने इतिहास ऑर्डर को देख सकता हूँ।,order_history
+Where is my previous order located?,order_history
+Maine apni पिछली खरीदारी का इतिहास देखा जा सकता है।,order_history
+How do I access my previous orders history?,order_history
+मेरे पिछले ऑर्डर्स की सूची मुझे दिखाएं。,order_history
+"Can I see my past orders, including cancelled ones?",order_history
+मैं अपनी पिछली ऑर्डर्स को फिर से देख सकता हूँ।,order_history
+Maine pehle order dekhne ka tareeka kya hai?,order_history
+"My order is delayed, I want it today.",delivery_delay
+Ghar pe delivery kab aayega?,delivery_delay
+Kitna slow hai yeh delivery ka process!,delivery_delay
+"My item is late, when will it arrive?",delivery_delay
+"Delivery delay hua hai, kuchh kar sakte hain?",delivery_delay
+Slow delivery pehle se hi ki janti thi.,delivery_delay
+Deliveries always take so long these days.,delivery_delay
+Kitni der tak aayega yeh order?,delivery_delay
+Why is the delivery taking so long now?,delivery_delay
+"Delivery delay ho gai hai, kya kar sakte hain?",delivery_delay
+What's going on with this delayed delivery?,delivery_delay
+Mere order ki delivery kab hogi?,delivery_delay
+"This delayed delivery is ridiculous, it's taking ages.",delivery_delay
+Delivery ki prabhaavita wajah kya hai?,delivery_delay
+Aayurvedik products delivery ke liye kitni der lete hain?,delivery_delay
+Yeh slow delivery se kab tak nipta ho ga.,delivery_delay
+"My parcel is stuck in transit, when will it arrive?",delivery_delay
+Aapki team kitne din me delivery deti hai?,delivery_delay
+Delivery ki tarikh kab se kab tak hai?,delivery_delay
+Kab aayega yeh delayed order?,delivery_delay
+Kitni der mein delivery hota hai yeh saare products ke liye.,delivery_delay
+Why is my delivery taking so long to arrive?,delivery_delay
+My order ki delivery kab hogi please update me!,delivery_delay
+Yeh delivery delay se kaise nipta ho ga.,delivery_delay
+"This delivery is taking forever, can you help?",delivery_delay
+Aapke pas ye kitne din ke liye delay hai?,delivery_delay
+Kab aayega yeh delayed order mujhe bataye!,delivery_delay
+Kitna der lete hain delivery ke liye?,delivery_delay
+Yeh delayed delivery se kab tak nipta ho ga.,delivery_delay
+Aapki company ka products delivery kitna der lete hain?,delivery_delay
+Why is this order taking so long to arrive?,delivery_delay
+Delivery delayed kaise theek kar sakte hain?,delivery_delay
+Mere order ki delivery kab hogi aap update karo.,delivery_delay
+Yeh kitne din ke liye delay hai yeh products,delivery_delay
+"This slow delivery is killing me, it's taking ages!",delivery_delay
+Kitna der lete hain delivery ki prabhaavita wajah?,delivery_delay
+Aapke pas ye kitne din ke liye delay hai yeh order,delivery_delay
+"Delivery delayed, when will it arrive?",delivery_delay
+Meri order ki delivery late ho gayi hai.,delivery_delay
+Why is the delivery taking so slow?,delivery_delay
+"Mere pass package nahi aaya hai, kya delivery delay ho gaya tha?",delivery_delay
+"Delivery is late, when will I get it?",delivery_delay
+Kya mere order ki delivery 1 din mein ho jaayega?,delivery_delay
+Package is taking too long to arrive.,delivery_delay
+Mere product ka delivery delay kaha se ho gaya hai?,delivery_delay
+"Delivery is delayed, what's the reason?",delivery_delay
+"Product ki delivery late ho gayi hai, kya kar sakte hain?",delivery_delay
+Why has my order been delayed for 5 days?,delivery_delay
+Mere pass product ka delivery nahi aaya hai.,delivery_delay
+When can I expect the delivery to arrive?,delivery_delay
+Kya mere order ki delivery 2 din mein ho jaayega?,delivery_delay
+I ordered something but still no delivery.,delivery_delay
+Mere product ka delivery delay kaha se hai?,delivery_delay
+What's the reason for the delayed delivery?,delivery_delay
+Why is my order taking so long to arrive?,delivery_delay
+"Mere order ki delivery late ho gayi hai, kya kar sakte hain?",delivery_delay
+"Delivery is delayed, what can I do now?",delivery_delay
+"Product not delivered yet, what's the problem?",delivery_delay
+Kab tak mere order ki delivery ho jaayegi?,delivery_delay
+Why has my package been delayed for so long?,delivery_delay
+Mere product ka delivery delay kaha se gaya hai?,delivery_delay
+When will the delayed package arrive?,delivery_delay
+I paid for express shipping but it's still late.,delivery_delay
+Kya mere order ki delivery 3 din mein ho jaayega?,delivery_delay
+"Mere order ka delivery delayed hai, kya kar sakte hain?",delivery_delay
+"Delivery is taking too long, what's going on?",delivery_delay
+Why was my order delayed for a week?,delivery_delay
+What can I do about the delayed delivery?,delivery_delay
+I'm still waiting for my order to arrive.,delivery_delay
+"My order is delayed, I want to know the reason.",delivery_delay
+Delivery ka time laga diya tha par abhi tak nahi mila.,delivery_delay
+"Kuchh kheen hain delivery, kya ho gaya hai?",delivery_delay
+My package was supposed to arrive yesterday but didn't.,delivery_delay
+Mere order ki delivery late hogi kya?,delivery_delay
+Kyun delivery pehle se time par nahi aaya?,delivery_delay
+I'm concerned about my delayed shipment. What's going on?,delivery_delay
+"Delivery ki wajah kya hai, iski jaankari de do.",delivery_delay
+Why did my delivery take so long to arrive?,delivery_delay
+Mere order ki delivery abhi tak nahi mili.,delivery_delay
+Kya koi issue hai delivery mein jo kehde raha hai?,delivery_delay
+I was expecting my delivery yesterday but it's not here yet.,delivery_delay
+Delivery ki wajah batayein. Main bahut pareshan hu.,delivery_delay
+"My package has been delayed, what can I do?",delivery_delay
+Abhi tak mere order ki delivery nahi hui hai.,delivery_delay
+Kyun aapka delivery time pehle se zyada ho gaya hai?,delivery_delay
+Delivery mein delay kya hai? Main abhi tak wait kar raha hoon.,delivery_delay
+I'm extremely frustrated with the delayed delivery service!,delivery_delay
+Mere order ki delivery ki wajah kya hai?,delivery_delay
+Why is my delivery taking so long to arrive? It's been days.,delivery_delay
+Kyun aapke delivery time pehle se zyada ho gaya hai?,delivery_delay
+I ordered something weeks ago and still haven't received it.,delivery_delay
+Mere order ki delivery ki date kahaan se start hogi?,delivery_delay
+What's going on with my delayed shipment? It's been ages!,delivery_delay
+Aapki delivery service mein kitna time lagta hai?,delivery_delay
+"Abhi tak mere order ki delivery nahi hui hai, yeh kyon ho raha hai?",delivery_delay
+Delivery mein delay kyu aata hai? Aapko kya karne ki jarurat padti hai?,delivery_delay
+My package was supposed to arrive 3 days ago but hasn't.,delivery_delay
+Kyun aapki delivery time pehle se zyada ho gayi hai?,delivery_delay
+Main bahut pareshan hoon ki mere order ki delivery nahi hui hai.,delivery_delay
+Kya koi issue hai aapke delivery mein?,delivery_delay
+I want to know why my package is taking so long to arrive.,delivery_delay
+Mere order ki delivery late hogi kya? Main abhi tak wait kar raha hoon.,delivery_delay
+Why did my delivery take so long to reach me? It's been days.,delivery_delay
+"Mere order ki delivery ki wajah kya hai, iski jaankari de do.",delivery_delay

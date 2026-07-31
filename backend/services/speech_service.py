@@ -4,9 +4,12 @@ FASTER WHISPER SPEECH SERVICE
 ==========================================================
 """
 
+from logging import info
 import os
 import shutil
 import subprocess
+
+from numpy import info
 
 from faster_whisper import WhisperModel
 
@@ -74,14 +77,15 @@ class SpeechService:
 
             vad_filter=True,
 
+            language=None,                    # Auto detect English/Hindi
+            condition_on_previous_text=False, # Prevent language drift
+            temperature=0.0,                  # More stable transcription
+
             vad_parameters=dict(
-
                 min_silence_duration_ms=300
-
             )
 
         )
-
         transcript = ""
 
         for segment in segments:
@@ -89,6 +93,8 @@ class SpeechService:
             transcript += segment.text + " "
 
         transcript = transcript.strip()
+        print(f"Detected Language: {info.language}")
+        print(f"Language Probability: {info.language_probability:.2f}")
 
         print("\nRaw Transcript:")
         print(transcript)

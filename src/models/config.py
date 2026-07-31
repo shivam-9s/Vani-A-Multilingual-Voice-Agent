@@ -1,10 +1,8 @@
-# ==========================================================
-# VANI - Project Configuration
-# ==========================================================
+from pathlib import Path
 
-# -------------------------------
-# HuggingFace Model
-# -------------------------------
+# ==========================================================
+# HUGGINGFACE MODEL
+# ==========================================================
 
 MODEL_NAME = "distilbert-base-multilingual-cased"
 
@@ -12,28 +10,28 @@ MODEL_NAME = "distilbert-base-multilingual-cased"
 # DATASET PATHS
 # ==========================================================
 
-RAW_DATASET = "datasets/raw/training_data.csv"
+RAW_DATASET = Path("datasets/raw/training_data.csv")
 
-CLEAN_DATASET = "datasets/raw/training_data.csv"
+CLEAN_DATASET = Path("datasets/raw/training_data.csv")
 
-INTENT_LIST = "datasets/intents/intent_list.csv"
+INTENT_LIST = Path("datasets/intents/intent_list.csv")
 
-TRAIN_FILE = "datasets/processed/train.csv"
+TRAIN_FILE = Path("datasets/processed/train.csv")
 
-TEST_FILE = "datasets/processed/test.csv"
+TEST_FILE = Path("datasets/processed/test.csv")
 
-REPORT_FOLDER = "datasets/reports"
+REPORT_FOLDER = Path("datasets/reports")
 
 # ==========================================================
 # MODEL PATHS
 # ==========================================================
 
-OUTPUT_DIR = "models/intent_classifier"
+OUTPUT_DIR = Path("models/intent_classifier")
 
-LABEL_ENCODER = "models/intent_classifier/label_encoder.pkl"
+LABEL_ENCODER = OUTPUT_DIR / "label_encoder.pkl"
 
 # ==========================================================
-# TRAINING PARAMETERS
+# TRAINING
 # ==========================================================
 
 MAX_LENGTH = 160
@@ -47,7 +45,7 @@ LEARNING_RATE = 1e-5
 RANDOM_SEED = 42
 
 # ==========================================================
-# PREDICTION SETTINGS
+# PREDICTION
 # ==========================================================
 
 TOP_K = 5

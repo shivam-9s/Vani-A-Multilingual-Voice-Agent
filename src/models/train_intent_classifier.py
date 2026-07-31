@@ -1,77 +1,106 @@
-import os
-import json
+"""
+============================================================
+INTENT CLASSIFIER TRAINER
+============================================================
+Fine-tunes DistilBERT Multilingual
+============================================================
+"""
+
+import numpy as np
+import evaluate
 
 from transformers import (
     AutoModelForSequenceClassification,
+    DataCollatorWithPadding,
     Trainer,
     TrainingArguments,
-    DataCollatorWithPadding
 )
 
 from src.models.config import (
     MODEL_NAME,
     OUTPUT_DIR,
     EPOCHS,
-    BATCH_SIZE,
     LEARNING_RATE,
-    RANDOM_SEED
+    BATCH_SIZE,
 )
 
 from src.models.dataset_loader import (
+    tokenizer,
     train_dataset,
     test_dataset,
-    tokenizer,
-    NUM_LABELS
+    NUM_LABELS,
 )
 
-from src.models.metrics import compute_metrics
-
-# =====================================================
-# Create Output Directory
-# =====================================================
-
-os.makedirs(OUTPUT_DIR, exist_ok=True)
-
-# =====================================================
-# Load Model
-# =====================================================
-
-print("=" * 60)
-print("Loading Pretrained Model...")
-print("=" * 60)
+# ==========================================================
+# LOAD MODEL
+# ==========================================================
 
 model = AutoModelForSequenceClassification.from_pretrained(
     MODEL_NAME,
-    num_labels=NUM_LABELS
+    num_labels=NUM_LABELS,
 )
 
-# =====================================================
-# Data Collator
-# =====================================================
+# ==========================================================
+# DATA COLLATOR
+# ==========================================================
 
 data_collator = DataCollatorWithPadding(
     tokenizer=tokenizer
 )
 
-# =====================================================
-# Training Arguments
-# =====================================================
+# ==========================================================
+# METRICS
+# ==========================================================
+
+accuracy_metric = evaluate.load("accuracy")
+precision_metric = evaluate.load("precision")
+recall_metric = evaluate.load("recall")
+f1_metric = evaluate.load("f1")
+
+
+def compute_metrics(eval_pred):
+    logits, labels = eval_pred
+
+    predictions = np.argmax(logits, axis=-1)
+
+    accuracy = accuracy_metric.compute(
+        predictions=predictions,
+        references=labels,
+    )["accuracy"]
+
+    precision = precision_metric.compute(
+        predictions=predictions,
+        references=labels,
+        average="weighted",
+    )["precision"]
+
+    recall = recall_metric.compute(
+        predictions=predictions,
+        references=labels,
+        average="weighted",
+    )["recall"]
+
+    f1 = f1_metric.compute(
+        predictions=predictions,
+        references=labels,
+        average="weighted",
+    )["f1"]
+
+    return {
+        "accuracy": accuracy,
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+    }
+
+
+# ==========================================================
+# TRAINING ARGUMENTS
+# ==========================================================
 
 training_args = TrainingArguments(
 
-    output_dir=OUTPUT_DIR,
-
-    do_train=True,
-
-    do_eval=True,
-
-    eval_strategy="epoch",
-
-    save_strategy="epoch",
-
-    logging_strategy="steps",
-
-    logging_steps=20,
+    output_dir=str(OUTPUT_DIR),
 
     num_train_epochs=EPOCHS,
 
@@ -80,6 +109,14 @@ training_args = TrainingArguments(
     per_device_train_batch_size=BATCH_SIZE,
 
     per_device_eval_batch_size=BATCH_SIZE,
+
+    eval_strategy="epoch",
+
+    save_strategy="epoch",
+
+    logging_strategy="steps",
+
+    logging_steps=50,
 
     load_best_model_at_end=True,
 
@@ -91,107 +128,54 @@ training_args = TrainingArguments(
 
     report_to="none",
 
-    seed=RANDOM_SEED
+    do_train=True,
+
+    do_eval=True,
+
+    seed=42,
+
 )
 
-# =====================================================
-# Trainer
-# =====================================================
+# ==========================================================
+# TRAINER
+# ==========================================================
 
 trainer = Trainer(
-
     model=model,
-
     args=training_args,
-
     train_dataset=train_dataset,
-
     eval_dataset=test_dataset,
-
     processing_class=tokenizer,
-
     data_collator=data_collator,
-
-    compute_metrics=compute_metrics
-
+    compute_metrics=compute_metrics,
 )
+# ==========================================================
+# TRAIN
+# ==========================================================
 
-# =====================================================
-# Train
-# =====================================================
-
-print("\n" + "=" * 60)
-print("Starting Training")
+print("=" * 60)
+print("TRAINING INTENT CLASSIFIER")
 print("=" * 60)
 
 trainer.train()
 
-# =====================================================
-# Evaluate
-# =====================================================
+print("\nTraining Completed!")
 
-print("\n" + "=" * 60)
-print("Evaluating Model")
-print("=" * 60)
+print("\nEvaluating Model...")
 
 results = trainer.evaluate()
 
-for key, value in results.items():
-    print(f"{key:<25} : {value}")
+print("\nEvaluation Results")
 
-# =====================================================
-# Save Model
-# =====================================================
+for key, value in results.items():
+    print(f"{key}: {value}")
 
 print("\nSaving Model...")
 
-trainer.save_model(OUTPUT_DIR)
+trainer.save_model(str(OUTPUT_DIR))
 
-tokenizer.save_pretrained(OUTPUT_DIR)
+tokenizer.save_pretrained(str(OUTPUT_DIR))
 
-# =====================================================
-# Save Training Metadata
-# =====================================================
+print("\nModel saved successfully!")
 
-metadata = {
-
-    "model_name": MODEL_NAME,
-
-    "epochs": EPOCHS,
-
-    "batch_size": BATCH_SIZE,
-
-    "learning_rate": LEARNING_RATE,
-
-    "num_labels": NUM_LABELS,
-
-    "seed": RANDOM_SEED,
-
-    "evaluation": results
-
-}
-
-with open(
-
-    os.path.join(
-        OUTPUT_DIR,
-        "training_metadata.json"
-    ),
-
-    "w"
-
-) as f:
-
-    json.dump(
-        metadata,
-        f,
-        indent=4
-    )
-
-print("\nTraining metadata saved.")
-
-print("=" * 60)
-print("Training Completed Successfully")
-print("=" * 60)
-
-print(f"\nModel saved to:\n{OUTPUT_DIR}")
+print(f"Location : {OUTPUT_DIR}")

@@ -1,42 +1,41 @@
-import os
-import joblib
+"""
+============================================================
+DATASET LOADER
+============================================================
+Loads train/test datasets and tokenizes them.
+============================================================
+"""
+
 import pandas as pd
 
-from datasets import Dataset
-from transformers import AutoTokenizer
 from sklearn.preprocessing import LabelEncoder
 
-from src.models.config import (
+from transformers import AutoTokenizer
+
+from torch.utils.data import Dataset
+
+from src.models.config import(
     MODEL_NAME,
     TRAIN_FILE,
     TEST_FILE,
     MAX_LENGTH,
-    LABEL_ENCODER
+    OUTPUT_DIR
 )
 
-# =====================================================
-# Load Tokenizer
-# =====================================================
+import joblib
 
-print("=" * 60)
-print("Loading Tokenizer")
-print("=" * 60)
 
-tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-
-# =====================================================
-# Load Train/Test CSV
-# =====================================================
+# --------------------------------------------------------
+# LOAD DATA
+# --------------------------------------------------------
 
 train_df = pd.read_csv(TRAIN_FILE)
 test_df = pd.read_csv(TEST_FILE)
 
-print(f"\nTraining Samples : {len(train_df)}")
-print(f"Testing Samples  : {len(test_df)}")
 
-# =====================================================
-# Encode Labels
-# =====================================================
+# --------------------------------------------------------
+# LABEL ENCODER
+# --------------------------------------------------------
 
 label_encoder = LabelEncoder()
 
@@ -48,93 +47,83 @@ test_df["label"] = label_encoder.transform(
     test_df["intent"]
 )
 
-NUM_LABELS = len(label_encoder.classes_)
-
-# =====================================================
-# Save Label Encoder
-# =====================================================
-
-os.makedirs(
-    os.path.dirname(LABEL_ENCODER),
+OUTPUT_DIR.mkdir(
+    parents=True,
     exist_ok=True
 )
+
+from src.models.config import LABEL_ENCODER
 
 joblib.dump(
     label_encoder,
     LABEL_ENCODER
 )
 
-print("\n✅ Label Encoder Saved")
+NUM_LABELS = len(label_encoder.classes_)
 
-# =====================================================
-# Tokenization
-# =====================================================
 
-def tokenize(batch):
+# --------------------------------------------------------
+# TOKENIZER
+# --------------------------------------------------------
 
-    return tokenizer(
-
-        batch["text"],
-
-        truncation=True,
-
-        max_length=MAX_LENGTH
-
-    )
-
-# =====================================================
-# Convert to HF Dataset
-# =====================================================
-
-train_dataset = Dataset.from_pandas(train_df)
-
-test_dataset = Dataset.from_pandas(test_df)
-
-# =====================================================
-# Tokenize
-# =====================================================
-
-train_dataset = train_dataset.map(
-    tokenize,
-    batched=True
+tokenizer = AutoTokenizer.from_pretrained(
+    MODEL_NAME
 )
 
-test_dataset = test_dataset.map(
-    tokenize,
-    batched=True
-)
 
-# =====================================================
-# Torch Format
-# =====================================================
+# --------------------------------------------------------
+# PYTORCH DATASET
+# --------------------------------------------------------
 
-columns = [
+class IntentDataset(Dataset):
 
-    "input_ids",
+    def __init__(self, dataframe):
 
-    "attention_mask",
+        self.texts = dataframe["text"].tolist()
+        self.labels = dataframe["label"].tolist()
 
-    "label"
+    def __len__(self):
 
-]
+        return len(self.texts)
 
-train_dataset.set_format(
+    def __getitem__(self, idx):
 
-    type="torch",
+        encoding = tokenizer(
 
-    columns=columns
+            self.texts[idx],
 
-)
+            truncation=True,
 
-test_dataset.set_format(
+            padding="max_length",
 
-    type="torch",
+            max_length=MAX_LENGTH,
 
-    columns=columns
-)
+            return_tensors="pt"
 
-print("\nDataset Loader Ready.")
+        )
 
-print(f"Number of Labels : {NUM_LABELS}")
+        return {
+
+            "input_ids": encoding["input_ids"].squeeze(),
+
+            "attention_mask": encoding["attention_mask"].squeeze(),
+
+            "labels": self.labels[idx]
+
+        }
+
+
+# --------------------------------------------------------
+# DATASETS
+# --------------------------------------------------------
+
+train_dataset = IntentDataset(train_df)
+
+test_dataset = IntentDataset(test_df)
 
 print("=" * 60)
+print("DATASET LOADER")
+print("=" * 60)
+print(f"Training Samples : {len(train_dataset)}")
+print(f"Testing Samples  : {len(test_dataset)}")
+print(f"Number of Labels : {NUM_LABELS}")

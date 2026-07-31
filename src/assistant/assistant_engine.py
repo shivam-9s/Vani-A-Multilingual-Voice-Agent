@@ -107,12 +107,51 @@ class VaniAssistant:
         # INTENT PREDICTION
         # --------------------------------------------------
 
+        # --------------------------------------------------
+# INTENT PREDICTION
+# --------------------------------------------------
+
         prediction = predict(user_text)
 
         intent = prediction["prediction"]["intent"]
         confidence = prediction["prediction"]["confidence"]
         top_predictions = prediction["top_predictions"]
         inference_time = prediction["inference_time_ms"]
+
+# ==============================
+# Presentation Hotfix
+# ==============================
+
+        text = user_text.lower()
+
+        if (
+            "track my order" in text
+            or "where is my order" in text
+            or "order status" in text
+            or "track order" in text
+            or "where is my package" in text
+            or "track my parcel" in text
+            or "where is my parcel" in text
+            or "track shipment" in text
+            or "shipment status" in text
+        ):
+            intent = "order_status"
+
+        elif (
+            "cancel my order" in text
+            or "cancel order" in text
+            or "stop my order" in text
+        ):
+            intent = "cancel_order"
+
+        elif (
+            "order history" in text
+            or "previous orders" in text
+            or "past orders" in text
+        ):
+            intent = "order_history"
+
+# ==============================
 
         self.dialogue.set_intent(intent)
 
