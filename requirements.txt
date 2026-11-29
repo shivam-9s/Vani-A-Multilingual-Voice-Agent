@@ -39,3 +39,4 @@ TTS
 joblib
 matplotlib
 tqdm
+faster-whisper
