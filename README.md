@@ -1,19 +1,124 @@
-# VANI | Multilingual customer support demo
+<div align="center">
 
-[Open the free demo](https://vani-support-shivam.onrender.com/chat) · [Account support](https://vani-support-shivam.onrender.com/account) · [Checks](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions)
+<a href="https://vani-support-shivam.onrender.com/"><img src="docs/vani-header.svg" width="100%" alt="VANI · Multilingual Voice Studio · English, Hindi and Hinglish"></a>
 
-VANI accepts text and short recordings in English, Hindi and Hinglish. Try “track my order”, then an ID such as “ORD1345”. To test cancellation, type “cancel ORD1345” and confirm or decline. Only a synthetic order in your session changes. Use sample data only.
+**Ask by voice or text. Switch languages. Pick up where you left off.**
 
-## Run locally
+[![Open VANI](https://img.shields.io/badge/Home-101A39?style=for-the-badge&logo=render&logoColor=7DF4FF)](https://vani-support-shivam.onrender.com/)
+[![Start chat](https://img.shields.io/badge/Start_Chat-5444D9?style=for-the-badge)](https://vani-support-shivam.onrender.com/chat)
+[![Account support](https://img.shields.io/badge/Account_Support-244B78?style=for-the-badge)](https://vani-support-shivam.onrender.com/account)
+[![Swagger UI](https://img.shields.io/badge/API_Docs-10645E?style=for-the-badge&logo=swagger&logoColor=white)](https://vani-support-shivam.onrender.com/docs)
 
-Use Python 3.11 in a virtual environment, FFmpeg on PATH and Node 24. From the repository root run
+[![VANI checks](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions/workflows/vani-checks.yml/badge.svg?branch=main)](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions/workflows/vani-checks.yml)
+[![Public demo checks](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions/workflows/live.yml/badge.svg?branch=main)](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions/workflows/live.yml)
+[![Model evaluation](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions/workflows/catalog.yml/badge.svg?branch=main)](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions/workflows/catalog.yml)
+
+[Features](#features) · [Architecture](#architecture) · [Quick start](#quick-start) · [API](#api) · [Results](#results) · [Configuration](#configuration)
+
+</div>
+
+## 🎙️ Try a conversation
+
+VANI is a multilingual customer support assistant. It remembers the order you just mentioned, asks before cancelling it and lets you correct a misheard ID.
+
+| Pick a language | Open a prefilled conversation |
+|---|---|
+| 🇬🇧 English | [Where is my order?](https://vani-support-shivam.onrender.com/chat?ask=Where%20is%20my%20order%3F) |
+| 🇮🇳 हिन्दी | [मेरा ऑर्डर कहाँ है?](https://vani-support-shivam.onrender.com/chat?ask=मेरा%20ऑर्डर%20कहाँ%20है%3F) |
+| 💬 Hinglish | [Mera order kaha hai?](https://vani-support-shivam.onrender.com/chat?ask=Mera%20order%20kaha%20hai%3F) |
+
+> [!NOTE]
+> **Public chat simulates orders.** Use fictional IDs. The [account portal](https://vani-support-shivam.onrender.com/account) requires a provisioned account and only shows orders belonging to that customer. No external merchant or payment processor is connected.
+
+| You | VANI |
+|---|---|
+| Track order 20123 | Simulation · Order 20123 is processing. |
+| Cancel it | Simulation · Cancel order 20123? Reply yes or no. |
+| 0123 | Simulation · Cancel order 0123? Reply yes or no. |
+| Yes | Simulation · Order 0123 cancelled. |
+
+The leading zero stays intact. Order `20123` remains unchanged.
+
+<a id="features"></a>
+## ✨ Features
+
+| | Capability | What you can do |
+|---|---|---|
+| 🎤 | [Voice input](https://vani-support-shivam.onrender.com/chat?voice=1) | Dictate in a supported browser or record a clip, edit the transcript and send it. |
+| 🔊 | Spoken replies | Turn on read-aloud, replay a reply or stop playback. |
+| 📦 | [Order tracking](https://vani-support-shivam.onrender.com/chat?ask=Track%20my%20order) | Track multiple sample orders independently and confirm or decline cancellation. |
+| 📚 | [Bilingual help](https://vani-support-shivam.onrender.com/chat?ask=Refund%20policy) | Explore 47 topics covering returns, payments, delivery and account access. |
+| 🔐 | Customer accounts | Search your own orders, cancel eligible purchases and request refund review. |
+| 🎧 | Staff workspace | Assign cases, reply to customers, close requests and review service metrics. |
+| 🌊 | Voice Studio | Explore the animated waveform, language previews and responsive layouts with reduced-motion support. |
+
+<a id="architecture"></a>
+## 🧭 Architecture
+
+```mermaid
+flowchart TD
+    UI["React Voice Studio"] --> Text["Typed or dictated text"]
+    UI --> Audio["Recorded clip"]
+    Audio --> ASR["FFmpeg + Faster-Whisper"]
+    ASR --> Review["Review transcript"]
+    Review --> Text
+    Text --> Chat["FastAPI assistant"]
+    Chat --> NLP["Intent and entity extraction"]
+    NLP --> State["Session dialogue · SQLite"]
+    State --> Help["LangGraph help retrieval"]
+    State --> Reply["Chat reply"]
+    Help --> Reply
+    Reply --> Speech["Browser speech synthesis"]
+    UI --> Login["Authenticated support API"]
+    Login --> DB["PostgreSQL · Orders and cases"]
+```
+
+| Layer | Technology | Source |
+|---|---|---|
+| 🖥️ Interface | React, Vite, Tailwind CSS, Canvas | [Voice Studio](frontend/src/Studio.jsx) |
+| ⚡ API | Python, FastAPI, Uvicorn, Pydantic | [Server](backend/app.py) |
+| 🧠 Intent prediction | Character TF-IDF, logistic regression, scikit-learn | [Inference](src/inference/runtime.py) |
+| 🎙️ Speech | Faster-Whisper, FFmpeg, browser speech APIs | [Speech service](backend/services/speech_service.py) |
+| 🔎 Knowledge | LangGraph, TF-IDF retrieval, optional Gemini sentence selection | [Retrieval](backend/services/knowledge.py) · [Help cards](backend/services/topics.tsv) |
+| 🗄️ Data | SQLite, Neon PostgreSQL, Psycopg, Argon2 | [Account API](backend/api/support.py) · [Schema](migrations/001_support.sql) |
+| 🚀 Delivery | Docker, Render, GitHub Actions, Playwright | [Dockerfile](Dockerfile) · [Workflows](.github/workflows) |
+
+<a id="quick-start"></a>
+## 🚀 Quick start
+
+**With Docker** · Run from a terminal with Docker installed.
 
 ```sh
-python -m pip install -r requirements.txt httpx
+git clone https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent.git
+cd Vani-A-Multilingual-Voice-Agent
+docker build -t vani .
+docker run --rm -p 8000:8000 vani
+```
+
+Open [Voice Studio](http://localhost:8000/) or [interactive API docs](http://localhost:8000/docs). Public chat runs without database credentials or a Gemini key.
+
+<details>
+<summary><strong>🛠️ Run React and FastAPI separately</strong></summary>
+
+Install Python 3.11, Node.js 24 and FFmpeg. Make sure `ffmpeg` is on your PATH. From the cloned repository, create a virtual environment.
+
+```sh
+python -m venv .venv
+```
+
+| Shell | Activate |
+|---|---|
+| Windows PowerShell | `.\.venv\Scripts\Activate.ps1` |
+| macOS / Linux | `source .venv/bin/activate` |
+
+**Terminal 1 · Backend**
+
+```sh
+python -m pip install -r requirements.txt
 python -m uvicorn backend.app:app --port 8000 --no-access-log
 ```
 
-In another terminal run
+**Terminal 2 · Frontend**
 
 ```sh
 cd frontend
@@ -21,43 +126,126 @@ npm ci
 npm run dev
 ```
 
-Open the local Vite URL. Microphone input requires localhost or HTTPS. The first voice request downloads Faster-Whisper base unless cached. Set VANI_WHISPER to another supported model name or local model directory. Optional spoken replies use the browser's available voices. Some browser voices use external services.
+Open the URL printed by Vite. Microphone access requires HTTPS or localhost. The first recording may trigger a model download. Browser dictation and speech synthesis may use external services.
 
-## Runtime
+</details>
 
-- The default text classifier fits a character TF-IDF logistic regression once per process using the training CSV. Seven classes, 1,038 training rows. The optional DistilBERT engine requires requirements-train.txt and matching trusted model, tokenizer and label encoder files in models/intent_classifier. Run python -m src.models.train_intent_classifier to train locally, then set VANI_ENGINE=distilbert. Training selects checkpoints on a validation subset drawn from train.csv.
-- The dialogue layer handles simulated tracking and per-ID cancellation for numeric or alphanumeric IDs with digits and optional hyphens and retrieves short guidance by phrase from 47 bilingual help topics. These topics are independent of the classifier. The guidance is illustrative. The public chat never acts on an account. Signed-in operations use a separate support panel.
-- Each browser page uses a random X-Session-ID of 32 lowercase hex characters. Send the same header on POST /assistant and POST /assistant/audio for follow-ups. Without it requests are independent. DELETE /session resets the demo. Session IDs are not authentication. SQLite stores the pending step, demo order state and language. After 30 minutes of inactivity the next chat purges expired rows.
-- Set VANI_DB to a writable SQLite path and VANI_ORIGINS to a comma-separated list of trusted UI origins. Set VITE_API_BASE_URL at frontend build time or proxy /api to the backend with the prefix removed. Run a single backend instance with local persistent storage. Docker builds the React application and API together with same-origin routing. Mount a directory writable by UID 10001 at /data.
-- GET /live checks the process. GET /ready checks text readiness. GET /metrics describes the active classifier. See /docs for request schemas. Audio is limited to 8 MiB and 60 seconds, with one transcription per worker. Configure body limits including chunked uploads, timeouts, TLS and rate limits at the proxy before public exposure.
+<a id="api"></a>
+## 🔌 API
 
-## Verification
+[Swagger UI](https://vani-support-shivam.onrender.com/docs) · [ReDoc](https://vani-support-shivam.onrender.com/redoc) · [OpenAPI JSON](https://vani-support-shivam.onrender.com/openapi.json) · [Health](https://vani-support-shivam.onrender.com/health) · [Text readiness](https://vani-support-shivam.onrender.com/ready) · [Model metrics](https://vani-support-shivam.onrender.com/metrics)
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/assistant` | Send a message and receive a reply, entities and predictions. |
+| POST | `/speech-to-text` | Transcribe a clip with an optional language hint. |
+| POST | `/assistant/audio` | Transcribe and process a recording in one request. |
+| POST | `/predict` · `/extract` · `/knowledge` | Inspect intent, entities or a retrieved help card. |
+| DELETE | `/session` | Reset the current simulation. |
+| POST | `/support/login` · `/support/logout` | Start or end an authenticated session. |
+| GET | `/support/orders` | Search owned orders with the optional `order_id` parameter. |
+| POST | `/support/orders/{order_id}/cancel` | Confirm cancellation with the matching order ID. |
+| GET / POST | `/support/cases` | List or create support requests. |
+| POST | `/support/cases/{case_id}` | Assign or resolve a case as staff. |
+| GET | `/support/analytics` | View staff-only request and case statistics. |
+
+<details>
+<summary><strong>🐍 Try a multi-turn session in Python</strong></summary>
+
+```python
+import secrets
+import httpx
+
+headers = {"X-Session-ID": secrets.token_hex(16)}
+with httpx.Client(base_url="http://localhost:8000", headers=headers, timeout=60) as api:
+    for text in ["Track ORD1345", "Cancel it", "No"]:
+        reply = api.post("/assistant", json={"text": text})
+        reply.raise_for_status()
+        print(reply.json()["response"])
+    api.delete("/session").raise_for_status()
+```
+
+Reuse the same 32-character lowercase hexadecimal session ID for follow-ups. Without it, requests are independent. Anonymous chat IDs do not authorize account access. Inactive simulations expire after 30 minutes and may reset when Render restarts.
+
+</details>
+
+<a id="results"></a>
+## 📊 Evaluation
+
+| Text model | Classes | Training examples | Test examples | Accuracy | Macro F1 |
+|---|---:|---:|---:|---:|---:|
+| **Deployed TF-IDF + logistic regression** | 7 | 1,038 | 260 | **94.62%** | **0.9416** |
+| Experimental multilingual DistilBERT | 50 | 150 | 150 | 12.00% | 0.1203 |
+
+The deployed model classified **246 of 260** text examples correctly. The models use different datasets and label sets. These scores measure text classification only. The 47 help topics are retrieved separately.
+
+[Baseline test data](datasets/processed/test.csv) · [50-intent seed phrases](backend/services/intents.psv) · [Model evaluation run](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions/runs/52463092596) · [Browser and API checks](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions/runs/52471958921)
+
+> [!WARNING]
+> **Review voice transcripts before sending.** An early Whisper tiny test with one synthetic utterance per language measured word error rates of 25% for English, 100% for Hindi and 100% for Hinglish. Those three samples cannot establish accuracy for human speakers. The public demo uses language hints and rejects unsupported scripts, but it can still mishear speech.
+
+<details>
+<summary><strong>🧪 Reproduce tests and model experiments</strong></summary>
 
 ```sh
 python -m unittest discover -s tests -p test_vani.py -v
 python -m scripts.benchmark_vani
 ```
 
-The local baseline scored 246/260 correct (94.62%, macro F1 0.9416) on the repository test CSV. This measures seven-class text prediction only. The audio route test decodes generated WAV data through FFmpeg and substitutes a deterministic recognizer. Evaluate actual recordings separately by language and speaker before release.
+- [PostgreSQL tests](tests/test_support.py) use a disposable database in CI. Never run them against customer data.
+- [Public smoke tests](scripts/live_smoke.py) exercise mobile and desktop navigation, short conversations and synthetic audio. They do not estimate production capacity.
+- For speech evaluation, install `jiwer` and run `python -m scripts.speech_benchmark evaluation.csv` with columns `lang,path,text`. Keep consented recordings and transcripts outside Git.
+- The [catalog workflow](.github/workflows/catalog.yml) fine-tunes the last DistilBERT block and classification head. Held-out accuracy was 10% English, 10% Hindi and 16% Hinglish. To inspect the experiment, install `requirements-train.txt`, extract the workflow artifact into `catalog-model` and run `python -m scripts.load_catalog catalog-model "where is my order"`. Rerun the workflow if the artifact expired.
 
-## Account support
+</details>
 
-Use a dedicated PostgreSQL 17 database. Apply migrations/001_support.sql as its owner. Create a restricted read/write role called vani_runtime and apply migrations/002_runtime.sql. Give the API only the TLS runtime connection string in VANI_DATABASE_URL. Use a separate trusted terminal with VANI_ADMIN_URL for provisioning. Never put owner credentials into the frontend, CI logs or public service.
+<a id="configuration"></a>
+## ⚙️ Configuration
+
+<details>
+<summary><strong>🔧 Environment variables and deployment</strong></summary>
+
+| Variable | Use |
+|---|---|
+| `VANI_WHISPER` | Model name or path. Local default is `base`, public service uses `tiny`. |
+| `VANI_ENGINE` | Default `baseline`. The optional `distilbert` engine needs the matching local tokenizer, weights and label encoder in `models/intent_classifier`. |
+| `VANI_DB` | Writable SQLite file for anonymous chat. |
+| `VANI_ORIGINS` | Comma-separated list of trusted frontend origins. |
+| `VITE_API_BASE_URL` | API base URL at frontend build time. Docker uses same-origin routing. |
+| `VANI_DATABASE_URL` | Restricted PostgreSQL runtime connection string with TLS. |
+| `VANI_ADMIN_URL` | Account provisioning only, kept in a trusted administrator terminal. |
+| `GEMINI_API_KEY` · `VANI_GEMINI_MODEL` | Optional server-side selection of sentences from a public help card. Disabled in the public demo. |
+
+For local DistilBERT training, install `requirements-train.txt` and run `python -m src.models.train_intent_classifier`. Checkpoints are selected on a validation subset of the training set.
+
+Docker serves React and FastAPI together. Mount storage writable by UID 10001 at `/data` for persistent local sessions. Audio uploads are limited to 8 MiB and 60 seconds, with one transcription per worker. Render releases are manual.
+
+</details>
+
+<details>
+<summary><strong>🔑 PostgreSQL and customer accounts</strong></summary>
+
+1. Apply [001_support.sql](migrations/001_support.sql) as the owner of a dedicated PostgreSQL 17 database.
+2. Create a restricted read/write role named `vani_runtime` and apply [002_runtime.sql](migrations/002_runtime.sql).
+3. Give the API only the runtime connection string. Provision accounts from a separate administrator terminal.
 
 ```sh
 python -m scripts.provision customer_name
 python -m scripts.provision operator_name --staff
 ```
 
-These commands prompt for a password. There are no default credentials. The UI keeps the bearer token in memory and sessions expire after 30 minutes. Customers see their own orders and cases. Cancellation requires typing the exact order ID and only changes a processing order in this database. Refunds open one review request per eligible order. There is no payout provider. Staff can assign a request to themselves, respond, close it and review process metrics. No external call centre is connected.
+The commands prompt for passwords. There are no default accounts. Bearer tokens are held in memory and expire after 30 minutes. Cancellation requires an exact ID and a processing order. Refund requests open a review case. They do not transfer money.
 
-The public service uses a dedicated free Neon project. Its database starts without customer or staff records. Anonymous chat state is ephemeral on Render. Use fictional data. Before real traffic, connect an authoritative merchant order source, review account provisioning, configure shared rate limits, arrange support coverage and adopt a retention policy. Do not expose order data to prompts.
+Before serving real customers, connect the merchant order source, approve support policies, configure shared rate limiting, arrange staff coverage and set data retention rules. Keep credentials out of Git, browser bundles and logs.
 
-## Retrieval and evaluation
+</details>
 
-- The LangGraph help flow retrieves an illustrative bilingual help card with character TF-IDF. Uncertain matches return no source. POST /knowledge returns the card ID and score. For optional Gemini sentence selection, configure both GEMINI_API_KEY and VANI_GEMINI_MODEL on a server with an approved provider budget. Only the public card is sent. The original text remains available if the provider fails. The public demo has this integration off.
-- Browser live dictation shows editable interim text in supported browsers. It may use a vendor service. For recorded clips choose English or Hindi/Hinglish first, review the transcript in the input box and press Send. They use Faster-Whisper tiny on the public service. Avoid sensitive recordings.
-- backend/services/intents.psv contains 50 hand-authored rows. The columns are intent followed by three training phrases and three evaluation phrases, each in English, Hindi and Hinglish order. This small seed set is separate from the seven-class baseline.
-- [Model evaluation run](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions/runs/52463092596) fine-tuned the final DistilBERT block and classification head on 150 examples. On 150 other phrases it achieved 12% accuracy and 0.1203 macro F1. English and Hindi each scored 10% and Hinglish 16%. Keep this experiment offline. Download the workflow artifact into catalog-model, then use python -m scripts.load_catalog catalog-model "where is my order" with the training dependencies. The workflow can regenerate expired artifacts.
-- Synthetic tiny-model WER on one eSpeak utterance per language was 25% English, 100% Hindi and 100% Hinglish. These are smoke results only. Use python -m scripts.speech_benchmark evaluation.csv with jiwer and local consented recordings. Required columns are lang, path and text. Keep recordings and transcripts outside Git. Collect diverse speakers and independent paraphrases before a release decision.
-- Run the PostgreSQL CI job only on its isolated disposable database. The public smoke workflow checks the deployed site, mobile and desktop navigation, synthetic audio and eight short conversations. The sample is too small to estimate production capacity. Render deployments are manual to allow verification before publishing.
+---
+
+<div align="center">
+
+**Built by [Shivam Kumar](https://github.com/shivam-9s)**
+
+[🌐 Homepage](https://vani-support-shivam.onrender.com/) · [🎙️ Start chat](https://vani-support-shivam.onrender.com/chat) · [🐛 Report an issue](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/issues) · [⚙️ GitHub Actions](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions)
+
+</div>
