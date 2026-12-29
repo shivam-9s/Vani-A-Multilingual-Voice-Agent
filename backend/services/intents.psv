@@ -1,0 +1,50 @@
+order_history|show previous orders|मेरी पुरानी खरीद दिखाओ|purane order dikhao|what did I buy last month|पिछली खरीद सूची|pehle kya kharida tha
+order_confirmation|confirm my purchase|ऑर्डर की पुष्टि हुई|order confirm hua kya|was checkout successful|खरीद सफल हुई क्या|booking pakki hai
+modify_order|edit my order quantity|ऑर्डर की मात्रा बदलनी है|order quantity badlo|add another item to my purchase|एक और सामान जोड़ें|item add karna hai
+exchange_order|exchange for another size|साइज बदलना है|size exchange karo|swap this shirt|दूसरा आकार चाहिए|dusra size milega
+return_order|return this item|सामान वापस करना है|product wapas karo|send my purchase back|वापसी कैसे होगी|return kaise hoga
+order_not_received|order not received|ऑर्डर नहीं मिला|order nahi mila|says delivered but nothing arrived|डिलीवरी दिखी पर सामान नहीं आया|delivered hai par mila nahi
+reorder|buy the same again|वही सामान दोबारा खरीदना है|repeat order karo|repeat last purchase|फिर से मंगाना है|wapas mangwana hai
+delivery_status|delivery progress|डिलीवरी की स्थिति|delivery kab hogi|expected arrival date|कब पहुंचेगा|kab deliver hoga
+delivery_delay|delivery is late|डिलीवरी में देरी|delivery late hai|shipment overdue|समय पर नहीं पहुंचा|abhi tak kyu nahi aaya
+delivery_agent_contact|call the courier|डिलीवरी वाले का नंबर|delivery boy ka phone|contact my driver|ड्राइवर से बात|rider se baat
+delivery_instructions|leave at reception|गार्ड को देना|gate pe chhod do|add dropoff notes|दरवाजे पर रखना|delivery instructions jodo
+change_delivery_slot|change delivery slot|डिलीवरी समय बदलें|slot change karo|choose evening window|शाम का समय चाहिए|shaam ka slot
+reschedule_delivery|reschedule for tomorrow|तारीख बदलें|kal deliver karo|move delivery to Friday|अगले हफ्ते भेजो|delivery date badlo
+missing_package|parcel missing|पार्सल गुम है|parcel kho gaya|package lost in transit|पैकेट गायब है|package missing hai
+damaged_package|damaged parcel|सामान टूटा है|product damaged hai|box arrived crushed|डिब्बा फटा हुआ है|toota hua mila
+wrong_delivery|received wrong item|गलत सामान मिला|galat product aaya|different model delivered|दूसरा रंग आया|wrong item mila
+refund_status|where is my refund|रिफंड कब आएगा|refund kab ayega|money still pending|पैसे वापस नहीं आए|paisa kab milega
+refund_request|request a refund|पैसे वापस चाहिए|refund chahiye|give my money back|रकम लौटाएं|paise wapas karo
+payment_failed|payment failed|भुगतान असफल|payment fail hua|transaction declined|पैसे नहीं कटे|transaction reject hua
+duplicate_payment|charged twice|दो बार पैसे कटे|double payment hua|duplicate debit|राशि दोबारा कटी|do baar debit hua
+payment_status|check payment status|भुगतान की स्थिति|payment hua kya|did you receive my transfer|पैसे पहुंचे क्या|paisa gaya kya
+payment_method_change|change payment method|भुगतान तरीका बदलें|payment mode badlo|switch to cash|नकद देना है|card ki jagah cash
+cashback_query|cashback missing|कैशबैक नहीं मिला|cashback kab milega|reward credit date|इनाम की राशि|reward pending hai
+wallet_balance|wallet balance|वॉलेट में कितने पैसे हैं|wallet mein kitna hai|remaining store credit|बचा बैलेंस|balance dikhao
+promo_code_issue|coupon invalid|कूपन काम नहीं करता|promo code nahi laga|discount rejected|छूट नहीं मिली|discount kyu nahi mila
+reset_password|forgot password|पासवर्ड भूल गया|password reset karo|new password link|नया पासवर्ड चाहिए|password yaad nahi
+account_locked|account locked|खाता बंद हो गया|account lock hai|unlock my profile|लॉक हटाएं|block hatao
+account_verification|verify account|खाते का सत्यापन|verification karo|identity check|पहचान जांच|profile verify karni hai
+login_issue|cannot log in|लॉगिन नहीं हो रहा|login nahi hota|sign in problem|प्रवेश नहीं कर पा रहा|sign in error hai
+change_email|update email|ईमेल बदलें|email badlo|replace registered mail|नया ईमेल जोड़ें|nayi mail lagao
+change_phone|change phone number|मोबाइल नंबर बदलें|phone number badlo|replace registered mobile|नया नंबर जोड़ें|dusra mobile jodo
+update_address|edit shipping address|पता बदलें|address update karo|new delivery location|नया पता जोड़ें|pata badalna hai
+delete_account|delete my account|खाता हटाएं|account delete karo|erase profile permanently|हमेशा के लिए हटाना है|permanent remove karo
+deactivate_account|deactivate my account|खाता निष्क्रिय करें|account deactivate karo|pause membership|कुछ समय बंद रखें|temporarily band karo
+reactivate_account|reactivate account|खाता फिर सक्रिय करें|account active karo|restore membership|खाता फिर चालू करें|dobara chalu karo
+profile_update|edit profile|प्रोफाइल बदलें|profile update karo|correct my name|नाम सुधारना है|naam badlo
+product_availability|is it in stock|उपलब्ध है क्या|stock hai kya|when will it restock|फिर कब मिलेगा|available kab hoga
+product_recommendation|recommend a laptop|सुझाव चाहिए|best product batao|which should I buy|क्या खरीदूं|kaunsa accha hai
+product_information|product specifications|उत्पाद की जानकारी|features batao|item dimensions|लंबाई कितनी है|size kya hai
+warranty_claim|claim warranty|वारंटी चाहिए|warranty claim karo|repair under guarantee|गारंटी अवधि|guarantee kab tak
+technical_support|app keeps crashing|ऐप नहीं चल रहा|app crash hai|website error|तकनीकी सहायता|site khul nahi rahi
+invoice_request|download invoice|बिल चाहिए|invoice bhejo|tax receipt copy|रसीद भेजें|bill ki copy
+store_location|nearest store|दुकान कहाँ है|store kaha hai|branch near me|पास की शाखा|najdik shop
+complaint_status|complaint progress|शिकायत की स्थिति|ticket status batao|follow up on case|समाधान कब होगा|complaint ka kya hua
+raise_complaint|file a complaint|शिकायत दर्ज करें|complaint karni hai|open support ticket|समस्या दर्ज करें|ticket kholo
+speak_to_agent|talk to human|प्रतिनिधि से बात|agent se baat|connect an operator|कर्मचारी से जोड़ें|insaan se jodo
+general_query|hello|नमस्ते|madad chahiye|what can you do|आप क्या कर सकते हैं|kya kar sakte ho
+order_status|where is my order|मेरा ऑर्डर कहाँ है|mera order kaha hai|check order progress|ऑर्डर की स्थिति|order ka kya hua
+cancel_order|cancel my order|ऑर्डर रद्द करें|order cancel karo|stop my purchase|खरीद रोकें|order rok do
+track_shipment|track shipment|पार्सल ट्रैक करें|shipment track karo|courier tracking number|कूरियर का पता लगाओ|tracking id batao

@@ -1,0 +1,39 @@
+name: VANI model evaluation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['backend/services/intents.psv', 'scripts/train_catalog.py', 'scripts/speech_benchmark.py', '.github/workflows/catalog.yml']
+permissions:
+  contents: read
+env:
+  HF_HUB_DISABLE_XET: '1'
+  TOKENIZERS_PARALLELISM: 'false'
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.49.0 scikit-learn safetensors
+      - run: python -m scripts.train_catalog
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog-model
+          path: catalog-model
+          retention-days: 7
+  speech:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng
+      - run: pip install faster-whisper jiwer
+      - run: python -m scripts.speech_benchmark
