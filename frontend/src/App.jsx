@@ -1,3 +1,4 @@
+import Support from "./pages/Support";
 import { Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
@@ -13,6 +14,7 @@ function App() {
       <Route path="/chat" element={<Chat />} />
 
       <Route path="/about" element={<About />} />
+      <Route path="/account" element={<Support />} />
 
     </Routes>
   );

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
 
 import ChatHeader from "./ChatHeader";
@@ -185,6 +186,7 @@ function ChatWindow() {
                 <ChatHeader />
                 <div className="flex flex-wrap items-center gap-4 px-5 py-2 text-sm text-cyan-100">
                     <span>Demo · Try ORD12345 · Use sample data only</span>
+                    <Link className="underline" to="/account">Account and human support</Link>
                     {"speechSynthesis" in window && <>
                         <label><input type="checkbox" checked={autoSpeak} onChange={e => {
                             setAutoSpeak(e.target.checked);
@@ -239,11 +241,10 @@ function ChatWindow() {
 
                 {/* Assistant Information */}
 
-                <ChatInfo
-
-                    result={result}
-
-                />
+                {result && <details className="max-h-40 overflow-auto text-slate-200">
+                    <summary className="cursor-pointer px-5 py-1 text-sm">Prediction details</summary>
+                    <ChatInfo result={result} />
+                </details>}
 
                 {/* Chat Input */}
 

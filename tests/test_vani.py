@@ -117,3 +117,10 @@ class VaniTests(unittest.TestCase):
             sample = subprocess.check_output(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
                                               "sine=frequency=440:duration=1", "-f", fmt, "pipe:1"])
             self.assertTrue(30000 <= len(decode(sample)) <= 35000)
+
+    def test_knowledge(self):
+        for text,source in [("purane order dikhao","order_history"),("पासवर्ड भूल गया","reset_password"),
+                            ("download invoice","invoice_request"),("zzzzzzzzzzz","")]:
+            result = self.client.post("/knowledge",json={"text":text}).json()
+            self.assertEqual(result["source"],source)
+            self.assertNotIn("text",result)

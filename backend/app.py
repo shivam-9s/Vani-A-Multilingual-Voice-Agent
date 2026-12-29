@@ -15,6 +15,7 @@ Responsibilities
 
 ==========================================================
 """
+from backend.api.support import router as support_router
 from backend.api.audio_routes import router as audio_router
 from backend.api.speech_routes import router as speech_router
 from fastapi import FastAPI
@@ -55,6 +56,7 @@ app = FastAPI(
 # MIDDLEWARE
 # ==========================================================
 
+app.include_router(support_router)
 app.middleware("http")(logging_middleware)
 app.add_middleware(RequestLimits)
 
@@ -118,6 +120,11 @@ app.include_router(
 # ==========================================================
 # START SERVER
 # ==========================================================
+
+from backend.api.routes import WEB
+from fastapi.staticfiles import StaticFiles
+if (WEB / "assets").is_dir():
+    app.mount("/assets", StaticFiles(directory=WEB / "assets"), name="assets")
 
 if __name__ == "__main__":
 

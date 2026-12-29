@@ -11,7 +11,6 @@ router = APIRouter()
 started = monotonic()
 
 
-@router.get("/")
 def home():
     return dict(project="VANI", version=API_VERSION, status="Running", mode="demo")
 
@@ -57,3 +56,24 @@ def metrics():
     _, count, size = classifier()
     return dict(project="VANI", version=API_VERSION, model=ENGINE, intents=count,
                 training_samples=size, guidance_topics=len(topics()), uptime_seconds=round(monotonic()-started, 2))
+
+
+@router.post("/knowledge")
+def knowledge(request: TextRequest):
+    import re
+    from backend.services.knowledge import lookup
+    return lookup(request.text, "hi" if re.search("[ऀ-ॿ]", request.text) else "en")
+
+
+from pathlib import Path
+from fastapi.responses import FileResponse
+
+WEB = Path(__file__).resolve().parents[2] / "web"
+
+
+@router.get("/", include_in_schema=False)
+@router.get("/chat", include_in_schema=False)
+@router.get("/about", include_in_schema=False)
+@router.get("/account", include_in_schema=False)
+def frontend():
+    return FileResponse(WEB / "index.html") if (WEB / "index.html").exists() else home()

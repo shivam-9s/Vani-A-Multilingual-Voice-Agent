@@ -14,3 +14,9 @@
 **/*.sqlite3*
 **/.env*
 **/__pycache__/
+!backend/services/intents.psv
+!frontend/
+!frontend/**
+frontend/node_modules/
+frontend/dist/
+frontend/.env*

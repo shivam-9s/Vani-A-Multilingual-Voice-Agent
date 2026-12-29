@@ -4,3 +4,7 @@ pydantic>=2.9,<3
 python-multipart>=0.0.20,<1
 scikit-learn>=1.6,<2
 faster-whisper>=1.1,<2
+psycopg[binary]>=3.2,<4
+argon2-cffi>=23,<26
+langgraph>=1,<2
+httpx>=0.28,<1

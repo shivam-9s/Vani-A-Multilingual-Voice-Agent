@@ -11,6 +11,7 @@ from fastapi import HTTPException
 from src.assistant.entity_extractor import EntityExtractor
 from src.assistant.input_validator import is_valid
 from src.inference.runtime import predict
+from backend.services.knowledge import lookup
 from backend.utils.transcript_normalizer import normalize_transcript
 
 TTL = 1800
@@ -62,6 +63,9 @@ class AssistantService:
         entities = EntityExtractor().extract(text)
         ids = set(ID.findall(text.upper()))
         language = "hi" if re.search("[ऀ-ॿ]|\\b(mera|meri|kaha|kaise|mujhe|karo|chahiye)\\b", query) else "en"
+        guide = None
+        if not (ids or query in YES or NEGATIVE.search(query) or CANCEL.search(query) or TRACK.search(query) or topic(query)):
+            guide=lookup(query,language)
         with closing(connect()) as db, db:
             db.execute("CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, expires REAL, pending TEXT, status TEXT, language TEXT)")
             db.execute("CREATE INDEX IF NOT EXISTS expiry ON sessions(expires)")
@@ -95,6 +99,8 @@ class AssistantService:
                 action = pending
             elif match := topic(query):
                 return answer(*match)
+            elif guide and guide["source"]:
+                return answer(guide["source"],guide["answer"],guide["answer"])
             elif best["confidence"] >= 75 and best["intent"] == "order_status":
                 action = "order_status"
             else:

@@ -1,3 +1,4 @@
+import Dictation from "../Voice/Dictation";
 import { useState, useRef, useEffect } from "react";
 import { FaPaperPlane } from "react-icons/fa";
 import VoiceButton from "../Voice/VoiceButton";
@@ -57,6 +58,7 @@ function ChatInput({ onSend, onVoiceResult, disabled }) {
     return (
 
         <div className="border-t border-slate-700 bg-slate-800 p-3">
+            <Dictation onText={setText} />
 
             <div className="flex flex-wrap items-center gap-3">
 
