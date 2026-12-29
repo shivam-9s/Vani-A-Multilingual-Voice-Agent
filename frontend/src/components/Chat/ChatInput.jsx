@@ -3,10 +3,11 @@ import { useState, useRef, useEffect } from "react";
 import { FaPaperPlane } from "react-icons/fa";
 import VoiceButton from "../Voice/VoiceButton";
 
-function ChatInput({ onSend, onVoiceResult, disabled }) {
+function ChatInput({ onSend, disabled }) {
 
     const [text, setText] = useState("");
 
+    const [lang, setLang] = useState("en-IN");
     const inputRef = useRef(null);
 
     // ============================================
@@ -47,7 +48,7 @@ function ChatInput({ onSend, onVoiceResult, disabled }) {
 
     const handleVoiceResult = (result) => {
 
-        onVoiceResult(result);
+        setText(result.transcript);
         inputRef.current?.focus();
     };
 
@@ -58,7 +59,7 @@ function ChatInput({ onSend, onVoiceResult, disabled }) {
     return (
 
         <div className="border-t border-slate-700 bg-slate-800 p-3">
-            <Dictation onText={setText} />
+            <Dictation lang={lang} setLang={setLang} onText={setText} />
 
             <div className="flex flex-wrap items-center gap-3">
 
@@ -120,7 +121,7 @@ function ChatInput({ onSend, onVoiceResult, disabled }) {
 
                 <VoiceButton
 
-                    onVoiceResult={handleVoiceResult}
+                    language={lang.slice(0,2)} onVoiceResult={handleVoiceResult}
 
                 />
 

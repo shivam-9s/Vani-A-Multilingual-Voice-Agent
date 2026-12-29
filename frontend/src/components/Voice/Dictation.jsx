@@ -1,13 +1,13 @@
 import {useEffect, useRef, useState} from "react";
 
-export default function Dictation({onText}) {
-  const [lang,setLang] = useState("en-IN");
+export default function Dictation({onText,lang,setLang}) {
+
   const [active,setActive] = useState(false);
   const [error,setError] = useState("");
   const ref = useRef(null);
   useEffect(()=>()=>ref.current?.abort(),[]);
   const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!Speech) return null;
+
   function toggle(){
     if(active){ref.current.stop();return;}
     window.speechSynthesis?.cancel();
@@ -24,10 +24,10 @@ export default function Dictation({onText}) {
     rec.start();
   }
   return <div className="flex flex-wrap gap-3 text-xs text-slate-300 mb-2">
-    <select className="bg-slate-800" aria-label="Dictation language" value={lang} onChange={e=>setLang(e.target.value)}>
-      <option value="en-IN">English (India)</option><option value="hi-IN">हिन्दी</option>
+    <select className="bg-slate-800" aria-label="Speech language" value={lang} onChange={e=>setLang(e.target.value)}>
+      <option value="en-IN">English (India)</option><option value="hi-IN">हिन्दी / Hinglish</option>
     </select>
-    <button className="text-cyan-300 underline" onClick={toggle}>{active?"Stop dictation":"Live dictation"}</button>
-    <span>{error || "Browser speech service may process audio. Review text before sending."}</span>
+    {Speech && <button className="text-cyan-300 underline" onClick={toggle}>{active?"Stop dictation":"Live dictation"}</button>}
+    <span>{error || "Live dictation may use external services. Check the text before sending."}</span>
   </div>;
 }

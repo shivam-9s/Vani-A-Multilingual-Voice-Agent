@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { sendAudio } from "../../services/assistantAudioAPI";
 import useRecorder from "../../hooks/useRecorder";
 
-function VoiceButton({ onVoiceResult }) {
+function VoiceButton({ onVoiceResult, language }) {
 
     const {
 
@@ -54,7 +54,7 @@ function VoiceButton({ onVoiceResult }) {
         setBusy(true);
         try {
             const blob = await stopRecording();
-            if (blob) onVoiceResult(await sendAudio(blob));
+            if (blob) onVoiceResult(await sendAudio(blob,language));
         } catch (err) {
             if (err.code !== "ERR_CANCELED") setError(err.response?.data?.detail || "Voice unavailable. Try typing.");
         } finally { setBusy(false); }

@@ -145,33 +145,6 @@ function ChatWindow() {
     };
 
     // =====================================================
-    // RECEIVE VOICE RESULT
-    // =====================================================
-
-    const sendAudioResult = (data) => {
-
-        setMessages(prev => [
-
-            ...prev,
-
-            {
-                sender: "user",
-                text: data.transcript
-            },
-
-            {
-                sender: "bot",
-                text: data.response
-            }
-
-        ]);
-
-        setResult(data);
-        if (autoSpeak) speak(data.response);
-
-    };
-
-    // =====================================================
     // UI
     // =====================================================
 
@@ -252,7 +225,7 @@ function ChatWindow() {
 
                     disabled={loading} onSend={sendMessage}
 
-                    onVoiceResult={sendAudioResult}
+
 
                 />
 

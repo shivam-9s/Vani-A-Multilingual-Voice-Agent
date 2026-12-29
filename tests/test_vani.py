@@ -95,6 +95,11 @@ class VaniTests(unittest.TestCase):
         r = self.client.post("/assistant/audio",files={"file":("test.wav", audio.getvalue())})
         self.assertEqual(r.status_code,200,r.text)
         self.assertIn("processing", r.json()["response"])
+        hi = self.client.post("/speech-to-text?language=hi",files={"file":("test.wav", audio.getvalue())})
+        self.assertEqual(hi.status_code,200)
+        self.assertEqual(model.return_value.transcribe.call_args.kwargs["language"],"hi")
+        bad = self.client.post("/speech-to-text?language=bad",files={"file":("test.wav", audio.getvalue())})
+        self.assertEqual(bad.status_code,422)
 
     def test_request_limits(self):
         from backend.middleware.limits import RequestLimits

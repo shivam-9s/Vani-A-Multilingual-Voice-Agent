@@ -11,7 +11,7 @@ URL="https://vani-support-shivam.onrender.com"
 with httpx.Client(base_url=URL,timeout=70) as client:
     for _ in range(35):
         try:
-            if "VANI · Multilingual support" in client.get("/").text and client.get("/ready").json().get("status")=="ready":
+            if "language" in client.get("/openapi.json").text and client.get("/ready").json().get("status")=="ready":
                 break
         except (ValueError,httpx.HTTPError):
             pass
@@ -59,8 +59,10 @@ with sync_playwright() as p:
 with httpx.Client(base_url=URL,timeout=100) as client:
     for voice, phrase in [("en","where is my order"),("hi","मेरा ऑर्डर कहाँ है"),("hi","मेरा ऑर्डर कैंसल करो")]:
         sample=subprocess.check_output(["espeak-ng","--stdout","-s","135","-v",voice,phrase])
-        response=client.post("/speech-to-text",files={"file":("synthetic.wav",sample,"audio/wav")})
+        response=client.post("/speech-to-text",params={"language":voice},files={"file":("synthetic.wav",sample,"audio/wav")})
         print("SYNTHETIC",voice,response.status_code,response.text[:200])
         response.raise_for_status()
+        if voice=="hi":
+            assert any("ऀ" <= c <= "ॿ" for c in response.json()["transcript"])
 
 assert db_code == 401, db_code

@@ -38,7 +38,7 @@ def decode(raw):
     return pcm
 
 
-def transcribe(file):
+def transcribe(file, language="auto"):
     if not slots.acquire(blocking=False):
         raise HTTPException(429, "Voice service busy")
     try:
@@ -46,7 +46,10 @@ def transcribe(file):
         pcm = decode(file.file.read(LIMIT + 1))
         audio = np.frombuffer(pcm, dtype="<i2").astype("float32") / 32768
         try:
-            segments, _ = model().transcribe(audio, vad_filter=True, condition_on_previous_text=False)
+            segments, _ = model().transcribe(
+                audio, vad_filter=True, condition_on_previous_text=False,
+                language=None if language=="auto" else language,
+                beam_size=1, temperature=0, max_new_tokens=min(400, 32+int(len(audio)/1600)))
             text = normalize_transcript(" ".join(segment.text for segment in segments))
         except Exception:
             raise HTTPException(503, "Voice recognition unavailable") from None
