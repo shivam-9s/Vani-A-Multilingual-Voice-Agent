@@ -148,3 +148,27 @@ class VaniTests(unittest.TestCase):
         self.assertIn("processing",self.chat("ORD1345","b"))
         self.assertIn("single",self.chat("track ORD1345 and 4321"))
         self.assertIn("4321",self.chat("4321"))
+
+    def test_cancel_it_and_correct_digits(self):
+        self.chat("Track by order.")
+        self.assertIn("20123", self.chat("20123."))
+        self.assertIn("Cancel order 20123?", self.chat("cancel it."))
+        self.assertIn("Cancel order 123?", self.chat("1, 2, 3."))
+        self.assertIn("Cancel order 0123?", self.chat("0123."))
+        self.assertIn("0123 cancelled",self.chat("Yes."))
+        for code in ("20123","123"):
+            self.assertIn("processing", self.chat("track "+code))
+
+    def test_context_is_scoped(self):
+        self.chat("track 20123")
+        self.assertNotIn("20123", self.chat("cancel it","b"))
+        self.assertIn("20123",self.chat("please cancel it"))
+        self.chat("no")
+        self.chat("track 09876")
+        self.chat("refund policy")
+        self.assertNotIn("09876", self.chat("cancel it"))
+        self.assertIn("0123", self.chat("zero one two three"))
+        self.chat("no")
+        self.chat("track 20123")
+        self.assertIn("single", self.chat("cancel 123 and 456"))
+        self.assertIn("nothing", self.chat("yes"))

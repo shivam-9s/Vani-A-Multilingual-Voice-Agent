@@ -11,7 +11,7 @@ URL="https://vani-support-shivam.onrender.com"
 with httpx.Client(base_url=URL,timeout=70) as client:
     for _ in range(35):
         try:
-            if "VANI | Voice Studio · Support" in client.get("/").text and client.get("/ready").json().get("status")=="ready":
+            if client.get("/metrics").json().get("order_followups") and client.get("/ready").json().get("status")=="ready":
                 break
         except (ValueError,httpx.HTTPError):
             pass
@@ -53,6 +53,17 @@ with sync_playwright() as p:
         page.get_by_text("Details", exact=True).wait_for(timeout=30000)
         print("Chat response", page.get_by_role("log").inner_text()[:160])
         page.get_by_text("Simulation · Order ORD1345 is processing.",exact=True).wait_for(timeout=30000)
+        for prompt, reply in [("Track by order.", "What’s the order ID?"),
+                              ("20123.", "Order 20123 is processing."),
+                              ("cancel it.", "Cancel order 20123?"),
+                              ("1, 2, 3.", "Cancel order 123?"),
+                              ("0123.", "Cancel order 0123?"),
+                              ("Yes.", "Order 0123 cancelled.")]:
+            field=page.get_by_placeholder("Message VANI...")
+            field.fill(prompt)
+            field.press("Enter")
+            page.get_by_text(reply).wait_for(timeout=15000)
+        print("Order correction passed",width)
         page.get_by_role("button",name="Features").click()
         page.get_by_text("Order tracking",exact=True).wait_for()
         page.get_by_role("button",name="Close features").click()

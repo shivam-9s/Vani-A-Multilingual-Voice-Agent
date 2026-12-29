@@ -5,6 +5,7 @@ import re
 import secrets
 import sqlite3
 import time
+import unicodedata
 from contextlib import closing
 from functools import lru_cache
 
@@ -13,7 +14,7 @@ from src.assistant.entity_extractor import EntityExtractor
 from src.assistant.input_validator import is_valid
 from src.inference.runtime import predict
 from backend.services.knowledge import lookup
-from backend.utils.transcript_normalizer import normalize_transcript
+from backend.utils.transcript_normalizer import DIGITS, normalize_transcript
 
 TTL = 1800
 NEGATIVE = re.compile(r"\b(no|never|not|don't|dont|don't|mat|nahi|nahin|stop)\b|मत|नहीं|नही", re.I)
@@ -21,6 +22,24 @@ CANCEL = re.compile(r"cancel|रद्द|कैंसल|कैंसिल", r
 TRACK = re.compile(r"track|order status|where.*(?:order|parcel|package)|kaha|कहाँ|कहां|ट्रैक", re.I)
 ID = re.compile(r"(?<![\w-])(?=[A-Z0-9-]{1,64}(?![\w-]))(?=[A-Z0-9-]*\d)[A-Z0-9]+(?:-[A-Z0-9]+)*(?![\w-])", re.I)
 YES = {"yes", "yeah", "yep", "confirm", "yes confirm", "haan", "han", "हाँ", "हां"}
+
+
+FOLLOW_UP = re.compile(
+    r"(?:please )?(?:cancel (?:it|this|that|this order|that order|the same order)|"
+    r"(?:ise|isko|usse|usko|ye order) cancel (?:karo|kar do)|"
+    r"(?:इसे|इसको|वही ऑर्डर) (?:रद्द|कैंसल) (?:करो|कर दो|करें))(?: please)?"
+)
+
+
+def spoken_id(query):
+    # Only join sequences of individual digits. Never merge two whole IDs.
+    parts = re.split(r"[,\s]+", query)
+    if not 3 <= len(parts) <= 64:
+        return None
+    digits = [DIGITS.get(part,part) for part in parts]
+    if all(len(d)==1 and d.isdecimal() for d in digits):
+        return "".join(str(unicodedata.decimal(d)) for d in digits)
+    return None
 
 
 def connect():
@@ -74,6 +93,20 @@ class AssistantService:
             db.execute("DELETE FROM sessions WHERE expires<=?", (now,))
             row = db.execute("SELECT pending,status,language FROM sessions WHERE id=?", (key,)).fetchone()
             pending, status, previous = row or ("", "processing", language)
+            recent = pending.removeprefix("recent:") if pending.startswith("recent:") else None
+            if recent:
+                pending = ""
+            confirming = pending.startswith("confirm:")
+            correction = False
+            if confirming or pending in {"order_status","cancel_order"}:
+                joined = spoken_id(query)
+                if joined:
+                    ids = {joined}
+                correction = confirming and bool(joined or ID.fullmatch(query))
+            if not ids and FOLLOW_UP.fullmatch(query):
+                reference = recent or (pending.split(":",1)[1] if confirming else None)
+                if reference:
+                    ids = {reference}
             if pending and (ids or query in YES or query == "no"):
                 language = previous
             cancelled = set(json.loads(status)) if status.startswith("[") else set()
@@ -93,10 +126,10 @@ class AssistantService:
                     return answer("limit","Simulation limit reached.","सीमा पूरी हुई।")
                 cancelled.add(code)
                 return answer("cancel_order",f"Simulation · Order {code} cancelled.",
-                              f"डेमो · ऑर्डर {code} रद्द हुआ।")
+                              f"डेमो · ऑर्डर {code} रद्द हुआ।", "recent:"+code)
             if query in YES:
                 return answer("clarify", "There is nothing to confirm.", "पुष्टि के लिए कोई अनुरोध नहीं है।")
-            if CANCEL.search(query):
+            if correction or CANCEL.search(query):
                 action = "cancel_order"
             elif TRACK.search(query) and not topic(query):
                 action = "order_status"
@@ -120,11 +153,11 @@ class AssistantService:
             code = ids.pop()
             entities["order_id"] = code
             if code in cancelled:
-                return answer(action, f"Simulation · Order {code} is cancelled.", f"डेमो · ऑर्डर {code} रद्द है।")
+                return answer(action, f"Simulation · Order {code} is cancelled.", f"डेमो · ऑर्डर {code} रद्द है।", "recent:"+code)
             if action == "cancel_order":
                 return answer(action, f"Simulation · Cancel order {code}? Reply yes or no.",
                               f"डेमो · ऑर्डर {code} रद्द करें? हाँ या नहीं लिखें।", "confirm:"+code)
-            return answer(action, f"Simulation · Order {code} is processing.", f"डेमो · ऑर्डर {code} तैयार हो रहा है।")
+            return answer(action, f"Simulation · Order {code} is processing.", f"डेमो · ऑर्डर {code} तैयार हो रहा है।", "recent:"+code)
 
 
 assistant_service = AssistantService()
