@@ -27,7 +27,12 @@ class RequestLimits:
             return await self.app(scope, receive, send)
         voice = scope["path"].rstrip("/") in {"/assistant/audio", "/speech-to-text"}
         address = (scope.get("client") or ("unknown",))[0]
-        if not self.allowed(address, voice, monotonic()):
+        if scope["path"].rstrip("/") == "/support/login":
+            address = "login:" + address
+            voice_limit = True
+        else:
+            voice_limit = voice
+        if not self.allowed(address, voice_limit, monotonic()):
             error = JSONResponse({"detail": "Too many requests. Retry in one minute."}, 429,
                                  headers={"Retry-After": "60"})
             return await error(scope, receive, send)

@@ -34,7 +34,7 @@ def retrieve(state: Query):
     i = scores.argmax()
     source = rows[i][1]
     score = float(scores[i])
-    if score < .42 or any(scores[j] > score-.055 and rows[j][1]!=source for j in scores.argsort()[-6:]):
+    if score < .90 or any(scores[j] > score-.055 and rows[j][1]!=source for j in scores.argsort()[-6:]):
         return {"source":"","answer":"","score":score,"generated":False}
     return {"source":source, "answer":docs[source][int(state["language"]=="hi")],
             "score":round(score,3),"generated":False}
