@@ -95,6 +95,7 @@ class VaniTests(unittest.TestCase):
         r = self.client.post("/assistant/audio",files={"file":("test.wav", audio.getvalue())})
         self.assertEqual(r.status_code,200,r.text)
         self.assertIn("processing", r.json()["response"])
+        model.return_value.transcribe.return_value = ([SimpleNamespace(text="मेरा ऑर्डर कहाँ है")], None)
         hi = self.client.post("/speech-to-text?language=hi",files={"file":("test.wav", audio.getvalue())})
         self.assertEqual(hi.status_code,200)
         self.assertEqual(model.return_value.transcribe.call_args.kwargs["language"],"hi")
@@ -129,3 +130,11 @@ class VaniTests(unittest.TestCase):
             result = self.client.post("/knowledge",json={"text":text}).json()
             self.assertEqual(result["source"],source)
             self.assertNotIn("text",result)
+
+    def test_reject_unsupported_transcripts(self):
+        from backend.services.speech_service import validate_transcript
+        for value in ("迷导导导開開", "มีกาออกเจอร์เธอค่ะ","hello"):
+            with self.assertRaises(HTTPException) as err:
+                validate_transcript(value,"hi")
+            self.assertEqual(err.exception.status_code,422)
+        self.assertEqual(validate_transcript("मेरा order कहाँ है","hi"),"मेरा order कहाँ है")

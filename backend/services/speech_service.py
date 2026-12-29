@@ -1,4 +1,5 @@
 import os
+import unicodedata
 import subprocess
 from functools import lru_cache
 from threading import BoundedSemaphore
@@ -38,6 +39,17 @@ def decode(raw):
     return pcm
 
 
+def validate_transcript(text, language):
+    if not text or len(text) > 1000:
+        raise HTTPException(422, "Please record a shorter, clear message")
+    letters = [c for c in text if c.isalpha()]
+    if any(not unicodedata.name(c,"").startswith(("LATIN ", "DEVANAGARI ")) for c in letters):
+        raise HTTPException(422, "Speech unclear. Try live dictation or type your message.")
+    if language=="hi" and letters and not any("ऀ"<=c<="ॿ" for c in letters):
+        raise HTTPException(422, "हिंदी स्पष्ट नहीं है। फिर बोलें या टाइप करें।")
+    return text
+
+
 def transcribe(file, language="auto"):
     if not slots.acquire(blocking=False):
         raise HTTPException(429, "Voice service busy")
@@ -49,12 +61,11 @@ def transcribe(file, language="auto"):
             segments, _ = model().transcribe(
                 audio, vad_filter=True, condition_on_previous_text=False,
                 language=None if language=="auto" else language,
-                beam_size=1, temperature=0, max_new_tokens=min(400, 32+int(len(audio)/1600)))
+                initial_prompt="नमस्ते। कृपया हिंदी में बोलें।" if language=="hi" else None,
+                beam_size=3 if language=="hi" else 1, temperature=0, max_new_tokens=min(400, 32+int(len(audio)/1600)))
             text = normalize_transcript(" ".join(segment.text for segment in segments))
         except Exception:
             raise HTTPException(503, "Voice recognition unavailable") from None
-        if not text or len(text) > 1000:
-            raise HTTPException(422, "Please record a shorter, clear message")
-        return text
+        return validate_transcript(text,language)
     finally:
         slots.release()

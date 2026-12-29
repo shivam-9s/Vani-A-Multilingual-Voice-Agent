@@ -54,7 +54,7 @@ def clear(x_session_id: str = Header()):
 @router.get("/metrics")
 def metrics():
     _, count, size = classifier()
-    return dict(project="VANI", version=API_VERSION, model=ENGINE, intents=count,
+    return dict(project="VANI", version=API_VERSION, model=ENGINE, speech_script_guard=True, intents=count,
                 training_samples=size, guidance_topics=len(topics()), uptime_seconds=round(monotonic()-started, 2))
 
 
