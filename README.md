@@ -13,7 +13,7 @@
 [![Public demo checks](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions/workflows/live.yml/badge.svg?branch=main)](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions/workflows/live.yml)
 [![Model evaluation](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions/workflows/catalog.yml/badge.svg?branch=main)](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions/workflows/catalog.yml)
 
-[Features](#features) · [Architecture](#architecture) · [Quick start](#quick-start) · [API](#api) · [Results](#results) · [Configuration](#configuration)
+[Voice Studio](#voice-studio) · [Features](#features) · [Architecture](#architecture) · [Quick start](#quick-start) · [API](#api) · [Results](#results) · [Configuration](#configuration)
 
 </div>
 
@@ -38,6 +38,17 @@ VANI is a multilingual customer support assistant. It remembers the order you ju
 | Yes | Simulation · Order 0123 cancelled. |
 
 The leading zero stays intact. Order `20123` remains unchanged.
+
+<a id="voice-studio"></a>
+## 🎧 Voice Studio
+
+[**Open voice settings ↗**](https://vani-support-shivam.onrender.com/chat?voice=1) · [**Start a text chat ↗**](https://vani-support-shivam.onrender.com/chat)
+
+| 🎙️ Record a message | ✍️ Review the transcript | 🔊 Hear the reply |
+|---|---|---|
+| Choose **English (IN)** or **हिन्दी / Hinglish**, then tap the microphone. | Edit the text before sending. For an order like `0123`, check that the first zero is there. | Turn on **Read replies aloud** or select **Replay** on an individual answer. |
+
+Prefer to see words as you speak? Select **Live dictation** in voice settings on a supported browser.
 
 <a id="features"></a>
 ## ✨ Features
@@ -181,9 +192,6 @@ The deployed model classified **246 of 260** text examples correctly. The models
 
 [Baseline test data](datasets/processed/test.csv) · [50-intent seed phrases](backend/services/intents.psv) · [Model evaluation run](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions/runs/52463092596) · [Browser and API checks](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions/runs/52471958921)
 
-> [!WARNING]
-> **Review voice transcripts before sending.** An early Whisper tiny test with one synthetic utterance per language measured word error rates of 25% for English, 100% for Hindi and 100% for Hinglish. Those three samples cannot establish accuracy for human speakers. The public demo uses language hints and rejects unsupported scripts, but it can still mishear speech.
-
 <details>
 <summary><strong>🧪 Reproduce tests and model experiments</strong></summary>
 
@@ -194,6 +202,7 @@ python -m scripts.benchmark_vani
 
 - [PostgreSQL tests](tests/test_support.py) use a disposable database in CI. Never run them against customer data.
 - [Public smoke tests](scripts/live_smoke.py) exercise mobile and desktop navigation, short conversations and synthetic audio. They do not estimate production capacity.
+- **Speech benchmark** · The [initial Whisper tiny run](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions/runs/52463092596) used one synthetic clip per language. Word error rates were 25% for English, 100% for Hindi and 100% for Hinglish. This sample is too small to estimate performance for human speakers.
 - For speech evaluation, install `jiwer` and run `python -m scripts.speech_benchmark evaluation.csv` with columns `lang,path,text`. Keep consented recordings and transcripts outside Git.
 - The [catalog workflow](.github/workflows/catalog.yml) fine-tunes the last DistilBERT block and classification head. Held-out accuracy was 10% English, 10% Hindi and 16% Hinglish. To inspect the experiment, install `requirements-train.txt`, extract the workflow artifact into `catalog-model` and run `python -m scripts.load_catalog catalog-model "where is my order"`. Rerun the workflow if the artifact expired.
 
