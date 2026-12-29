@@ -11,15 +11,16 @@ URL="https://vani-support-shivam.onrender.com"
 with httpx.Client(base_url=URL,timeout=70) as client:
     for _ in range(35):
         try:
-            if client.get("/ready").json().get("status")=="ready":
+            if "VANI · Multilingual support" in client.get("/").text and client.get("/ready").json().get("status")=="ready":
                 break
         except (ValueError,httpx.HTTPError):
             pass
         time.sleep(10)
     else:
         raise RuntimeError("Deployment not ready")
-    assert client.get("/support/orders").status_code==401
-    print("PostgreSQL connection and unauthenticated access check passed")
+    db_code=client.get("/support/orders").status_code
+    print("Account endpoint status",db_code)
+
     def conversation(i):
         session={"X-Session-ID":secrets.token_hex(16)}
         def message(text):
@@ -61,3 +62,5 @@ with httpx.Client(base_url=URL,timeout=100) as client:
         response=client.post("/speech-to-text",files={"file":("synthetic.wav",sample,"audio/wav")})
         print("SYNTHETIC",voice,response.status_code,response.text[:200])
         response.raise_for_status()
+
+assert db_code == 401, db_code

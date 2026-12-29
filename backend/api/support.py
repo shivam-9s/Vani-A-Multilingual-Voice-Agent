@@ -20,10 +20,13 @@ def database():
     import psycopg
     from psycopg.rows import dict_row
     try:
-        with psycopg.connect(url, row_factory=dict_row, connect_timeout=6,
-                             options="-c statement_timeout=5000") as db:
+        with psycopg.connect(url, row_factory=dict_row, connect_timeout=12,
+                             prepare_threshold=None) as db:
+            db.execute("SET LOCAL statement_timeout = '5s'")
             yield db
-    except psycopg.Error:
+    except psycopg.Error as exc:
+        import logging
+        logging.getLogger("vani.database").warning("Database unavailable (%s / %s)",type(exc).__name__,exc.sqlstate)
         raise HTTPException(503, "Account service temporarily unavailable") from None
 
 
