@@ -1,0 +1,47 @@
+order_history|order history;past orders;पुराने ऑर्डर;purane order|Open Orders in your signed-in store account and filter by date.|अपने खाते में ऑर्डर खोलकर तारीख चुनें।
+order_confirmation|order confirmation;ऑर्डर की पुष्टि|Check Orders and the confirmation email before ordering again.|दोबारा ऑर्डर से पहले ईमेल और ऑर्डर सूची देखें।
+modify_order|modify order;change my order;ऑर्डर बदलना|Check the order page for an edit option before dispatch.|भेजने से पहले ऑर्डर पेज पर बदलाव का विकल्प देखें।
+exchange_order|exchange;एक्सचेंज|Check available variants under exchange on the order page.|ऑर्डर पेज पर एक्सचेंज विकल्प देखें।
+return_order|return;returns;वापसी;वापस|Check the item’s return eligibility and deadline on the order page.|ऑर्डर पेज पर वापसी की पात्रता और तारीख देखें।
+order_not_received|not received;नहीं मिला|Check delivery proof and report a missing delivery through your store.|डिलीवरी का प्रमाण देखें और स्टोर में शिकायत करें।
+reorder|reorder;order again;दोबारा|Check current prices and availability before placing a repeat order.|दोबारा खरीदने से पहले कीमत और उपलब्धता देखें।
+delivery_status|delivery status;डिलीवरी स्थिति|Use the carrier link on your order page.|ऑर्डर पेज का डिलीवरी लिंक खोलें।
+delivery_delay|late;delay;delayed;देरी|Compare the latest estimate with your original delivery date and contact the store if overdue.|नई और पुरानी डिलीवरी तारीख देखें और देर होने पर स्टोर से संपर्क करें।
+delivery_agent_contact|delivery agent;डिलीवरी एजेंट|Use the contact option in the official delivery app.|डिलीवरी ऐप से संपर्क करें।
+delivery_instructions|delivery instructions;डिलीवरी निर्देश|Check delivery preferences for a notes field.|डिलीवरी सेटिंग में निर्देश जोड़ने का विकल्प देखें।
+change_delivery_slot|delivery slot;स्लॉट|Look for available time slots in delivery settings.|डिलीवरी सेटिंग में समय चुनें।
+reschedule_delivery|reschedule;तारीख बदलना|Check whether the carrier allows a date change.|डिलीवरी कंपनी से तारीख बदलने का विकल्प पूछें।
+missing_package|missing package;गुम|Report missing parcels from the original order page.|ऑर्डर पेज पर गुम पार्सल की शिकायत करें।
+damaged_package|damaged;टूटा|Keep the packaging and attach photos to a support request.|पैकेज रखें और शिकायत में फोटो लगाएं।
+wrong_delivery|wrong item;wrong delivery;गलत सामान|Compare the label and invoice before reporting a mismatch.|शिकायत से पहले लेबल और बिल मिलाएं।
+refund_status|refund status;रिफंड स्थिति|Check the refund reference on your order page.|ऑर्डर पेज पर रिफंड नंबर देखें।
+refund_request|refund;रिफंड|Refund eligibility depends on the seller’s policy. Check the original order for options.|रिफंड विक्रेता की नीति पर निर्भर है। ऑर्डर पेज देखें।
+payment_failed|payment failed;भुगतान विफल|Check the transaction status before retrying.|दोबारा प्रयास से पहले भुगतान स्थिति देखें।
+duplicate_payment|charged twice;duplicate payment;दो बार|Compare transaction references and report both through official support.|दोनों भुगतान नंबर मिलाकर सहायता केंद्र में शिकायत करें।
+payment_status|payment status;भुगतान स्थिति|Compare the order receipt and payment app status.|रसीद और भुगतान ऐप में स्थिति मिलाएं।
+payment_method_change|payment method;भुगतान तरीका|Review payment choices at checkout.|चेकआउट पर भुगतान विकल्प देखें।
+cashback_query|cashback;कैशबैक|Review offer conditions and the credit date.|ऑफर की शर्तें और तारीख देखें।
+wallet_balance|wallet;वॉलेट|Open your signed-in wallet to check its balance.|खाते में वॉलेट राशि देखें।
+promo_code_issue|coupon;promo code;कूपन|Check expiry, minimum spend and item exclusions.|समय सीमा और न्यूनतम खरीद देखें।
+reset_password|password;पासवर्ड|Use Forgot password on the official sign-in page. Never share codes here.|लॉगिन पेज पर पासवर्ड रीसेट करें। कोड साझा न करें।
+account_locked|locked;लॉक|Use the official account recovery page.|खाता रिकवरी पेज खोलें।
+account_verification|verification;सत्यापन|Complete verification only in the official app.|सत्यापन केवल आधिकारिक ऐप में करें।
+login_issue|login;log in;लॉगिन|Check the sign-in method and use account recovery if needed.|लॉगिन तरीका देखें और जरूरत पर रिकवरी करें।
+change_email|email;ईमेल|Update email in account settings and verify the new address.|खाता सेटिंग में ईमेल बदलकर सत्यापित करें।
+change_phone|change phone;मोबाइल बदलना|Use verified phone settings in your account.|खाते में फोन सेटिंग खोलें।
+update_address|address;पता|Review saved addresses and the active order separately.|सहेजा पता और चालू ऑर्डर अलग से देखें।
+delete_account|delete account;खाता हटाना|Review data deletion consequences in account settings.|खाता हटाने से पहले डेटा की जानकारी देखें।
+deactivate_account|deactivate;निष्क्रिय|Review deactivation terms in account settings.|खाता सेटिंग में निष्क्रिय करने की शर्तें देखें।
+reactivate_account|reactivate;फिर सक्रिय|Use the account recovery flow to check reactivation.|खाता रिकवरी विकल्प देखें।
+profile_update|profile;प्रोफाइल|Open account settings to edit your profile.|खाता सेटिंग में प्रोफाइल बदलें।
+product_availability|in stock;available;उपलब्ध|Check stock for the selected variant and location.|अपने क्षेत्र और मॉडल का स्टॉक देखें।
+product_recommendation|recommend;सुझाव|Compare products by budget, specifications and warranty.|बजट और वारंटी के आधार पर तुलना करें।
+product_information|product;उत्पाद|Check specifications on the product listing.|उत्पाद पेज पर विवरण देखें।
+warranty_claim|warranty;वारंटी|Keep your invoice and check the manufacturer’s claim process.|बिल रखें और निर्माता की प्रक्रिया देखें।
+technical_support|technical support;app crash;तकनीकी|Record the error and app version for support.|सहायता के लिए त्रुटि और ऐप संस्करण लिखें।
+invoice_request|invoice;bill;बिल|Look for Download invoice on the order page.|ऑर्डर पेज पर बिल डाउनलोड विकल्प देखें।
+store_location|store location;स्टोर कहाँ|Use the seller’s official store locator.|विक्रेता का स्टोर लोकेटर खोलें।
+complaint_status|complaint status;शिकायत स्थिति|Check your ticket reference in the store help centre.|सहायता केंद्र में शिकायत नंबर देखें।
+raise_complaint|complaint;शिकायत|Open a ticket in the store help centre. This demo cannot submit it.|स्टोर के सहायता केंद्र में शिकायत दर्ज करें। यह डेमो शिकायत नहीं भेजता।
+speak_to_agent|human;agent;प्रतिनिधि|Use the official help centre for a human agent. No transfer has been made.|प्रतिनिधि के लिए सहायता केंद्र खोलें। कॉल ट्रांसफर नहीं हुई।
+general_query|help;hello;hi;मदद;नमस्ते|Try tracking demo order ORD12345, checking refund guidance or finding an invoice.|डेमो ऑर्डर ORD12345 ट्रैक करें या रिफंड और बिल के बारे में पूछें।

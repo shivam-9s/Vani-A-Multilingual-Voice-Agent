@@ -54,7 +54,7 @@ function ChatInfo({ result }) {
 
                 <p className="text-lg font-medium text-white">
 
-                    {result.confidence}%
+                    {result.confidence == null ? "Guided" : result.confidence + "%"}
 
                 </p>
 

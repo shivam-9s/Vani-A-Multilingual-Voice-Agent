@@ -1,204 +1,43 @@
-# 🎙️ Vani – Multilingual Voice-First Customer Support Agent
+# VANI | Multilingual customer support demo
 
-> 🚀 An AI-powered multilingual voice assistant that understands Hindi, English, and Hinglish, performs customer-support actions through intelligent tool calling, and responds naturally using speech synthesis.
+VANI accepts text and short recordings in English, Hindi and Hinglish. Try “track my order”, then “ORD12345”. To test cancellation, type “cancel ORD12345” and confirm or decline. Only a synthetic order in your session changes. Use sample data only.
 
----
+## Run locally
 
-## 🌟 Project Overview
+Use Python 3.11 in a virtual environment, FFmpeg on PATH and Node 24. From the repository root run
 
-**Vani** is a next-generation Voice AI Agent designed to automate Tier-1 customer support interactions. The system enables users to communicate naturally through voice while the AI understands requests, extracts information, performs backend operations, and responds in real time.
-
-Instead of navigating menus or waiting for human agents, customers can simply speak and receive immediate assistance.
-
----
-
-## 🎯 Problem Statement
-
-Customer support teams spend a significant amount of time handling repetitive queries such as:
-
-📦 "Where is my order?"
-🔑 "I forgot my password."
-🏠 "Update my delivery address."
-💳 "What is my refund status?"
-
-Vani automates these interactions through an end-to-end conversational AI pipeline powered by Speech AI, NLP, LLMs, and Tool Calling.
-
----
-
-## 🏆 Segment Information
-
-### 📌 Segment
-
-**Segment 3 – Applied AI & Intelligent Systems**
-
-### 📌 Project Code
-
-**C3 – Voice-First Customer Support: Multilingual Speech AI**
-
----
-
-## ✨ Key Features
-
-### 🎤 Speech Understanding
-
-* Automatic Speech Recognition (ASR)
-* Hindi Support 🇮🇳
-* English Support 🇬🇧
-* Hinglish Support 🔄
-
-### 🧠 Natural Language Understanding
-
-* Intent Classification (50+ Intents)
-* Named Entity Recognition (NER)
-* Slot Filling
-* Context-Aware Conversations
-
-### 🤖 Conversational Intelligence
-
-* Stateful Dialog Management
-* LLM-Powered Fallback Responses
-* Multi-turn Conversations
-
-### 🔧 Tool Calling & Automation
-
-* 📦 Order Tracking
-* 🔑 Password Reset
-* 🏠 Address Update
-* 💳 Refund Status
-* 👤 Account Operations
-
-### 🔊 Voice Generation
-
-* Natural Text-to-Speech
-* Human-like Voice Responses
-
-### 📊 Monitoring & Reliability
-
-* Langfuse Observability
-* Conversation Tracing
-* Tool Call Monitoring
-* Latency Tracking
-* Hallucination Prevention
-
-### 🔒 Security & Safety
-
-* PII Redaction
-* Safe Response Generation
-* Tool-Verified Information Retrieval
-
----
-
-## 🏗️ System Architecture
-
-```text
-┌───────────────────┐
-│   🎤 User Voice   │
-└─────────┬─────────┘
-          │
-          ▼
-┌───────────────────┐
-│  🗣️ Whisper ASR   │
-└─────────┬─────────┘
-          │
-          ▼
-┌───────────────────┐
-│ 🌍 Language Detect │
-└─────────┬─────────┘
-          │
-          ▼
-┌───────────────────┐
-│ 🧠 Intent + NER   │
-└─────────┬─────────┘
-          │
-          ▼
-┌───────────────────┐
-│ 🤖 Dialog Manager │
-│    (LangGraph)    │
-└─────────┬─────────┘
-          │
- ┌────────┼─────────┐
- │        │         │
- ▼        ▼         ▼
-📦       🔑        🏠
-Order   Reset    Address
-API     API      API
- │        │         │
- └────────┼─────────┘
-          │
-          ▼
-┌───────────────────┐
-│ 💬 Response Layer │
-└─────────┬─────────┘
-          │
-          ▼
-┌───────────────────┐
-│ 🔊 XTTS Engine    │
-└─────────┬─────────┘
-          │
-          ▼
-┌───────────────────┐
-│ 🎧 Voice Response │
-└───────────────────┘
-
-📊 Monitoring: Langfuse
+```sh
+python -m pip install -r requirements.txt httpx
+python -m uvicorn backend.app:app --port 8000 --no-access-log
 ```
 
----
+In another terminal run
 
-## 🛠️ Technology Stack
+```sh
+cd frontend
+npm ci
+npm run dev
+```
 
-| Component                | Technology           |
-| ------------------------ | -------------------- |
-| 🎨 Frontend              | React + Tailwind CSS |
-| ⚙️ Backend               | FastAPI              |
-| 🗄️ Database             | PostgreSQL           |
-| 🎤 Speech Recognition    | Whisper Large-v3     |
-| 🌍 Language Detection    | LangDetect           |
-| 🧠 Intent Classification | DistilBERT           |
-| 🔍 Entity Extraction     | spaCy + Regex        |
-| 🤖 Dialog Manager        | LangGraph            |
-| 💡 LLM Fallback          | Gemini API           |
-| 🔊 Text-to-Speech        | XTTS v2              |
-| ☎️ Telephony             | Twilio               |
-| 📊 Observability         | Langfuse             |
-| 📈 Evaluation            | DeepEval             |
-| 🐳 Containerization      | Docker               |
-| ☁️ Deployment            | AWS / Render         |
-| 🔬 Experiment Tracking   | Weights & Biases     |
-| 🧪 Testing               | Pytest               |
+Open the local Vite URL. Microphone input requires localhost or HTTPS. The first voice request downloads Faster-Whisper base unless cached. Set VANI_WHISPER to another supported model name or local model directory. Optional spoken replies use the browser's available voices. Some browser voices use external services.
 
----
+## Runtime
 
-## 📋 Evaluation Strategy
+- The default text classifier fits a character TF-IDF logistic regression once per process using the training CSV. Seven classes, 1,038 training rows. The optional DistilBERT engine requires requirements-train.txt and matching trusted model, tokenizer and label encoder files in models/intent_classifier. Run python -m src.models.train_intent_classifier to train locally, then set VANI_ENGINE=distilbert. Training selects checkpoints on a validation subset drawn from train.csv.
+- The dialogue layer handles tracking and cancellation of ORD12345 and retrieves short guidance by phrase from 47 bilingual help topics. These topics are independent of the classifier. The guidance is illustrative. No seller API, real accounts, agent transfer or real refund processing is connected.
+- Each browser page uses a random X-Session-ID of 32 lowercase hex characters. Send the same header on POST /assistant and POST /assistant/audio for follow-ups. Without it requests are independent. DELETE /session resets the demo. Session IDs are not authentication. SQLite stores the pending step, demo order state and language. After 30 minutes of inactivity the next chat purges expired rows.
+- Set VANI_DB to a writable SQLite path and VANI_ORIGINS to a comma-separated list of trusted UI origins. Set VITE_API_BASE_URL at frontend build time or proxy /api to the backend with the prefix removed. Run a single backend instance with local persistent storage. Docker builds the API only. Mount a directory writable by UID 10001 at /data.
+- GET /live checks the process. GET /ready checks text readiness. GET /metrics describes the active classifier. See /docs for request schemas. Audio is limited to 8 MiB and 60 seconds, with one transcription per worker. Configure body limits including chunked uploads, timeouts, TLS and rate limits at the proxy before public exposure.
 
-The system will be evaluated using:
+## Verification
 
-✅ 100 Multilingual Test Calls
-✅ Intent Accuracy
-✅ Entity Extraction F1 Score
-✅ Task Success Rate
-✅ Average Handle Time
-✅ End-to-End Pipeline Validation
-✅ Hallucination Detection Rate
+```sh
+python -m unittest discover -s tests -p test_vani.py -v
+python -m scripts.benchmark_vani
+```
 
----
+The local baseline scored 246/260 correct (94.62%, macro F1 0.9416) on the repository test CSV. This measures seven-class text prediction only. The audio route test decodes generated WAV data through FFmpeg and substitutes a deterministic recognizer. Evaluate actual recordings separately by language and speaker before release.
 
-## 🎯 Target Roles
+## Release limits
 
-* 🤖 AI Engineer
-* 🧠 Machine Learning Engineer
-* 💬 Conversational AI Engineer
-* 📚 NLP Engineer
-* ⚡ Applied AI Engineer
-* 🚀 Generative AI Engineer
-
----
-
-## 👨‍💻 Developer
-
-### Shivam Kumar
-
-Building intelligent voice systems that bridge the gap between humans and AI through natural conversations.
-
-
-> 💡 *"Talk naturally. Let AI handle the rest."*
+Keep this deployment in demo mode. Before connecting real accounts, add authenticated ownership checks, durable transactional tools, audit trails, an approved knowledge base and privacy review. Test actual speech accuracy, accessibility, load, failure recovery and browser compatibility. Review any historical audio in Git before distributing a clone. No LLM, telephony or cloud account is required for this demo.

@@ -27,7 +27,7 @@ async def global_exception_handler(
 
             "error": "Internal Server Error",
 
-            "message": str(exc)
+            "message": "Request failed"
 
         }
 

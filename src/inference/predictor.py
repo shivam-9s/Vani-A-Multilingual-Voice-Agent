@@ -71,7 +71,6 @@ def predict(text):
     predictions = []
 
     print("\n" + "=" * 70)
-    print("USER INPUT :", text)
     print("=" * 70)
     print(f"{'Intent':35} {'Confidence'}")
     print("-" * 70)

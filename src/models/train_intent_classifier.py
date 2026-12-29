@@ -28,6 +28,7 @@ from src.models.dataset_loader import (
     tokenizer,
     train_dataset,
     test_dataset,
+    validation_dataset,
     NUM_LABELS,
 )
 
@@ -144,7 +145,7 @@ trainer = Trainer(
     model=model,
     args=training_args,
     train_dataset=train_dataset,
-    eval_dataset=test_dataset,
+    eval_dataset=validation_dataset,
     processing_class=tokenizer,
     data_collator=data_collator,
     compute_metrics=compute_metrics,
@@ -163,7 +164,7 @@ print("\nTraining Completed!")
 
 print("\nEvaluating Model...")
 
-results = trainer.evaluate()
+results = trainer.evaluate(eval_dataset=test_dataset, metric_key_prefix="test")
 
 print("\nEvaluation Results")
 

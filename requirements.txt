@@ -1,42 +1,6 @@
-# ==========================
-# Data Processing
-# ==========================
-pandas
-numpy
-scikit-learn
-
-# ==========================
-# Deep Learning
-# ==========================
-torch
-transformers
-datasets
-evaluate
-accelerate
-sentencepiece
-safetensors
-
-# ==========================
-# API
-# ==========================
-fastapi
-uvicorn
-
-# ==========================
-# Frontend
-# ==========================
-streamlit
-
-# ==========================
-# Voice AI
-# ==========================
-openai-whisper
-TTS
-
-# ==========================
-# Utilities
-# ==========================
-joblib
-matplotlib
-tqdm
-faster-whisper
+fastapi>=0.115,<1
+uvicorn[standard]>=0.32,<1
+pydantic>=2.9,<3
+python-multipart>=0.0.20,<1
+scikit-learn>=1.6,<2
+faster-whisper>=1.1,<2

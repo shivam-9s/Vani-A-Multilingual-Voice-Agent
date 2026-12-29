@@ -22,7 +22,7 @@ HOST = "127.0.0.1"
 
 PORT = 8000
 
-DEBUG = True
+DEBUG = False
 
 # ==========================================================
 # CORS
@@ -39,3 +39,7 @@ ALLOWED_ORIGINS = [
     "http://127.0.0.1:5173"
 
 ]
+
+import os
+if os.getenv("VANI_ORIGINS"):
+    ALLOWED_ORIGINS = [s.strip() for s in os.environ["VANI_ORIGINS"].split(",") if s.strip()]

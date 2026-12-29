@@ -1,5 +1,6 @@
 import { FaMicrophone, FaStop } from "react-icons/fa";
-import axios from "axios";
+import { useState, useEffect } from "react";
+import { sendAudio } from "../../services/assistantAudioAPI";
 import useRecorder from "../../hooks/useRecorder";
 
 function VoiceButton({ onVoiceResult }) {
@@ -40,67 +41,28 @@ function VoiceButton({ onVoiceResult }) {
     // Start Recording
     //----------------------------------------------------
 
-    const handleStart = async () => {
-
-        await startRecording();
-
-    };
-
-    //----------------------------------------------------
-    // Stop Recording
-    //----------------------------------------------------
-
-    const handleStop = async () => {
-
-        const blob = await stopRecording();
-
-        if (!blob) return;
-
-        const formData = new FormData();
-
-        formData.append(
-
-            "file",
-
-            blob,
-
-            "voice.webm"
-
-        );
-
+    const [error, setError] = useState("");
+    const [busy, setBusy] = useState(false);
+    async function handleStart() {
+        setError("");
+        setBusy(true);
+        try { await startRecording(); }
+        catch { setError("Check microphone access and HTTPS."); }
+        finally { setBusy(false); }
+    }
+    async function handleStop() {
+        setBusy(true);
         try {
+            const blob = await stopRecording();
+            if (blob) onVoiceResult(await sendAudio(blob));
+        } catch (err) {
+            if (err.code !== "ERR_CANCELED") setError(err.response?.data?.detail || "Voice unavailable. Try typing.");
+        } finally { setBusy(false); }
+    }
+    useEffect(() => {
+        if (recording && recordingTime >= 55 && !busy) handleStop();
+    }, [recordingTime, recording, busy]);
 
-            const response = await axios.post(
-
-                "http://127.0.0.1:8000/assistant/audio",
-
-                formData,
-
-                {
-
-                    headers: {
-
-                        "Content-Type": "multipart/form-data"
-
-                    }
-
-                }
-
-            );
-
-            onVoiceResult(response.data);
-
-        }
-
-        catch (error) {
-
-            console.error(error);
-
-        }
-
-    };
-
-    //----------------------------------------------------
     // UI
     //----------------------------------------------------
 
@@ -108,7 +70,8 @@ function VoiceButton({ onVoiceResult }) {
 
         <div className="flex flex-col items-end gap-2">
 
-            {/* Microphone Selector */}
+            {error && <span role="alert" className="text-red-300">{String(error)}</span>}
+            {busy && <span role="status">Processing…</span>}
 
             <select
 
@@ -200,7 +163,7 @@ function VoiceButton({ onVoiceResult }) {
 
             {/* Button */}
 
-            <button
+            <button disabled={busy} aria-label={recording ? "Stop recording" : "Start recording"}
 
                 onClick={
 

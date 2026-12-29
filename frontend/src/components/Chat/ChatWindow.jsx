@@ -5,7 +5,7 @@ import ChatMessage from "./ChatMessage";
 import ChatInput from "./ChatInput";
 import ChatInfo from "./ChatInfo";
 
-import api from "../../services/api";
+import api, { resetSession } from "../../services/api";
 
 function ChatWindow() {
 
@@ -44,7 +44,18 @@ function ChatWindow() {
     // CLEAR CHAT
     // =====================================================
 
+    const [autoSpeak, setAutoSpeak] = useState(false);
+    const speak = text => {
+        if (!window.speechSynthesis || !text) return;
+        window.speechSynthesis.cancel();
+        const voice = new SpeechSynthesisUtterance(text);
+        voice.lang = /[ऀ-ॿ]/.test(text) ? "hi-IN" : "en-IN";
+        window.speechSynthesis.speak(voice);
+    };
+    useEffect(() => () => window.speechSynthesis?.cancel(), []);
     const clearChat = () => {
+        resetSession();
+        window.speechSynthesis?.cancel();
 
         setMessages([
             {
@@ -102,12 +113,13 @@ function ChatWindow() {
             ]);
 
             setResult(data);
+        if (autoSpeak) speak(data.response);
 
         }
 
         catch (error) {
 
-            console.error(error);
+            if (error.code === "ERR_CANCELED") return;
 
             setMessages(prev => [
 
@@ -153,6 +165,7 @@ function ChatWindow() {
         ]);
 
         setResult(data);
+        if (autoSpeak) speak(data.response);
 
     };
 
@@ -169,6 +182,17 @@ function ChatWindow() {
                 {/* Header */}
 
                 <ChatHeader />
+                <div className="flex flex-wrap items-center gap-4 px-5 py-2 text-sm text-cyan-100">
+                    <span>Demo · Try ORD12345 · Use sample data only</span>
+                    {"speechSynthesis" in window && <>
+                        <label><input type="checkbox" checked={autoSpeak} onChange={e => {
+                            setAutoSpeak(e.target.checked);
+                            window.speechSynthesis.cancel();
+                        }} /> Read replies aloud</label>
+                        <button disabled={!result} onClick={() => speak(result?.response)}>Replay</button>
+                        <button onClick={() => window.speechSynthesis.cancel()}>Stop voice</button>
+                    </>}
+                </div>
 
                 {/* Messages */}
 

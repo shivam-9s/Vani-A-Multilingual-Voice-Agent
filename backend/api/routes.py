@@ -1,155 +1,59 @@
-"""
-==========================================================
-VANI API ROUTES
-==========================================================
-"""
-
-from fastapi import APIRouter
-import time
+from time import monotonic
+from fastapi import APIRouter, Header, HTTPException
 from backend.config import API_VERSION
 from backend.schemas.request_models import TextRequest
-from backend.schemas.response_models import (
-    HealthResponse,
-    IntentResponse,
-    EntityResponse,
-    AssistantResponse
-)
-
-from backend.services.assistant_service import assistant_service
-
-from src.inference.predictor import predict
-
+from backend.schemas.response_models import AssistantResponse, IntentResponse, EntityResponse
+from backend.services.assistant_service import assistant_service, reset, topics
 from src.assistant.entity_extractor import EntityExtractor
+from src.inference.runtime import classifier, ENGINE, predict
 
 router = APIRouter()
+started = monotonic()
 
-extractor = EntityExtractor()
-SERVER_START_TIME = time.time()
-
-# ==========================================================
-# HOME
-# ==========================================================
 
 @router.get("/")
 def home():
+    return dict(project="VANI", version=API_VERSION, status="Running", mode="demo")
 
-    return {
 
-        "project": "VANI",
-
-        "version": "1.0.0",
-
-        "status": "Running"
-
-    }
-
-# ==========================================================
-# HEALTH
-# ==========================================================
-
-@router.get(
-    "/health",
-    response_model=HealthResponse
-)
+@router.get("/live")
+@router.get("/health")
 def health():
+    return {"status": "healthy"}
 
-    return HealthResponse(
 
-        status="healthy"
+@router.get("/ready")
+def ready():
+    try:
+        classifier()
+        topics()
+    except Exception:
+        raise HTTPException(503, "Text service unavailable") from None
+    return {"status": "ready", "scope": "text"}
 
-    )
 
-# ==========================================================
-# PREDICT
-# ==========================================================
-
-@router.post(
-    "/predict",
-    response_model=IntentResponse
-)
+@router.post("/predict", response_model=IntentResponse)
 def predict_intent(request: TextRequest):
+    return predict(request.text)["prediction"]
 
-    result = predict(request.text)
 
-    return IntentResponse(
+@router.post("/extract", response_model=EntityResponse)
+def extract(request: TextRequest):
+    return {"entities": EntityExtractor().extract(request.text)}
 
-        intent=result["prediction"]["intent"],
 
-        confidence=result["prediction"]["confidence"]
+@router.post("/assistant", response_model=AssistantResponse)
+def assistant(request: TextRequest, x_session_id: str | None = Header(None)):
+    return assistant_service.chat(request.text, x_session_id)
 
-    )
 
-# ==========================================================
-# EXTRACT
-# ==========================================================
+@router.delete("/session", status_code=204)
+def clear(x_session_id: str = Header()):
+    reset(x_session_id)
 
-@router.post(
-    "/extract",
-    response_model=EntityResponse
-)
-def extract_entities(request: TextRequest):
-
-    entities = extractor.extract(request.text)
-
-    return EntityResponse(
-
-        entities=entities
-
-    )
-
-# ==========================================================
-# ASSISTANT
-# ==========================================================
-
-@router.post(
-    "/assistant",
-    response_model=AssistantResponse
-)
-def assistant(request: TextRequest):
-
-    result = assistant_service.chat(request.text)
-
-    return AssistantResponse(
-
-        intent=result["intent"],
-
-        confidence=result["confidence"],
-
-        entities=result["entities"],
-
-        response=result["response"],
-
-        top_predictions=result["top_predictions"],
-
-        inference_time_ms=result["inference_time_ms"]
-
-    )
-
-# ==========================================================
-# METRICS
-# ==========================================================
 
 @router.get("/metrics")
 def metrics():
-
-    uptime = round(time.time() - SERVER_START_TIME, 2)
-
-    return {
-
-        "project": "VANI",
-
-        "version": API_VERSION,
-
-        "model": "distilbert-base-multilingual-cased",
-
-        "intents": 50,
-
-        "dataset_size": 3075,
-
-        "entity_pipeline": True,
-
-        "assistant_api": True,
-
-        "uptime_seconds": uptime
-
-    }
+    _, count, size = classifier()
+    return dict(project="VANI", version=API_VERSION, model=ENGINE, intents=count,
+                training_samples=size, guidance_topics=len(topics()), uptime_seconds=round(monotonic()-started, 2))

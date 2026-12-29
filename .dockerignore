@@ -1,0 +1,16 @@
+**
+!requirements.txt
+!backend/
+!backend/**/*.py
+!backend/services/topics.tsv
+!src/
+!src/**/*.py
+!datasets/
+!datasets/processed/
+!datasets/processed/train.csv
+**/uploads/
+**/*.wav
+**/*.webm
+**/*.sqlite3*
+**/.env*
+**/__pycache__/

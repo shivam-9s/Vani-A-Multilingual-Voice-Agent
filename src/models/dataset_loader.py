@@ -8,6 +8,7 @@ Loads train/test datasets and tokenizes them.
 
 import pandas as pd
 
+from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 
 from transformers import AutoTokenizer
@@ -30,6 +31,7 @@ import joblib
 # --------------------------------------------------------
 
 train_df = pd.read_csv(TRAIN_FILE)
+train_df, validation_df = train_test_split(train_df, test_size=0.125, random_state=42, stratify=train_df["intent"])
 test_df = pd.read_csv(TEST_FILE)
 
 
@@ -43,6 +45,7 @@ train_df["label"] = label_encoder.fit_transform(
     train_df["intent"]
 )
 
+validation_df["label"] = label_encoder.transform(validation_df["intent"])
 test_df["label"] = label_encoder.transform(
     test_df["intent"]
 )
@@ -119,6 +122,7 @@ class IntentDataset(Dataset):
 
 train_dataset = IntentDataset(train_df)
 
+validation_dataset = IntentDataset(validation_df)
 test_dataset = IntentDataset(test_df)
 
 print("=" * 60)

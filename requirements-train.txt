@@ -1,0 +1,9 @@
+-r requirements.txt
+torch
+transformers>=4.48,<5
+datasets
+evaluate
+accelerate
+sentencepiece
+safetensors
+pandas

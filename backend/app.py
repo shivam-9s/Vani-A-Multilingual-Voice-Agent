@@ -70,7 +70,7 @@ app.add_exception_handler(
 
 app.add_exception_handler(
 
-    StarletteHTTPException,
+    404,
 
     not_found_handler
 

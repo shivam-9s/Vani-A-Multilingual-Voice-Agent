@@ -71,3 +71,11 @@ dist/
 *.bak
 # Local trained model
 models/intent_classifier/model.safetensors
+.env
+.env.*
+!.env.example
+backend/uploads/
+recordings/
+*.wav
+*.webm
+*.sqlite3*
