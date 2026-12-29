@@ -11,7 +11,7 @@ URL="https://vani-support-shivam.onrender.com"
 with httpx.Client(base_url=URL,timeout=70) as client:
     for _ in range(35):
         try:
-            if "VANI | Voice Studio" in client.get("/").text and client.get("/ready").json().get("status")=="ready":
+            if "VANI | Voice Studio · Support" in client.get("/").text and client.get("/ready").json().get("status")=="ready":
                 break
         except (ValueError,httpx.HTTPError):
             pass
@@ -50,6 +50,8 @@ with sync_playwright() as p:
         page.get_by_text("Start Chat",exact=True).click()
         page.get_by_placeholder("Message VANI...").fill("track ORD1345")
         page.get_by_placeholder("Message VANI...").press("Enter")
+        page.get_by_text("Details", exact=True).wait_for(timeout=30000)
+        print("Chat response", page.get_by_role("log").inner_text()[:160])
         page.get_by_text("Simulation · Order ORD1345 is processing.",exact=True).wait_for(timeout=30000)
         page.get_by_role("button",name="Features").click()
         page.get_by_text("Order tracking",exact=True).wait_for()

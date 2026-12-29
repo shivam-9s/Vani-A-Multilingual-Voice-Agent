@@ -99,7 +99,7 @@ export default function ChatWindow(){
         </div>
       </div>:<div className="thread" role="log" ref={list}>
         {messages.map((m,i)=><article className={m.bot?"reply":"mine"} key={i}>
-          {m.bot && <Bars/>}<div className="bubble">{m.text}
+          {m.bot && <Bars/>}<div className="bubble"><span>{m.text}</span>
           {m.bot && <div className="meta">
             {synth && <button aria-label="Replay" onClick={()=>speak(m.text)}><FiPlay/>Replay</button>}
             <details><summary>Details</summary><small>{m.data.intent?.replaceAll("_"," ")} · {m.data.confidence==null?"Guided":m.data.confidence+"%"} · {m.data.inference_time_ms} ms</small></details>
