@@ -73,10 +73,14 @@ export default function ChatWindow(){
   }
   useEffect(()=>{if(rec.recordingTime>=55 && rec.recording && !busy)record()},[rec.recordingTime]);
   const fresh=()=>{silence();resetSession();setMessages([]);setDraft("");setError("");setSettings(false)};
-  return <main className="studio chatPage"><Header/>
+  const phase=rec.recording?"listening":busy?"thinking":speaking?"speaking":draft?"typing":"idle";
+  return <main className="studio chatPage" data-phase={phase}><Header/>
     <section className="room">
       <div className="spread toolbar">
         <span className="availability"><i className={ready==="Online"?"dot":"dot waiting"}/>{ready}</span>
+        {messages.length>0 && <div className="voiceMeter" aria-hidden="true">
+          {Array.from({length:39},(_,i)=><i key={i} style={{"--waveDelay":(-i*.083)+"s","--peak":(6+22*Math.pow(Math.sin(i*.44),2)*Math.sin(i*Math.PI/38))+"px"}}/>)}
+        </div>}
         <div className="tools">
           {synth && <button title="Read replies aloud" aria-label="Read replies aloud" aria-pressed={read} onClick={()=>{silence();setRead(!read)}}>{read?<FiVolume2/>:<FiVolumeX/>}</button>}
           <button title="Voice settings" aria-label="Voice settings" aria-expanded={settings} onClick={()=>setSettings(!settings)}><FiSliders/></button>
@@ -90,7 +94,7 @@ export default function ChatWindow(){
         <Dictation onText={setDraft} lang={lang} setLang={setLang}/>
       </section>}
       {messages.length===0?<div className="welcome">
-        <Signal active={rec.recording}/>
+        <Signal active={phase!=="idle"}/>
         <h1>{rec.recording?"Listening…":<>How can I <em>help?</em></>}</h1>
         <div className="suggestions">
           <button onClick={()=>send("Track my order")}><FiBox/>Track order</button>

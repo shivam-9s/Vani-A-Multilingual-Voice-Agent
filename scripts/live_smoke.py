@@ -11,7 +11,7 @@ URL="https://vani-support-shivam.onrender.com"
 with httpx.Client(base_url=URL,timeout=70) as client:
     for _ in range(35):
         try:
-            if client.get("/metrics").json().get("order_followups") and client.get("/ready").json().get("status")=="ready":
+            if "Home & Chat" in client.get("/").text and client.get("/ready").json().get("status")=="ready":
                 break
         except (ValueError,httpx.HTTPError):
             pass
@@ -47,6 +47,10 @@ with sync_playwright() as p:
         page=browser.new_page(viewport={"width":width,"height":850})
         page.goto(URL,timeout=60000)
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.get_by_role("button",name="Hinglish",exact=True).click()
+        page.get_by_text("Mera order kaha hai?",exact=True).wait_for()
+        page.get_by_text("Start Chat",exact=True).click()
+        page.get_by_role("link",name="Home",exact=True).click()
         page.get_by_text("Start Chat",exact=True).click()
         page.get_by_placeholder("Message VANI...").fill("track ORD1345")
         page.get_by_placeholder("Message VANI...").press("Enter")
@@ -70,6 +74,8 @@ with sync_playwright() as p:
         page.get_by_role("link",name="Account and human support").click()
         page.get_by_text("Sign in",exact=True).wait_for()
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.get_by_role("link",name="Home",exact=True).click()
+        page.get_by_text("Talk to VANI.",exact=True).wait_for()
         print("LIVE browser passed",width)
         page.close()
     browser.close()

@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from "react";
 import {Link, useLocation} from "react-router-dom";
-import {FiGrid,FiBox,FiGlobe,FiHeadphones,FiMic,FiUser,FiArrowUpRight,FiX,FiRefreshCcw} from "react-icons/fi";
+import {FiHome,FiGrid,FiBox,FiGlobe,FiHeadphones,FiMic,FiUser,FiArrowUpRight,FiX,FiRefreshCcw} from "react-icons/fi";
 import "./studio.css";
 
 export function Signal({active=false}) {
@@ -45,9 +45,10 @@ export function Header(){
   const location=useLocation();
   const dialog=useRef(null);
   useEffect(()=>{if(open)dialog.current.showModal();else dialog.current.close()},[open]);
-  return <header className="nav">
+  return <><Aurora/><header className="nav">
     <Link className="brand" to="/"><Bars/>VANI</Link>
-    <nav>
+    <nav aria-label="Main">
+      <Link className="homeLink" aria-current={location.pathname==="/"?"page":undefined} to="/"><FiHome/>Home</Link>
       <button className="features" onClick={()=>setOpen(true)}><FiGrid/> Features</button>
       {location.pathname!=="/chat" && <Link className="navchat" to="/chat">Chat</Link>}
       <Link className="account" aria-label="Account and human support" to="/account"><FiUser/><span>Account</span></Link>
@@ -61,5 +62,29 @@ export function Header(){
         [FiHeadphones,"Account support","Find personal orders and open a case","/account"]].map(([Icon,title,detail,url])=>
         <Link to={url} key={title} onClick={()=>setOpen(false)}><Icon/><span><strong>{title}</strong><small>{detail}</small></span><FiArrowUpRight/></Link>)}</section>
     </dialog>
-  </header>
+  </header></>
+}
+
+function Aurora(){
+  const layer=useRef(null);
+  useEffect(()=>{
+    const motion=matchMedia("(prefers-reduced-motion: reduce)");
+    function follow(e){
+      if(motion.matches||e.pointerType==="touch")return;
+      layer.current.style.setProperty("--mx",((e.clientX/innerWidth-.5)*65)+"px");
+      layer.current.style.setProperty("--my",((e.clientY/innerHeight-.5)*50)+"px");
+    }
+    window.addEventListener("pointermove",follow);
+    return ()=>window.removeEventListener("pointermove",follow);
+  },[]);
+  return <div ref={layer} className="aurora" aria-hidden="true">
+    <div className="halo"/>
+    <svg viewBox="0 0 1600 760" preserveAspectRatio="none">
+      <defs><linearGradient id="ribbon"><stop stopColor="#58e5ff"/><stop offset=".4" stopColor="#5279ff"/><stop offset=".78" stopColor="#b072ff"/><stop offset="1" stopColor="#ff97dc"/></linearGradient></defs>
+      {Array.from({length:28},(_,i)=><path key={i} stroke="url(#ribbon)" fill="none"
+        style={{animationDelay:(-i*.19)+"s"}}
+        d={`M-100 ${335+i*7} C 290 ${880-i*12}, 420 ${80+i*14}, 840 ${395+i*6} S 1440 ${290+i*15}, 1720 ${150+i*4}`}/>)}
+    </svg>
+    {Array.from({length:36},(_,i)=><i key={i} style={{left:(i*37%101)+"%",top:(i*63%97)+"%",animationDelay:(-i*.57)+"s",animationDuration:(6+i%7)+"s"}}/>)}
+  </div>
 }
