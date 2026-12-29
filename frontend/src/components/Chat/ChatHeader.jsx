@@ -1,7 +1,20 @@
+import { useEffect, useState } from "react";
+import api from "../../services/api";
+import { Link } from "react-router-dom";
 import { FaRobot } from "react-icons/fa";
 
 function ChatHeader() {
 
+    const [status, setStatus] = useState("Checking…");
+    useEffect(() => {
+        let active = true;
+        const check = () => api.get("/ready", {timeout: 15000})
+            .then(() => { if (active) setStatus("Text ready"); })
+            .catch(() => { if (active) setStatus("Reconnecting…"); });
+        check();
+        const interval = setInterval(check, 30000);
+        return () => { active = false; clearInterval(interval); };
+    }, []);
     return (
 
         <header className="flex items-center justify-between px-6 py-4 bg-slate-800 border-b border-slate-700 shadow-lg">
@@ -18,13 +31,13 @@ function ChatHeader() {
 
                 <div>
 
-                    <h1 className="text-3xl font-bold text-cyan-400">
+                    <Link to="/" className="text-3xl font-bold text-cyan-400">
 
                         VANI
 
-                    </h1>
+                    </Link>
 
-                    <p className="text-sm text-gray-400">
+                    <p className="hidden sm:block text-sm text-gray-400">
 
                         Multilingual AI Voice Assistant
 
@@ -36,13 +49,13 @@ function ChatHeader() {
 
             {/* Right */}
 
-            <div className="flex items-center gap-2">
+            <div role="status" className={status === "Text ready" ? "flex items-center gap-2 text-green-400" : "flex items-center gap-2 text-amber-300"}>
 
-                <span className="w-3 h-3 rounded-full bg-green-500 animate-pulse"></span>
+                <span className="w-3 h-3 rounded-full bg-current"></span>
 
-                <span className="text-green-400 font-medium">
+                <span className="text-slate-200 text-sm">
 
-                    Online
+                    {status}
 
                 </span>
 

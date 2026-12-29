@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { FaPaperPlane } from "react-icons/fa";
 import VoiceButton from "../Voice/VoiceButton";
 
-function ChatInput({ onSend, onVoiceResult }) {
+function ChatInput({ onSend, onVoiceResult, disabled }) {
 
     const [text, setText] = useState("");
 
@@ -26,7 +26,7 @@ function ChatInput({ onSend, onVoiceResult }) {
 
         const message = text.trim();
 
-        if (!message) return;
+        if (disabled || !message) return;
 
         onSend(message);
 
@@ -46,24 +46,8 @@ function ChatInput({ onSend, onVoiceResult }) {
 
     const handleVoiceResult = (result) => {
 
-        // Show transcript in textbox
-
-        setText(result.transcript);
-
-        // Send full response to ChatWindow
-
         onVoiceResult(result);
-
-        // Clear textbox
-
-        setTimeout(() => {
-
-            setText("");
-
-            inputRef.current?.focus();
-
-        }, 100);
-
+        inputRef.current?.focus();
     };
 
     // ============================================
@@ -72,15 +56,15 @@ function ChatInput({ onSend, onVoiceResult }) {
 
     return (
 
-        <div className="border-t border-slate-700 bg-slate-800 p-5">
+        <div className="border-t border-slate-700 bg-slate-800 p-3">
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
 
                 {/* Input */}
 
                 <input
 
-                    ref={inputRef}
+                    ref={inputRef} maxLength={1000} aria-label="Message"
 
                     type="text"
 
@@ -102,7 +86,7 @@ function ChatInput({ onSend, onVoiceResult }) {
 
                     className="
 
-                        flex-1
+                        flex-1 min-w-0 basis-1/2 sm:basis-0
 
                         bg-slate-900
 
@@ -142,7 +126,7 @@ function ChatInput({ onSend, onVoiceResult }) {
 
                 <button
 
-                    onClick={send}
+                    onClick={send} disabled={disabled} aria-label="Send message"
 
                     className="
 

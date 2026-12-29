@@ -14,7 +14,7 @@ function Home() {
 
         <FeatureCard
           title="Intent Classification"
-          description="DistilBERT multilingual intent prediction."
+          description="Seven trained order and delivery categories."
         />
 
         <FeatureCard
@@ -24,7 +24,7 @@ function Home() {
 
         <FeatureCard
           title="FastAPI Backend"
-          description="Production-ready REST APIs."
+          description="Try a sample order without signing in."
         />
 
         <FeatureCard

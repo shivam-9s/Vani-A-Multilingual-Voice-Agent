@@ -73,6 +73,7 @@ function ChatWindow() {
     // =====================================================
 
     const sendMessage = async (text) => {
+        if (loading) return;
 
         setMessages(prev => [
 
@@ -127,7 +128,7 @@ function ChatWindow() {
 
                 {
                     sender: "bot",
-                    text: "⚠ Unable to connect to the backend."
+                    text: typeof error.response?.data?.detail === "string" ? error.response.data.detail : "Please try again in a moment."
                 }
 
             ]);
@@ -175,9 +176,9 @@ function ChatWindow() {
 
     return (
 
-        <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black flex justify-center items-center p-6">
+        <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black flex justify-center items-center sm:p-6">
 
-            <div className="w-full max-w-6xl h-[92vh] bg-slate-900 rounded-3xl shadow-2xl border border-slate-700 flex flex-col overflow-hidden">
+            <div className="w-full max-w-6xl h-[100dvh] sm:h-[92dvh] bg-slate-900 sm:rounded-3xl shadow-2xl border border-slate-700 flex flex-col overflow-hidden">
 
                 {/* Header */}
 
@@ -196,7 +197,7 @@ function ChatWindow() {
 
                 {/* Messages */}
 
-                <div className="flex-1 overflow-y-auto p-6">
+                <div role="log" aria-live="polite" className="flex-1 min-h-24 overflow-y-auto p-4 sm:p-6">
 
                     {
 
@@ -248,7 +249,7 @@ function ChatWindow() {
 
                 <ChatInput
 
-                    onSend={sendMessage}
+                    disabled={loading} onSend={sendMessage}
 
                     onVoiceResult={sendAudioResult}
 

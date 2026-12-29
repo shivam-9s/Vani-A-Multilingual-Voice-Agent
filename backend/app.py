@@ -20,6 +20,7 @@ from backend.api.speech_routes import router as speech_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from backend.middleware.limits import RequestLimits
 from backend.middleware.logger import logging_middleware
 from backend.api.routes import router
 from backend.config import (
@@ -55,6 +56,7 @@ app = FastAPI(
 # ==========================================================
 
 app.middleware("http")(logging_middleware)
+app.add_middleware(RequestLimits)
 
 # ==========================================================
 # EXCEPTION HANDLERS

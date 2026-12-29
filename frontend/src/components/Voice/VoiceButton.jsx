@@ -68,14 +68,14 @@ function VoiceButton({ onVoiceResult }) {
 
     return (
 
-        <div className="flex flex-col items-end gap-2">
+        <div className="order-last w-full sm:w-auto sm:order-none flex flex-wrap sm:flex-col items-center sm:items-end gap-2">
 
             {error && <span role="alert" className="text-red-300">{String(error)}</span>}
             {busy && <span role="status">Processing…</span>}
 
             <select
 
-                value={selectedDevice}
+                aria-label="Microphone" value={selectedDevice}
 
                 onChange={(e) => {
 
@@ -109,7 +109,7 @@ function VoiceButton({ onVoiceResult }) {
 
                     text-sm
 
-                    w-64
+                    w-32 sm:w-56
 
                 "
 
@@ -117,7 +117,7 @@ function VoiceButton({ onVoiceResult }) {
 
                 {
 
-                    devices.map((device) => (
+                    devices.filter(device => device.deviceId).map((device) => (
 
                         <option
 
@@ -183,7 +183,7 @@ function VoiceButton({ onVoiceResult }) {
 
                     gap-3
 
-                    px-6
+                    px-3
 
                     py-3
 

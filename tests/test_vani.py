@@ -95,3 +95,25 @@ class VaniTests(unittest.TestCase):
         r = self.client.post("/assistant/audio",files={"file":("test.wav", audio.getvalue())})
         self.assertEqual(r.status_code,200,r.text)
         self.assertIn("processing", r.json()["response"])
+
+    def test_request_limits(self):
+        from backend.middleware.limits import RequestLimits
+        guard = RequestLimits(None)
+        for _ in range(10):
+            self.assertTrue(guard.allowed("alice", True, 0))
+        self.assertFalse(guard.allowed("alice", True, 1))
+        self.assertTrue(guard.allowed("bob", True, 1))
+        self.assertTrue(guard.allowed("alice", True, 61))
+        self.assertEqual(self.client.post("/assistant", content=bytes(17000)).status_code, 413)
+
+    def test_expiry(self):
+        with patch("backend.services.assistant_service.time.time", return_value=1000):
+            self.chat("cancel ORD12345")
+        self.assertIn("nothing", self.chat("yes"))
+
+    def test_audio_formats(self):
+        import subprocess
+        for fmt in ["ogg", "webm", "wav", "mp3"]:
+            sample = subprocess.check_output(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                                              "sine=frequency=440:duration=1", "-f", fmt, "pipe:1"])
+            self.assertTrue(30000 <= len(decode(sample)) <= 35000)

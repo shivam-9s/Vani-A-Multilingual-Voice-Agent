@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 
 function Hero() {
@@ -24,19 +25,19 @@ function Hero() {
 
       </p>
 
-      <div className="mt-10 flex gap-6">
+      <div className="mt-10 flex flex-wrap justify-center gap-4">
 
-        <button
+        <Link to="/chat"
           className="px-8 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-600 transition"
         >
           Start Chat
-        </button>
+        </Link>
 
-        <button
+        <a href="https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent" target="_blank" rel="noopener noreferrer"
           className="px-8 py-3 rounded-xl border border-cyan-500 hover:bg-cyan-500 transition"
         >
           GitHub
-        </button>
+        </a>
 
       </div>
 
