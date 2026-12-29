@@ -1,258 +1,124 @@
-import { Link } from "react-router-dom";
-import { useState, useRef, useEffect } from "react";
-
-import ChatHeader from "./ChatHeader";
-import ChatMessage from "./ChatMessage";
-import ChatInput from "./ChatInput";
-import ChatInfo from "./ChatInfo";
-
-import api, { resetSession } from "../../services/api";
-
-function ChatWindow() {
-
-    // =====================================================
-    // STATE
-    // =====================================================
-
-    const [messages, setMessages] = useState([
-        {
-            sender: "bot",
-            text: "👋 Hello! I am VANI. How can I assist you today?"
-        }
-    ]);
-
-    const [result, setResult] = useState(null);
-
-    const [loading, setLoading] = useState(false);
-
-    // =====================================================
-    // AUTO SCROLL
-    // =====================================================
-
-    const bottomRef = useRef(null);
-
-    useEffect(() => {
-
-        bottomRef.current?.scrollIntoView({
-
-            behavior: "smooth"
-
-        });
-
-    }, [messages, loading]);
-
-    // =====================================================
-    // CLEAR CHAT
-    // =====================================================
-
-    const [autoSpeak, setAutoSpeak] = useState(false);
-    const speak = text => {
-        if (!window.speechSynthesis || !text) return;
-        window.speechSynthesis.cancel();
-        const voice = new SpeechSynthesisUtterance(text);
-        voice.lang = /[ऀ-ॿ]/.test(text) ? "hi-IN" : "en-IN";
-        window.speechSynthesis.speak(voice);
-    };
-    useEffect(() => () => window.speechSynthesis?.cancel(), []);
-    const clearChat = () => {
-        resetSession();
-        window.speechSynthesis?.cancel();
-
-        setMessages([
-            {
-                sender: "bot",
-                text: "👋 Hello! I am VANI. How can I assist you today?"
-            }
-        ]);
-
-        setResult(null);
-
-    };
-
-    // =====================================================
-    // SEND TEXT MESSAGE
-    // =====================================================
-
-    const sendMessage = async (text) => {
-        if (loading) return;
-
-        setMessages(prev => [
-
-            ...prev,
-
-            {
-                sender: "user",
-                text
-            }
-
-        ]);
-
-        setLoading(true);
-
-        try {
-
-            const response = await api.post(
-
-                "/assistant",
-
-                {
-                    text
-                }
-
-            );
-
-            const data = response.data;
-
-            setMessages(prev => [
-
-                ...prev,
-
-                {
-                    sender: "bot",
-                    text: data.response
-                }
-
-            ]);
-
-            setResult(data);
-        if (autoSpeak) speak(data.response);
-
-        }
-
-        catch (error) {
-
-            if (error.code === "ERR_CANCELED") return;
-
-            setMessages(prev => [
-
-                ...prev,
-
-                {
-                    sender: "bot",
-                    text: typeof error.response?.data?.detail === "string" ? error.response.data.detail : "Please try again in a moment."
-                }
-
-            ]);
-
-        }
-
-        finally {
-
-            setLoading(false);
-
-        }
-
-    };
-
-    // =====================================================
-    // UI
-    // =====================================================
-
-    return (
-
-        <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black flex justify-center items-center sm:p-6">
-
-            <div className="w-full max-w-6xl h-[100dvh] sm:h-[92dvh] bg-slate-900 sm:rounded-3xl shadow-2xl border border-slate-700 flex flex-col overflow-hidden">
-
-                {/* Header */}
-
-                <ChatHeader />
-                <div className="flex flex-wrap items-center gap-4 px-5 py-2 text-sm text-cyan-100">
-                    <span>Demo · Try ORD12345 · Use sample data only</span>
-                    <Link className="underline" to="/account">Account and human support</Link>
-                    {"speechSynthesis" in window && <>
-                        <label><input type="checkbox" checked={autoSpeak} onChange={e => {
-                            setAutoSpeak(e.target.checked);
-                            window.speechSynthesis.cancel();
-                        }} /> Read replies aloud</label>
-                        <button disabled={!result} onClick={() => speak(result?.response)}>Replay</button>
-                        <button onClick={() => window.speechSynthesis.cancel()}>Stop voice</button>
-                    </>}
-                </div>
-
-                {/* Messages */}
-
-                <div role="log" aria-live="polite" className="flex-1 min-h-24 overflow-y-auto p-4 sm:p-6">
-
-                    {
-
-                        messages.map((message, index) => (
-
-                            <ChatMessage
-
-                                key={index}
-
-                                sender={message.sender}
-
-                                text={message.text}
-
-                            />
-
-                        ))
-
-                    }
-
-                    {
-
-                        loading && (
-
-                            <ChatMessage
-
-                                sender="bot"
-
-                                text="Typing..."
-
-                            />
-
-                        )
-
-                    }
-
-                    <div ref={bottomRef}></div>
-
-                </div>
-
-                {/* Assistant Information */}
-
-                {result && <details className="max-h-40 overflow-auto text-slate-200">
-                    <summary className="cursor-pointer px-5 py-1 text-sm">Prediction details</summary>
-                    <ChatInfo result={result} />
-                </details>}
-
-                {/* Chat Input */}
-
-                <ChatInput
-
-                    disabled={loading} onSend={sendMessage}
-
-
-
-                />
-
-                {/* Footer */}
-
-                <div className="border-t border-slate-700 bg-slate-900 p-3 flex justify-end">
-
-                    <button
-
-                        onClick={clearChat}
-
-                        className="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 transition"
-
-                    >
-
-                        Clear Chat
-
-                    </button>
-
-                </div>
-
-            </div>
-
+import {useState,useEffect,useRef} from "react";
+import {Link,useLocation,useNavigate} from "react-router-dom";
+import {FiArrowUp,FiBox,FiRefreshCcw,FiHeadphones,FiVolume2,FiVolumeX,FiSliders,FiMic,FiSquare,FiPlus,FiPlay,FiX,FiMessageCircle} from "react-icons/fi";
+import {Signal,Header,Bars} from "../../Studio";
+import api,{resetSession} from "../../services/api";
+import {sendAudio} from "../../services/assistantAudioAPI";
+import useRecorder from "../../hooks/useRecorder";
+import Dictation from "../Voice/Dictation";
+
+export default function ChatWindow(){
+  const [messages,setMessages]=useState([]);
+  const [draft,setDraft]=useState("");
+  const [lang,setLang]=useState("en-IN");
+  const [busy,setBusy]=useState("");
+  const [error,setError]=useState("");
+  const [read,setRead]=useState(false);
+  const [ready,setReady]=useState("Connecting");
+  const [settings,setSettings]=useState(false);
+  const [speaking,setSpeaking]=useState(false);
+  const rec=useRecorder(), input=useRef(null), list=useRef(null);
+  const location=useLocation(), navigate=useNavigate();
+  const synth=window.speechSynthesis;
+  const last=messages.filter(m=>m.bot).at(-1);
+  function silence(){ synth?.cancel(); setSpeaking(false); }
+  function speak(text){
+    if(!synth||!text)return;
+    silence();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang=/[ऀ-ॿ]/.test(text)?"hi-IN":"en-IN";
+    u.onstart=()=>setSpeaking(true);
+    u.onend=u.onerror=()=>setSpeaking(false);
+    synth.speak(u);
+  }
+  useEffect(()=>{
+    let active=true;
+    const check=()=>api.get("/ready").then(()=>{if(active)setReady("Online")}).catch(()=>{if(active)setReady("Reconnecting")});
+    check();const timer=setInterval(check,45000);
+    return ()=>{active=false;clearInterval(timer);synth?.cancel()};
+  },[]);
+  useEffect(()=>{
+    if(list.current)list.current.scrollTop=list.current.scrollHeight;
+  },[messages,busy]);
+  useEffect(()=>{
+    const q=new URLSearchParams(location.search);
+    if(q.has("voice"))setSettings(true);
+    if(q.has("ask")){setDraft(q.get("ask").slice(0,1000));input.current?.focus()}
+    if(location.search)navigate("/chat",{replace:true});
+  },[location.key]);
+  async function send(value){
+    const text=value.trim();
+    if(!text||busy||rec.recording)return;
+    silence();setError("");setDraft("");setSettings(false);
+    setMessages(m=>[...m,{text}]);setBusy("Thinking");
+    try{
+      const {data}=await api.post("/assistant",{text});
+      setMessages(m=>[...m,{text:data.response,bot:true,data}]);
+      if(read)speak(data.response);
+    }catch(e){setError(e.response?.data?.detail || "Connection interrupted. Try again.");setDraft(text)}
+    finally{setBusy("");input.current?.focus()}
+  }
+  async function record(){
+    if(busy)return;
+    setError("");silence();
+    try{
+      if(!rec.recording){setBusy("Opening microphone");await rec.startRecording()}
+      else{
+        setBusy("Transcribing");
+        const blob=await rec.stopRecording();
+        if(blob){const data=await sendAudio(blob,lang.slice(0,2));setDraft(data.transcript);input.current?.focus()}
+      }
+    } catch(e){setError(e.response?.data?.detail || "Check microphone access or try typing.")}
+    finally{setBusy("")}
+  }
+  useEffect(()=>{if(rec.recordingTime>=55 && rec.recording && !busy)record()},[rec.recordingTime]);
+  const fresh=()=>{silence();resetSession();setMessages([]);setDraft("");setError("");setSettings(false)};
+  return <main className="studio chatPage"><Header/>
+    <section className="room">
+      <div className="spread toolbar">
+        <span className="availability"><i className={ready==="Online"?"dot":"dot waiting"}/>{ready}</span>
+        <div className="tools">
+          {synth && <button title="Read replies aloud" aria-label="Read replies aloud" aria-pressed={read} onClick={()=>{silence();setRead(!read)}}>{read?<FiVolume2/>:<FiVolumeX/>}</button>}
+          <button title="Voice settings" aria-label="Voice settings" aria-expanded={settings} onClick={()=>setSettings(!settings)}><FiSliders/></button>
+          <button className="fresh" disabled={!!busy||rec.recording} onClick={fresh}><FiPlus/>New chat</button>
         </div>
-
-    );
-
+      </div>
+      {settings && <section className="settings">
+        <div className="spread"><strong>Voice settings</strong><button aria-label="Close settings" onClick={()=>setSettings(false)}><FiX/></button></div>
+        <label>Microphone<select value={rec.selectedDevice} onChange={e=>{rec.setSelectedDevice(e.target.value);localStorage.setItem("vani_microphone",e.target.value)}}>
+          <option value="">Default microphone</option>{rec.devices.filter(d=>d.deviceId).map(d=><option key={d.deviceId} value={d.deviceId}>{d.label||"Microphone"}</option>)}</select></label>
+        <Dictation onText={setDraft} lang={lang} setLang={setLang}/>
+      </section>}
+      {messages.length===0?<div className="welcome">
+        <Signal active={rec.recording}/>
+        <h1>{rec.recording?"Listening…":<>How can I <em>help?</em></>}</h1>
+        <div className="suggestions">
+          <button onClick={()=>send("Track my order")}><FiBox/>Track order</button>
+          <button onClick={()=>send("Refund policy")}><FiRefreshCcw/>Refunds</button>
+          <Link to="/account"><FiHeadphones/>Get support</Link>
+        </div>
+      </div>:<div className="thread" role="log" ref={list}>
+        {messages.map((m,i)=><article className={m.bot?"reply":"mine"} key={i}>
+          {m.bot && <Bars/>}<div className="bubble">{m.text}
+          {m.bot && <div className="meta">
+            {synth && <button aria-label="Replay" onClick={()=>speak(m.text)}><FiPlay/>Replay</button>}
+            <details><summary>Details</summary><small>{m.data.intent?.replaceAll("_"," ")} · {m.data.confidence==null?"Guided":m.data.confidence+"%"} · {m.data.inference_time_ms} ms</small></details>
+          </div>}</div>
+        </article>)}
+        {busy==="Thinking" && <div className="thinking"><Bars/>Thinking</div>}
+      </div>}
+      <footer className="compose">
+        {error && <p role="alert">{String(error)}</p>}
+        <form onSubmit={e=>{e.preventDefault();send(draft)}}>
+          <button className={"mic "+(rec.recording?"hot":"")} type="button" aria-label={rec.recording?"Stop recording":"Start recording"} disabled={!!busy} onClick={record}>{rec.recording?<FiSquare/>:<FiMic/>}</button>
+          <input ref={input} maxLength={1000} aria-label="Message" placeholder="Message VANI..." value={draft} onChange={e=>setDraft(e.target.value)} readOnly={rec.recording||busy==="Transcribing"}/>
+          <button className="send" aria-label="Send message" disabled={!draft.trim()||!!busy||rec.recording}><FiArrowUp/></button>
+        </form>
+        <div className="spread under">
+          <select aria-label="Recording language" value={lang} onChange={e=>setLang(e.target.value)}><option value="en-IN">English (IN)</option><option value="hi-IN">हिन्दी / Hinglish</option></select>
+          {speaking?<button onClick={silence}><FiSquare/>Stop voice</button>:<span role="status">{rec.recording?"Recording · "+rec.recordingTime+"s":busy||"Voice & text"}</span>}
+        </div>
+      </footer>
+    </section>
+  </main>
 }
-
-export default ChatWindow;

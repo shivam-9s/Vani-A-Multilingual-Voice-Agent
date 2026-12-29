@@ -93,7 +93,10 @@ def logout(user=Depends(account), db=Depends(database)):
 
 
 @router.get("/orders")
-def orders(user=Depends(account), db=Depends(database)):
+def orders(user=Depends(account), db=Depends(database), order_id: str | None = None):
+    if order_id:
+        return db.execute("SELECT id,status,updated FROM vani_orders WHERE account=%s AND id=%s",
+                          (user["id"], order_id.strip())).fetchall()
     return db.execute("SELECT id,status,updated FROM vani_orders WHERE account=%s ORDER BY updated DESC LIMIT 100",
                       (user["id"],)).fetchall()
 

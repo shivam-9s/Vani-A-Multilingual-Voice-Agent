@@ -2,7 +2,7 @@
 
 [Open the free demo](https://vani-support-shivam.onrender.com/chat) · [Account support](https://vani-support-shivam.onrender.com/account) · [Checks](https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent/actions)
 
-VANI accepts text and short recordings in English, Hindi and Hinglish. Try “track my order”, then “ORD12345”. To test cancellation, type “cancel ORD12345” and confirm or decline. Only a synthetic order in your session changes. Use sample data only.
+VANI accepts text and short recordings in English, Hindi and Hinglish. Try “track my order”, then an ID such as “ORD1345”. To test cancellation, type “cancel ORD1345” and confirm or decline. Only a synthetic order in your session changes. Use sample data only.
 
 ## Run locally
 
@@ -26,7 +26,7 @@ Open the local Vite URL. Microphone input requires localhost or HTTPS. The first
 ## Runtime
 
 - The default text classifier fits a character TF-IDF logistic regression once per process using the training CSV. Seven classes, 1,038 training rows. The optional DistilBERT engine requires requirements-train.txt and matching trusted model, tokenizer and label encoder files in models/intent_classifier. Run python -m src.models.train_intent_classifier to train locally, then set VANI_ENGINE=distilbert. Training selects checkpoints on a validation subset drawn from train.csv.
-- The dialogue layer handles tracking and cancellation of ORD12345 and retrieves short guidance by phrase from 47 bilingual help topics. These topics are independent of the classifier. The guidance is illustrative. The public chat never acts on an account. Signed-in operations use a separate support panel.
+- The dialogue layer handles simulated tracking and per-ID cancellation for numeric or alphanumeric IDs with digits and optional hyphens and retrieves short guidance by phrase from 47 bilingual help topics. These topics are independent of the classifier. The guidance is illustrative. The public chat never acts on an account. Signed-in operations use a separate support panel.
 - Each browser page uses a random X-Session-ID of 32 lowercase hex characters. Send the same header on POST /assistant and POST /assistant/audio for follow-ups. Without it requests are independent. DELETE /session resets the demo. Session IDs are not authentication. SQLite stores the pending step, demo order state and language. After 30 minutes of inactivity the next chat purges expired rows.
 - Set VANI_DB to a writable SQLite path and VANI_ORIGINS to a comma-separated list of trusted UI origins. Set VITE_API_BASE_URL at frontend build time or proxy /api to the backend with the prefix removed. Run a single backend instance with local persistent storage. Docker builds the React application and API together with same-origin routing. Mount a directory writable by UID 10001 at /data.
 - GET /live checks the process. GET /ready checks text readiness. GET /metrics describes the active classifier. See /docs for request schemas. Audio is limited to 8 MiB and 60 seconds, with one transcription per worker. Configure body limits including chunked uploads, timeouts, TLS and rate limits at the proxy before public exposure.

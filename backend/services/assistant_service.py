@@ -1,4 +1,5 @@
 """Short-lived, anonymous demo sessions. No customer records or real purchases."""
+import json
 import os
 import re
 import secrets
@@ -18,8 +19,8 @@ TTL = 1800
 NEGATIVE = re.compile(r"\b(no|never|not|don't|dont|don't|mat|nahi|nahin|stop)\b|मत|नहीं|नही", re.I)
 CANCEL = re.compile(r"cancel|रद्द|कैंसल|कैंसिल", re.I)
 TRACK = re.compile(r"track|order status|where.*(?:order|parcel|package)|kaha|कहाँ|कहां|ट्रैक", re.I)
-ID = re.compile(r"\bORD\d{4,12}\b", re.I)
-YES = {"yes", "confirm", "yes confirm", "haan", "han", "हाँ", "हां"}
+ID = re.compile(r"(?<![\w-])(?=[A-Z0-9-]{1,64}(?![\w-]))(?=[A-Z0-9-]*\d)[A-Z0-9]+(?:-[A-Z0-9]+)*(?![\w-])", re.I)
+YES = {"yes", "yeah", "yep", "confirm", "yes confirm", "haan", "han", "हाँ", "हां"}
 
 
 def connect():
@@ -75,28 +76,34 @@ class AssistantService:
             pending, status, previous = row or ("", "processing", language)
             if pending and (ids or query in YES or query == "no"):
                 language = previous
+            cancelled = set(json.loads(status)) if status.startswith("[") else set()
             hi = language == "hi"
             def answer(intent, en, hindi, next_step=""):
                 db.execute("INSERT OR REPLACE INTO sessions VALUES (?,?,?,?,?)",
-                           (key, now+TTL, next_step, status, language))
+                           (key, now+TTL, next_step, json.dumps(sorted(cancelled)), language))
                 return dict(intent=intent, confidence=best["confidence"] if best["intent"] == intent else None,
                             response=hindi if hi else en, entities=entities,
                             top_predictions=result["top_predictions"], inference_time_ms=result["inference_time_ms"])
 
             if (NEGATIVE.search(query) and (pending or CANCEL.search(query))) or query in {"no", "नहीं", "stop", "reset", "abort"}:
                 return answer("declined", "No changes made.", "कोई बदलाव नहीं किया गया।")
-            if pending == "confirm" and query in YES:
-                status = "cancelled"
-                return answer("cancel_order", "Demo order ORD12345 cancelled. No real order changed.",
-                              "डेमो ऑर्डर ORD12345 रद्द हुआ। असली ऑर्डर नहीं बदला।")
+            if pending.startswith("confirm:") and query in YES:
+                code = pending.split(":",1)[1]
+                if len(cancelled) >= 200:
+                    return answer("limit","Simulation limit reached.","सीमा पूरी हुई।")
+                cancelled.add(code)
+                return answer("cancel_order",f"Simulation · Order {code} cancelled.",
+                              f"डेमो · ऑर्डर {code} रद्द हुआ।")
             if query in YES:
                 return answer("clarify", "There is nothing to confirm.", "पुष्टि के लिए कोई अनुरोध नहीं है।")
             if CANCEL.search(query):
                 action = "cancel_order"
             elif TRACK.search(query) and not topic(query):
                 action = "order_status"
-            elif pending in {"cancel_order", "order_status"} and re.fullmatch(r"(?:my order id is |order id )?ord\d+", query):
+            elif pending in {"cancel_order", "order_status"} and ids:
                 action = pending
+            elif ids and (ID.fullmatch(query) or "order" in query or "ऑर्डर" in query):
+                action = "order_status"
             elif match := topic(query):
                 return answer(*match)
             elif guide and guide["source"]:
@@ -107,17 +114,17 @@ class AssistantService:
                 return answer("clarify", "Try ‘track my order’, ‘refund policy’ or ‘help’. No changes made.",
                               "‘मेरा ऑर्डर कहाँ है’, ‘रिफंड’ या ‘मदद’ लिखें। कोई बदलाव नहीं हुआ।")
             if not ids:
-                return answer(action, "Enter a demo order ID, for example ORD12345.",
-                              "डेमो ऑर्डर आईडी बताएं, जैसे ORD12345।", action)
-            if ids != {"ORD12345"}:
-                return answer(action, "Use only the sample order ORD12345. No changes made.",
-                              "केवल डेमो ऑर्डर ORD12345 का उपयोग करें।")
-            if status == "cancelled":
-                return answer(action, "Demo order ORD12345 is cancelled.", "डेमो ऑर्डर ORD12345 रद्द है।")
+                return answer(action, "What’s the order ID?", "डेमो के लिए ऑर्डर आईडी बताएं।", action)
+            if len(ids) != 1:
+                return answer(action,"Which single order should I check?","एक ऑर्डर आईडी बताएं।", action)
+            code = ids.pop()
+            entities["order_id"] = code
+            if code in cancelled:
+                return answer(action, f"Simulation · Order {code} is cancelled.", f"डेमो · ऑर्डर {code} रद्द है।")
             if action == "cancel_order":
-                return answer(action, "Cancel demo order ORD12345? Reply yes or no.",
-                              "डेमो ऑर्डर ORD12345 रद्द करें? हाँ या नहीं लिखें।", "confirm")
-            return answer(action, "Demo order ORD12345 is processing.", "डेमो ऑर्डर ORD12345 तैयार हो रहा है।")
+                return answer(action, f"Simulation · Cancel order {code}? Reply yes or no.",
+                              f"डेमो · ऑर्डर {code} रद्द करें? हाँ या नहीं लिखें।", "confirm:"+code)
+            return answer(action, f"Simulation · Order {code} is processing.", f"डेमो · ऑर्डर {code} तैयार हो रहा है।")
 
 
 assistant_service = AssistantService()

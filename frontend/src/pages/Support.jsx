@@ -1,3 +1,5 @@
+import {Header,Signal} from "../Studio";
+import {FiLock,FiArrowRight} from "react-icons/fi";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../services/api";
@@ -6,6 +8,7 @@ const box = "rounded-xl border border-slate-700 bg-slate-900 px-4 py-3";
 const button = "rounded-xl bg-cyan-300 px-4 py-3 font-semibold text-slate-950 disabled:opacity-50";
 
 export default function Support() {
+  const [search,setSearch]=useState("");
   const [auth, setAuth] = useState(null);
   const [data, setData] = useState(null);
   const [message, setMessage] = useState("");
@@ -25,7 +28,7 @@ export default function Support() {
       if (path) await api.post("/support/" + path, payload, config);
       if (path === "logout") return;
       const get = async key => (await api.get("/support/" + key, config)).data;
-      setData({orders: await get("orders"), cases: await get("cases"),
+      setData({orders: await get("orders?order_id="+encodeURIComponent(search.trim())), cases: await get("cases"),
                stats: current.staff ? await get("analytics") : null});
       if (path === "cases") setMessage("Request queued for review. No payment has been issued.");
     } catch (e) {
@@ -45,17 +48,20 @@ export default function Support() {
     e.currentTarget.reset();
   }
 
-  return <main className="min-h-screen bg-slate-950 text-slate-100">
-    <section className="max-w-3xl mx-auto px-5 py-10 space-y-6">
-      <Link to="/chat" className="text-cyan-300">← Demo chat</Link>
-      <h1 className="text-3xl font-bold">Account support</h1>
-      <p role="status" className="text-amber-200">{message}</p>
-      {!auth ? <form className="grid gap-4" onSubmit={form}>
-        <p>For provisioned accounts only. The public demo needs no login.</p>
-        <input className={box} name="username" placeholder="Username" autoComplete="username" required />
-        <input className={box} name="password" type="password" autoComplete="current-password" placeholder="Password" required minLength={12} />
-        <button className={button} disabled={busy}>Sign in</button>
+  return <main className="studio"><Header/>
+    <section className={auth?"dashboard":"signin"}>
+      {!auth && <aside><Signal/><h2>VANI <em>Support</em></h2></aside>}
+      {!auth ? <form onSubmit={form}>
+        <FiLock className="lock"/><h1>Welcome back</h1>
+        <p>Access your orders and support requests.</p>
+        <label>Username<input name="username" placeholder="Username" autoComplete="username" required /></label>
+        <label>Password<input name="password" type="password" autoComplete="current-password" placeholder="Password" required minLength={12} /></label>
+        {message && <p role="alert">{message}</p>}
+        <button className="primary" disabled={busy}>{busy?"Signing in…":"Sign in"} <FiArrowRight/></button>
+        <Link to="/chat">Back to chat</Link>
       </form> : <>
+        <h1>Account support</h1>
+        {message && <p role="status">{message}</p>}
         <div className="flex gap-4"><button disabled={busy} onClick={()=>run("")}>Refresh</button>
           <button disabled={busy} onClick={()=>run("logout",{})}>Sign out</button></div>
         {data?.stats && <section className={box}>
@@ -65,6 +71,12 @@ export default function Support() {
             <tbody>{data.stats.requests.map(r=><tr key={r.route}><td>{r.route}</td><td>{r.requests}</td><td>{r.errors}</td><td>{r.mean_ms}</td></tr>)}</tbody></table></div>
           {data.stats.cases.map(r=><p key={r.kind+r.state}>{r.kind} · {r.state} · {r.total}</p>)}
         </section>}
+        <h2>My orders</h2>
+        <form className="search" onSubmit={e=>{e.preventDefault();run("")}}>
+          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Order ID" aria-label="Order ID"/>
+          <button className="primary" disabled={busy}>Search</button>
+        </form>
+        {data?.orders.length===0 && <p>No matching orders in this account.</p>}
         {data?.orders.map(o=><article className={box} key={o.id}>{o.id} · {o.status}
           {o.status==="processing" && <button disabled={busy} className="ml-4 text-rose-300" onClick={()=>{
             if (window.prompt("Type "+o.id+" to cancel this order") === o.id)

@@ -1,41 +1,18 @@
-import Navbar from "../components/Layout/Navbar";
-import Hero from "../components/Common/Hero";
-import FeatureCard from "../components/Common/FeatureCard";
+import {Link} from "react-router-dom";
+import {FiArrowUpRight,FiArrowRight,FiGlobe} from "react-icons/fi";
+import {Signal,Header} from "../Studio";
 
-function Home() {
-  return (
-    <div className="bg-slate-900 min-h-screen">
-
-      <Navbar />
-
-      <Hero />
-
-      <section className="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-8 px-6 pb-20">
-
-        <FeatureCard
-          title="Intent Classification"
-          description="Seven trained order and delivery categories."
-        />
-
-        <FeatureCard
-          title="Entity Extraction"
-          description="Extract Order IDs, Emails, Cities and more."
-        />
-
-        <FeatureCard
-          title="FastAPI Backend"
-          description="Try a sample order without signing in."
-        />
-
-        <FeatureCard
-          title="Multilingual"
-          description="English, Hindi and Hinglish support."
-        />
-
-      </section>
-
-    </div>
-  );
+export default function Home(){
+  return <main className="studio"><Header/>
+    <section className="landing">
+      <div className="intro">
+        <div className="eyebrow"><span className="dot"/> MULTILINGUAL VOICE ASSISTANT</div>
+        <h1>Talk to <em>VANI.</em></h1>
+        <p>Track orders, explore refunds and get support in English, Hindi or Hinglish.</p>
+        <div className="actions"><Link className="primary" to="/chat">Start Chat <FiArrowRight/></Link>
+          <a href="https://github.com/shivam-9s/Vani-A-Multilingual-Voice-Agent" target="_blank" rel="noreferrer">GitHub <FiArrowUpRight/></a></div>
+      </div>
+      <div className="showcase"><Signal/><span className="floatTag"><FiGlobe/> नमस्ते, मैं वाणी हूँ</span></div>
+    </section>
+  </main>
 }
-
-export default Home;

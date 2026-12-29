@@ -11,7 +11,7 @@ URL="https://vani-support-shivam.onrender.com"
 with httpx.Client(base_url=URL,timeout=70) as client:
     for _ in range(35):
         try:
-            if client.get("/metrics").json().get("speech_script_guard") and client.get("/ready").json().get("status")=="ready":
+            if "VANI | Voice Studio" in client.get("/").text and client.get("/ready").json().get("status")=="ready":
                 break
         except (ValueError,httpx.HTTPError):
             pass
@@ -28,9 +28,9 @@ with httpx.Client(base_url=URL,timeout=70) as client:
             resp=client.post("/assistant",headers=session,json={"text":text})
             resp.raise_for_status()
             return resp.json()["response"],time.monotonic()-start
-        a,x=message("cancel order ORD12345")
+        a,x=message("cancel order ORD1345")
         b,y=message("yes" if i%2 else "no")
-        c,z=message("track ORD12345")
+        c,z=message("track ORD1345")
         assert "yes or no" in a and ("cancelled" if i%2 else "processing") in c
         client.delete("/session",headers=session).raise_for_status()
         return [x,y,z]
@@ -46,12 +46,17 @@ with sync_playwright() as p:
     for width in (390,1280):
         page=browser.new_page(viewport={"width":width,"height":850})
         page.goto(URL,timeout=60000)
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.get_by_text("Start Chat",exact=True).click()
-        page.get_by_placeholder("Message VANI...").fill("track ORD12345")
+        page.get_by_placeholder("Message VANI...").fill("track ORD1345")
         page.get_by_placeholder("Message VANI...").press("Enter")
-        page.get_by_text("Demo order ORD12345 is processing.",exact=True).wait_for(timeout=30000)
-        page.get_by_text("Account and human support").click()
+        page.get_by_text("Simulation · Order ORD1345 is processing.",exact=True).wait_for(timeout=30000)
+        page.get_by_role("button",name="Features").click()
+        page.get_by_text("Order tracking",exact=True).wait_for()
+        page.get_by_role("button",name="Close features").click()
+        page.get_by_role("link",name="Account and human support").click()
         page.get_by_text("Sign in",exact=True).wait_for()
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         print("LIVE browser passed",width)
         page.close()
     browser.close()

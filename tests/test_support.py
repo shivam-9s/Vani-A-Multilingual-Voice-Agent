@@ -28,6 +28,8 @@ class SupportTest(unittest.TestCase):
             alice,bob,staff=map(login,("alice","bob","operator"))
             def post(path,headers,**data):
                 return client.post("/support/"+path,json=data,headers=headers)
+            self.assertEqual(client.get("/support/orders?order_id=ORD7777",headers=bob).json(),[])
+            self.assertEqual(client.get("/support/orders?order_id=ORD7777",headers=alice).json()[0]["id"],"ORD7777")
             self.assertEqual(client.get("/support/orders",headers=bob).json(),[])
             self.assertEqual(post("orders/ORD7777/cancel",bob,confirm_order_id="ORD7777").status_code,409)
             self.assertEqual(post("orders/ORD7777/cancel",alice,confirm_order_id="ORD7777").status_code,200)

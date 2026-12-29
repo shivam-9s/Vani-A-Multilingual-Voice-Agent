@@ -138,3 +138,13 @@ class VaniTests(unittest.TestCase):
                 validate_transcript(value,"hi")
             self.assertEqual(err.exception.status_code,422)
         self.assertEqual(validate_transcript("मेरा order कहाँ है","hi"),"मेरा order कहाँ है")
+
+    def test_multiple_order_ids(self):
+        self.assertIn("ORD1345", self.chat("track my order ORD1345."))
+        self.assertIn("yes or no",self.chat("cancel ORD1345"))
+        self.assertIn("ORD1345 cancelled",self.chat("Yeah."))
+        self.assertIn("processing",self.chat("track AB-678-01"))
+        self.assertIn("cancelled",self.chat("ORD1345"))
+        self.assertIn("processing",self.chat("ORD1345","b"))
+        self.assertIn("single",self.chat("track ORD1345 and 4321"))
+        self.assertIn("4321",self.chat("4321"))
